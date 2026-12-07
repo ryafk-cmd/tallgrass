@@ -1,0 +1,53 @@
+{
+  "source": "Weekday checks read from the pret decompilations: pokegold and pokecrystal (maps/*.asm, readvar VAR_WEEKDAY) and pokeheartgold (files/fielddata/script/scr_seq, GetWeekday; 0 = Sunday). pokegold and pokecrystal agree on every weekday check except the Goldenrod move tutor, which only Crystal has. Only events whose weekday, place and effect are stated in those scripts are listed; Diamond, Pearl and Platinum are not covered. Days are 0 = Sunday to 6 = Saturday.",
+  "sets": [
+    {
+      "id": "gen2",
+      "events": [
+        {"days": [2, 4, 6], "title": "Bug-Catching Contest", "where": "National Park (gate on Route 35 or 36)"},
+        {"days": [1], "title": "Monica gives a Sharp Beak the first time", "where": "Route 40"},
+        {"days": [2], "title": "Tuscany gives a Pink Bow the first time", "where": "Route 29"},
+        {"days": [3], "title": "Wesley gives a Black Belt the first time", "where": "Lake of Rage"},
+        {"days": [4], "title": "Arthur gives a Hard Stone the first time", "where": "Route 36"},
+        {"days": [5], "title": "Frieda gives a Poison Barb the first time", "where": "Route 32"},
+        {"days": [6], "title": "Santos gives a Spell Tag the first time", "where": "Blackthorn City"},
+        {"days": [0], "title": "Sunny gives a Magnet the first time", "where": "Route 37"},
+        {"days": [1], "title": "Clefairy dance at night", "where": "Mt. Moon Square"},
+        {"days": [5], "title": "Lapras may appear (once a week)", "where": "Union Cave, lowest floor"},
+        {"days": [0], "title": "TM Return or Frustration, by your lead Pokemon's happiness", "where": "Goldenrod Dept. Store, 5th floor"},
+        {"days": [0, 6], "title": "Herb shop open", "where": "Goldenrod Underground"},
+        {"days": [1], "title": "Bargain shop open in the morning", "where": "Goldenrod Underground"},
+        {"days": [2, 4, 6], "title": "Older haircut brother", "where": "Goldenrod Underground"},
+        {"days": [0, 3, 5], "title": "Younger haircut brother", "where": "Goldenrod Underground"},
+        {"days": [1, 5], "title": "S.S. Aqua sails from Olivine Port", "where": "Olivine Port"},
+        {"days": [0, 3], "title": "S.S. Aqua sails from Vermilion Port", "where": "Vermilion Port"}
+      ]
+    },
+    {
+      "id": "crystal-only",
+      "events": [
+        {"days": [3, 6], "title": "Move tutor (Flamethrower, Thunderbolt, Ice Beam)", "where": "Goldenrod City"}
+      ]
+    },
+    {
+      "id": "hgss",
+      "events": [
+        {"days": [2, 4, 6], "title": "Bug-Catching Contest", "where": "National Park (gate on Route 35 or 36)"},
+        {"days": [1], "title": "Monica gives a Sharp Beak the first time", "where": "Route 40"},
+        {"days": [2], "title": "Tuscany gives a TwistedSpoon the first time", "where": "Route 29"},
+        {"days": [3], "title": "Wesley gives a Black Belt the first time", "where": "Lake of Rage"},
+        {"days": [4], "title": "Arthur gives a Hard Stone the first time", "where": "Route 36"},
+        {"days": [5], "title": "Frieda gives a Poison Barb the first time", "where": "Route 32"},
+        {"days": [6], "title": "Santos gives Soft Sand the first time", "where": "Blackthorn City"},
+        {"days": [0], "title": "Sunny gives a Magnet the first time", "where": "Route 37"},
+        {"days": [5], "title": "Lapras may appear (once a week)", "where": "Union Cave, lowest floor"},
+        {"days": [0], "title": "TM Return or Frustration, by your lead Pokemon's happiness", "where": "Goldenrod Dept. Store, 5th floor"}
+      ]
+    }
+  ],
+  "games": [
+    {"id": "gold-silver", "name": "Gold / Silver", "versions": ["GD", "SI", "GS"], "sets": ["gen2"]},
+    {"id": "crystal", "name": "Crystal", "versions": ["C"], "sets": ["gen2", "crystal-only"]},
+    {"id": "heartgold-soulsilver", "name": "HeartGold / SoulSilver", "versions": ["HG", "SS", "HGSS"], "sets": ["hgss"]}
+  ]
+}

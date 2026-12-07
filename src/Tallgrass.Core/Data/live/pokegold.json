@@ -1,0 +1,16 @@
+{
+  "id": "pokegold",
+  "name": "Pokemon Gold / Silver (USA, Europe)",
+  "generation": 2,
+  "headerTitles": ["POKEMON_GLD", "POKEMON_SLV"],
+  "gameCodes": [],
+  "source": "pret/pokegold symbols branch, pokegold.sym and pokesilver.sym (fetched 2026-10-01; identical addresses): wPartyCount 01:da22, wPartyMons 01:da2a, wMoney 01:d573, wJohtoBadges 01:d57c (wKantoBadges d57d follows), wMapGroup 01:da00, wMapNumber 01:da01",
+  "partyCount": { "address": "0xDA22" },
+  "partyMons": { "address": "0xDA2A" },
+  "partyMonSize": 48,
+  "money": { "at": { "address": "0xD573" }, "size": 3, "encoding": "big" },
+  "badges": { "at": { "address": "0xD57C" }, "firstBit": 0, "count": 16 },
+  "mapGroup": { "address": "0xDA00" },
+  "mapNumber": { "address": "0xDA01" },
+  "encounter": { "source": "pret/pokegold symbols (fetched 2026-10-01): wBattleMode d116 (1 = wild), wEnemyMonSpecies d0ef, wEnemyMonDVs d0f5, wEnemyMonLevel d0fc. V163-2 (pokegold + pokesilver symbols fetched 2026-10-29, identical for every label here): wBattleMode 2 = trainer, wEnemyMon d0ef (battle struct), wLinkMode d042 (3 = LINK_COLOSSEUM). V181-2 (pokegold + pokesilver symbols fetched 2026-11-01, identical; symbol only, the label Crystal proved live): wCurBattleMon cfc6 = the party slot out now", "kind": "gb2", "battle": { "address": "0xD116" }, "wildValues": [1], "trainerValues": [2], "species": { "address": "0xD0EF" }, "level": { "address": "0xD0FC" }, "dvs": { "address": "0xD0F5" }, "enemyMon": { "address": "0xD0EF" }, "link": { "address": "0xD042" }, "linkValue": 3, "playerSlot": { "address": "0xCFC6" } }
+}

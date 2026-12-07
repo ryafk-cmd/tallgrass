@@ -1,0 +1,15 @@
+{
+  "id": "pokeplatinum",
+  "name": "Pokemon Platinum (USA)",
+  "generation": 4,
+  "headerTitles": [],
+  "gameCodes": ["CPUE"],
+  "source": "V14-1b (2026-10-01), from a real melonDS main-RAM dump (test-results/v14-1b, tools/win/v14-1b-check.ps1) after CONTINUE: the u32 at 0x02101D2C (a static global in the ARM9 binary) points to a struct whose save 'general' block starts at +0xCFF4, and that block equals the loaded save's active general block byte for byte except 19 bytes (play time, system fields). Offsets inside the general block are PKHeX SAV4Pt's: party count 0x9C, party 0xA0 (236-byte encrypted PK4), trainer 0x68 (money +0x14, badges +0x1A), current zone id u16 0x1280. Values here are 0xCFF4 + those.",
+  "blockPointers": ["0x02101D2C"],
+  "partyCount": { "block": 1, "offset": "0xD090" },
+  "partyMons": { "block": 1, "offset": "0xD094" },
+  "partyMonSize": 236,
+  "money": { "at": { "block": 1, "offset": "0xD070" }, "size": 4, "encoding": "little" },
+  "badges": { "at": { "block": 1, "offset": "0xD076" }, "firstBit": 0, "count": 8 },
+  "mapNumber": { "block": 1, "offset": "0xE274", "size": 2 }
+}

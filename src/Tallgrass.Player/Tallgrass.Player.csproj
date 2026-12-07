@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../Tallgrass.App/Assets/tallgrass.ico</ApplicationIcon>
+    <RootNamespace>Tallgrass.Player</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Tallgrass.Core\Tallgrass.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="PKHeX.Core" Version="26.8.26" />
+  </ItemGroup>
+  <!-- SDL3 runtime for the play switch (V1-2), fetched by tools\win\get-sdl3.ps1 (pinned in tools/DOWNLOADS.md). -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' != 'linux-x64' And Exists('$(MSBuildThisFileDirectory)..\..\native\win-x64\SDL3.dll')">
+    <None Include="$(MSBuildThisFileDirectory)..\..\native\win-x64\SDL3.dll" Link="SDL3.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- SDL3_ttf for the pause menu's TTF text (V115-13f), fetched by tools\win\get-sdl3-ttf.ps1 (pinned in tools/DOWNLOADS.md). -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' != 'linux-x64' And Exists('$(MSBuildThisFileDirectory)..\..\native\win-x64\SDL3_ttf.dll')">
+    <None Include="$(MSBuildThisFileDirectory)..\..\native\win-x64\SDL3_ttf.dll" Link="SDL3_ttf.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- The App's Plus Jakarta Sans (OFL) for the same text, copied to fonts/ next to the exe. -->
+  <ItemGroup>
+    <None Include="..\Tallgrass.App\Assets\Fonts\PlusJakartaSans-*.ttf;..\Tallgrass.App\Assets\Fonts\OFL-PlusJakartaSans.txt" Link="fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

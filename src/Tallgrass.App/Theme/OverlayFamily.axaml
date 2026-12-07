@@ -1,0 +1,104 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="using:Tallgrass.App.Theme">
+  <!-- Task V115-10c: popups and scrollbars come from the same tokens as the rest of the family (research report section 5.4). A tooltip, a menu and a
+       dropdown are one Overlay plate: Surface3 fill, hairline edge, the card radius, the Overlay shadow. Scrollbars are a thin pill thumb on no track,
+       Surface3 at rest, ControlEdge on hover. Same trap as ControlFamily: Fluent keys only resolve inside ThemeDictionaries. -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <StaticResource x:Key="ToolTipBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ToolTipForeground" ResourceKey="TgTextBrush" />
+          <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFill" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ScrollBarThumbFillPointerOver" ResourceKey="TgControlEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFillPressed" ResourceKey="TgControlEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFillDisabled" ResourceKey="TgSurface2Brush" />
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackStrokePointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBorderBrush" Color="Transparent" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <StaticResource x:Key="ToolTipBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ToolTipForeground" ResourceKey="TgTextBrush" />
+          <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFill" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ScrollBarThumbFillPointerOver" ResourceKey="TgControlEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFillPressed" ResourceKey="TgControlEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFillDisabled" ResourceKey="TgSurface2Brush" />
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackStrokePointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBorderBrush" Color="Transparent" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static theme:TgThemeVariants.HighContrast}">
+          <StaticResource x:Key="ToolTipBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ToolTipForeground" ResourceKey="TgTextBrush" />
+          <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="TgSurface3Brush" />
+          <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="TgEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFill" ResourceKey="TgControlEdgeBrush" />
+          <StaticResource x:Key="ScrollBarThumbFillPointerOver" ResourceKey="TgTextBrush" />
+          <StaticResource x:Key="ScrollBarThumbFillPressed" ResourceKey="TgTextBrush" />
+          <StaticResource x:Key="ScrollBarThumbFillDisabled" ResourceKey="TgSurface2Brush" />
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackStrokePointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarBorderBrush" Color="Transparent" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- The Overlay plate: radius token on the popup presenters (the shadow comes from the Fluent popup template, which has no BoxShadow property to set). -->
+  <Style Selector="ToolTip">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+  <Style Selector="MenuFlyoutPresenter, ContextMenu">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadius}" />
+  </Style>
+  <!-- V133-4: a greyed menu item carries its reason as a tooltip (Export save, Replay recording); Avalonia hides tooltips on disabled controls by default. -->
+  <Style Selector="MenuItem">
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <!-- V115-12a: a scrollbar shows once Home is taller than the window (the hero), and Fluent's template fades its parts in 0.1 s whatever the
+       motion setting; the same fades on the Fast token follow Reduce Motion. -->
+  <Style Selector="ScrollBar /template/ RepeatButton">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="{DynamicResource TgMotionFast}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="ScrollBar /template/ Thumb">
+    <Setter Property="Transitions">
+      <Transitions>
+        <CornerRadiusTransition Property="CornerRadius" Duration="{DynamicResource TgMotionFast}" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="{DynamicResource TgMotionFast}" />
+      </Transitions>
+    </Setter>
+  </Style>
+</Styles>

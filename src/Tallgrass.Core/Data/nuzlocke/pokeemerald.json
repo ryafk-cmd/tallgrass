@@ -1,0 +1,21 @@
+{
+  "id": "pokeemerald",
+  "name": "Pokemon Emerald (USA)",
+  "source": "Levels = the highest level in each leader's main-battle party (first fight, not rematches) in pret/pokeemerald src/data/trainer_parties.h (sParty_Roxanne1 ... sParty_Wallace), fetched 2026-10-01. Map ids = group:number from pret/pokeemerald data/maps/map_groups.json (group_order index : position in the group). Badge n = FLAG_BADGE0n_GET in badge bit order (Stone, Knuckle, Dynamo, Heat, Balance, Feather, Mind, Rain).",
+  "bosses": [
+    { "name": "Roxanne", "kind": "gym", "badge": 0, "level": 15, "maps": ["11:3"] },
+    { "name": "Brawly", "kind": "gym", "badge": 1, "level": 19, "maps": ["3:3"] },
+    { "name": "Wattson", "kind": "gym", "badge": 2, "level": 24, "maps": ["10:0"] },
+    { "name": "Flannery", "kind": "gym", "badge": 3, "level": 29, "maps": ["4:1", "4:2"] },
+    { "name": "Norman", "kind": "gym", "badge": 4, "level": 31, "maps": ["8:1"] },
+    { "name": "Winona", "kind": "gym", "badge": 5, "level": 33, "maps": ["12:1"] },
+    { "name": "Tate & Liza", "kind": "gym", "badge": 6, "level": 42, "maps": ["14:0"] },
+    { "name": "Juan", "kind": "gym", "badge": 7, "level": 46, "maps": ["15:0", "15:1"] },
+    { "name": "Sidney", "kind": "elite4", "level": 49, "maps": ["16:0"] },
+    { "name": "Phoebe", "kind": "elite4", "level": 51, "maps": ["16:1"] },
+    { "name": "Glacia", "kind": "elite4", "level": 53, "maps": ["16:2"] },
+    { "name": "Drake", "kind": "elite4", "level": 55, "maps": ["16:3"] },
+    { "name": "Wallace", "kind": "champion", "level": 58, "maps": ["16:4"] }
+  ],
+  "leagueApproachMaps": ["16:10", "16:14"]
+}

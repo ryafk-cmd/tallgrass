@@ -1,0 +1,14 @@
+{
+  "name": "Meadow",
+  "base": "light",
+  "colors": {
+    "TgColorBack": "#F1F5E6",
+    "TgColorSurface1": "#FBFDF4",
+    "TgColorSurface2": "#E4EBD2",
+    "TgColorSurface3": "#D6E0BC",
+    "TgColorText": "#23301A",
+    "TgColorMuted": "#4A5A3A",
+    "TgColorDim": "#6B7A5A",
+    "TgColorAccent": "#2F7D32"
+  }
+}

@@ -1,0 +1,106 @@
+Tallgrass third-party notices
+=============================
+Tallgrass ships or uses the components below. Each stays under its own licence. Where a licence asks for it, the
+exact source of the shipped binary is linked.
+
+mGBA (cores\mgba_libretro.dll)
+  Licence: Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/)
+  Source: https://github.com/libretro/mgba (libretro port) and https://github.com/mgba-emu/mgba
+  Binary: built by Tallgrass from https://github.com/libretro/mgba commit 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+  (reports 0.11-212-7a12d6d), unmodified source; build recipe tools/win/build-core.ps1, commit and SHA-256 in
+  tools/core-pins.json of the Tallgrass source. The core is loaded as a separate library through the libretro interface.
+
+gpSP (cores\gpsp_libretro.dll), used by the Link Room for a two-GBA link
+  Licence: GNU GPL v2 (full text shipped in licenses\gpSP-GPL-2.0.txt)
+  Source: https://github.com/libretro/gpsp commit 5819380c2ffb0900219d700a382ee68c464ebb99. Binary: built by Tallgrass
+  from that commit, unmodified (tools/win/build-core.ps1; SHA-256 in tools/core-pins.json of the Tallgrass source). The
+  core is loaded as a separate library through the libretro interface; it runs on its own open-source BIOS, never a
+  Nintendo BIOS.
+
+SameBoy (cores\sameboy_libretro.dll), used by the Link Room for a two-Game-Boy link
+  Licence: Expat (MIT) License, Copyright (c) 2015-2026 Lior Halphon (full text shipped in licenses\SameBoy-MIT.txt)
+  Source: https://github.com/LIJI32/SameBoy commit 8230189896a8bb6598574d302ba0ad3658f98ab4 (libretro port in its
+  libretro folder). Binary: built by Tallgrass from that commit, unmodified, with SameBoy's own open-source boot ROMs
+  (BootROMs/prebuilt) (tools/win/build-core.ps1; SHA-256 in tools/core-pins.json of the Tallgrass source). The core is
+  loaded as a separate library through the libretro interface; it runs on its own boot code, never a Nintendo boot ROM.
+
+Gambatte (cores\gambatte_libretro.dll), used for Game Boy games while the Game Boy Printer is on
+  Licence: GNU GPL v2 (full text shipped in licenses\gambatte-GPL-2.0.txt)
+  Source: https://github.com/libretro/gambatte-libretro (Gambatte by sinamas, https://github.com/sinamas/gambatte).
+  Binary: built by Tallgrass from https://github.com/libretro/gambatte-libretro commit
+  d9d6cd06382d1ced30de34d56d3609452323dab1, unmodified (tools/win/build-core.ps1; SHA-256 in tools/core-pins.json of the
+  Tallgrass source). The core is loaded as a separate library through the libretro interface; it runs on its own boot code,
+  never a Nintendo boot ROM.
+
+melonDS (cores\melonds_libretro.dll)
+  Licence: GNU GPL v3 (full text shipped in licenses\melonDS-GPL-3.0.txt)
+  Source: https://github.com/libretro/melonDS at commit 66b5d2634cd0a79030562811e6e05f5532f800ba (libretro port of
+  https://github.com/melonDS-emu/melonDS). Tallgrass builds it from that commit with tools/win/build-melonds.ps1
+  (steps and toolchain are in that script and its Dockerfile). The DLL's SHA-256 is in tools/DOWNLOADS.md of the
+  Tallgrass source. It is loaded as a separate library through the libretro interface.
+  Modified (1 Oct 2026, GPL v3): licenses\tallgrass-firmware-wifi.patch (in the Tallgrass source:
+  tools/docker/melonds/tallgrass-firmware-wifi.patch, beside every other Tallgrass patch to melonDS) gives melonDS's generated firmware the Wi-Fi
+  calibration header, access points and fixed user settings that upstream melonDS generates (ported from upstream
+  src/SPI_Firmware.cpp, Copyright 2016-2026 melonDS team), so Pokemon Gen 4-5 games can continue a save.
+  Games run under melonDS's built-in FreeBIOS and that generated firmware; Tallgrass ships and downloads no Nintendo
+  BIOS or firmware.
+
+melonDS DS 1.4.0 (cores\melondsds_libretro.dll)
+  Licence: GNU GPL v3 (full text and the notices of its bundled dependencies shipped in licenses\melonDS-DS-GPL-3.0.txt)
+  Source: https://github.com/JesseTG/melonds-ds at commit f394adbacb5722ee97c1b37c8064da9a25818310, with the JesseTG/melonDS
+  fork at 16f127dbb587a73371827ce79689c5d237c4b59b and 10 more dependencies at the full commits in
+  tools/docker/melondsds/deps.txt of the Tallgrass source. Build recipe: tools/docker/melondsds/ (offline; it rebuilds
+  the same bytes, SHA-256 f0101b34a27d8aa74da773732108e8c92bd096d9db44341d8002f1159c5b6da3, also in tools/core-pins.json).
+  It is loaded as a separate library through the libretro interface and is the default DS core.
+  Modified (15 Nov 2026, GPL v3): licenses\melondsds-rom-one-copy.patch (in the Tallgrass source:
+  tools/docker/melondsds/melondsds-rom-one-copy.patch) keeps one full copy of the game in memory instead
+  of two (the core frees its own copy once the cartridge holds the same bytes and restores it from the cartridge on
+  reset), so a DS game uses about 128 MB less memory. Games run under melonDS's built-in FreeBIOS and generated firmware;
+  Tallgrass ships and downloads no Nintendo BIOS or firmware.
+
+Azahar (cores\azahar_libretro.dll)
+  Licence: GNU GPL v2 (full text shipped in licenses\Azahar-GPL-2.0.txt)
+  Source: https://github.com/azahar-emu/azahar at tag 2126.1.2, commit 9e6f523a57fac9564ac0bf8286db3c3702d301ec, with
+  the submodules that commit pins (Azahar's bundled third-party libraries keep their own licences, listed in that
+  source tree). The core is unmodified; Tallgrass builds its libretro target from that commit with
+  tools/win/build-azahar.ps1 (steps and toolchain are in that script and its Dockerfile). The DLL's SHA-256 is in
+  tools/DOWNLOADS.md of the Tallgrass source. It is loaded as a separate library through the libretro interface.
+  Tallgrass ships and downloads no Nintendo keys, system files or firmware; games must be decrypted dumps.
+
+SDL3 (SDL3.dll)
+  Licence: zlib (https://www.libsdl.org/license.php)
+  Source: https://github.com/libsdl-org/SDL, version pinned in tools/DOWNLOADS.md.
+
+Avalonia UI (Avalonia*.dll)
+  Licence: MIT (https://github.com/AvaloniaUI/Avalonia/blob/master/licence.md)
+
+SkiaSharp (SkiaSharp.dll, libSkiaSharp.dll) and Skia
+  Licence: MIT for the SkiaSharp bindings (https://github.com/mono/SkiaSharp/blob/main/LICENSE.md); Skia itself is BSD 3-clause
+  (https://skia.org/about/licenses). Drawing engine used by Avalonia.
+
+HarfBuzzSharp (HarfBuzzSharp.dll, libHarfBuzzSharp.dll) and HarfBuzz
+  Licence: MIT for the bindings (https://github.com/mono/SkiaSharp/blob/main/LICENSE.md); HarfBuzz is the "Old MIT" licence
+  (https://github.com/harfbuzz/harfbuzz/blob/main/COPYING). Text shaping used by Avalonia.
+
+Velopack (Velopack.dll, Update.exe)
+  Licence: MIT (https://github.com/velopack/velopack/blob/master/LICENSE)
+
+PKHeX.Core (PKHeX.Core.dll)
+  Licence: GNU GPL v3 (https://github.com/kwsch/PKHeX/blob/master/LICENSE)
+  Source: https://github.com/kwsch/PKHeX, version pinned in tools/DOWNLOADS.md.
+  Used to read and write save files (library tiles, Vault, Transfer, Box tidy, and Event gallery).
+
+Plus Jakarta Sans (four TTF files embedded in Tallgrass.App.dll)
+  Licence: SIL Open Font License 1.1 (licenses/PlusJakartaSans-OFL-1.1.txt), copyright 2020 The Plus Jakarta Sans Project Authors
+  (https://github.com/tokotype/PlusJakartaSans). The app's text font.
+
+Phosphor Icons (icons embedded in Tallgrass.App.dll)
+  Licence: MIT, copyright 2023 Phosphor Icons (src/Tallgrass.App/Assets/PHOSPHOR-LICENSE.txt in the Tallgrass source).
+
+Kenney Interface Sounds 1.0 (five WAV files embedded in Tallgrass.App.dll)
+  Licence: CC0 1.0, created by Kenney (www.kenney.nl) (src/Tallgrass.App/Assets/Sounds/KENNEY-LICENSE.txt in the source).
+
+.NET runtime and libraries
+  Licence: MIT (https://github.com/dotnet/runtime/blob/main/LICENSE.TXT)
+
+Pokemon and related names belong to their owners. Tallgrass contains no game data: games are supplied by the user.

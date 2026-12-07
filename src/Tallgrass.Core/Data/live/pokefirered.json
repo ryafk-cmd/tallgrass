@@ -1,0 +1,17 @@
+{
+  "id": "pokefirered",
+  "name": "Pokemon FireRed / LeafGreen (USA)",
+  "generation": 3,
+  "headerTitles": [],
+  "gameCodes": ["BPRE", "BPGE"],
+  "source": "pret/pokefirered symbols branch, pokefirered.sym and pokeleafgreen.sym (fetched 2026-10-01; identical addresses): gPlayerPartyCount 02024029, gPlayerParty 02024284, gSaveBlock1Ptr 03005008, gSaveBlock2Ptr 0300500c. Offsets from include/global.h: SaveBlock1 location.mapGroup 0x4, mapNum 0x5, money 0x290, flags 0xEE0; SaveBlock2 encryptionKey 0xF20; FLAG_BADGE01_GET = 0x800 + 0x20",
+  "blockPointers": ["0x03005008", "0x0300500C"],
+  "partyCount": { "address": "0x02024029" },
+  "partyMons": { "address": "0x02024284" },
+  "partyMonSize": 100,
+  "money": { "at": { "block": 1, "offset": "0x290" }, "size": 4, "encoding": "little", "xor": { "block": 2, "offset": "0xF20" } },
+  "badges": { "at": { "block": 1, "offset": "0xEE0" }, "firstBit": "0x820", "count": 8 },
+  "mapGroup": { "block": 1, "offset": "0x4" },
+  "mapNumber": { "block": 1, "offset": "0x5" },
+  "encounter": { "source": "pret/pokefirered + pokeleafgreen symbols (identical, fetched 2026-10-01): gEnemyParty 0202402c, gMain 030030f0 (callback2 at +4), BattleMainCB2 08011100 (+1 Thumb), gBattleTypeFlags 02022b4c. V163-2 (fetched 2026-10-29, identical): gBattlerPartyIndexes 02023bce (u16[4]), gBattleTypeFlags bit 0 = double, bit 1 = link", "kind": "gba", "foe": { "address": "0x0202402C" }, "callback2": { "address": "0x030030F4" }, "battleCallback": "0x08011101", "typeFlags": { "address": "0x02022B4C" }, "partyIndexes": { "address": "0x02023BCE" } }
+}

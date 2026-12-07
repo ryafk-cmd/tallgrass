@@ -1,0 +1,21 @@
+{
+  "id": "pokeyellow",
+  "name": "Pokemon Yellow",
+  "source": "Levels = the highest level in each leader's, Elite Four member's and champion's party in pret/pokeyellow data/trainers/parties.asm (BrockData ... LanceData, GiovanniData's Viridian Gym party, Rival3Data = the champion rival, top over the three starter variants), fetched 2026-10-01. Map ids = the '; $XX' id of each map_const in pret/pokeyellow constants/map_constants.asm (Gen 1 has map numbers only, so the group is 0). Badge order = badge bits 0-7: Boulder, Cascade, Thunder, Rainbow, Soul, Marsh, Volcano, Earth.",
+  "bosses": [
+    { "name": "Brock", "kind": "gym", "badge": 0, "level": 12, "maps": ["0:54"] },
+    { "name": "Misty", "kind": "gym", "badge": 1, "level": 21, "maps": ["0:65"] },
+    { "name": "Lt. Surge", "kind": "gym", "badge": 2, "level": 28, "maps": ["0:92"] },
+    { "name": "Erika", "kind": "gym", "badge": 3, "level": 32, "maps": ["0:134"] },
+    { "name": "Koga", "kind": "gym", "badge": 4, "level": 50, "maps": ["0:157"] },
+    { "name": "Sabrina", "kind": "gym", "badge": 5, "level": 50, "maps": ["0:178"] },
+    { "name": "Blaine", "kind": "gym", "badge": 6, "level": 54, "maps": ["0:166"] },
+    { "name": "Giovanni", "kind": "gym", "badge": 7, "level": 55, "maps": ["0:45"] },
+    { "name": "Lorelei", "kind": "elite4", "level": 56, "maps": ["0:245"] },
+    { "name": "Bruno", "kind": "elite4", "level": 58, "maps": ["0:246"] },
+    { "name": "Agatha", "kind": "elite4", "level": 60, "maps": ["0:247"] },
+    { "name": "Lance", "kind": "elite4", "level": 62, "maps": ["0:113"] },
+    { "name": "Rival", "kind": "champion", "level": 65, "maps": ["0:120"] }
+  ],
+  "leagueApproachMaps": ["0:9", "0:174"]
+}

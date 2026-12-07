@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Task V115-10a: motion tokens (research report section 5.5). Fast = hover, press and the Big Picture shelf slide, FocusOut = the focus ring
+       easing away, Page = a screen change, Backdrop = a dialog scrim. Reduce Motion (V115-13) makes every one of them zero. Curves: decelerate for
+       things arriving, overshoot only for a scale pop. No page names a duration of its own (QA-2 token lint).
+       V200-18 (look rule 13): three moves only, Hero (tile to hero), ArtFade (background and hero cross-fade) and Launch; every other move is
+       150 ms. Pulse is a loading loop, not a move. -->
+  <x:TimeSpan x:Key="TgMotionFast">0:0:0.15</x:TimeSpan>
+  <x:TimeSpan x:Key="TgMotionFocusOut">0:0:0.15</x:TimeSpan>
+  <x:TimeSpan x:Key="TgMotionPage">0:0:0.15</x:TimeSpan>
+  <x:TimeSpan x:Key="TgMotionBackdrop">0:0:0.15</x:TimeSpan>
+  <!-- V200-18 (look rule 13): a Library or Home cover flies into the Game page hero (Theme/HeroFlight.cs). -->
+  <x:TimeSpan x:Key="TgMotionHero">0:0:0.28</x:TimeSpan>
+  <!-- V200-11 (look rule 13): hero art and the page background cross-fade when the focused or opened game changes. -->
+  <x:TimeSpan x:Key="TgMotionArtFade">0:0:0.25</x:TimeSpan>
+  <!-- V200-17 (look rule 13): Big Picture fades out as a game starts. -->
+  <x:TimeSpan x:Key="TgMotionLaunch">0:0:0.2</x:TimeSpan>
+  <!-- V115-11b: one breath of a loading skeleton (opacity there and back). -->
+  <x:TimeSpan x:Key="TgMotionPulse">0:0:1.4</x:TimeSpan>
+  <x:String x:Key="TgEaseDecelerate">0,0,0,1</x:String>
+  <x:String x:Key="TgEaseOvershoot">0.34,1.56,0.64,1</x:String>
+</ResourceDictionary>

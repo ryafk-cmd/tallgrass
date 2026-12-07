@@ -1,0 +1,21 @@
+{
+  "id": "pokeruby",
+  "name": "Pokemon Ruby / Sapphire",
+  "source": "Levels = the highest level in each leader's party in pret/pokeruby src/data/trainer_parties.h (gTrainerParty_Roxanne ... gTrainerParty_Steven), fetched 2026-10-01; the eighth gym leader is Wallace in this source (Sootopolis). Map ids = group:number from pret/pokeruby data/maps/map_groups.json. Badge order: Stone, Knuckle, Dynamo, Heat, Balance, Feather, Mind, Rain.",
+  "bosses": [
+    { "name": "Roxanne", "kind": "gym", "badge": 0, "level": 15, "maps": ["11:3"] },
+    { "name": "Brawly", "kind": "gym", "badge": 1, "level": 18, "maps": ["3:3"] },
+    { "name": "Wattson", "kind": "gym", "badge": 2, "level": 23, "maps": ["10:0"] },
+    { "name": "Flannery", "kind": "gym", "badge": 3, "level": 28, "maps": ["4:1", "4:2"] },
+    { "name": "Norman", "kind": "gym", "badge": 4, "level": 31, "maps": ["8:1"] },
+    { "name": "Winona", "kind": "gym", "badge": 5, "level": 33, "maps": ["12:1"] },
+    { "name": "Tate & Liza", "kind": "gym", "badge": 6, "level": 42, "maps": ["14:0"] },
+    { "name": "Wallace", "kind": "gym", "badge": 7, "level": 43, "maps": ["15:0", "15:1"] },
+    { "name": "Sidney", "kind": "elite4", "level": 49, "maps": ["16:0"] },
+    { "name": "Phoebe", "kind": "elite4", "level": 51, "maps": ["16:1"] },
+    { "name": "Glacia", "kind": "elite4", "level": 53, "maps": ["16:2"] },
+    { "name": "Drake", "kind": "elite4", "level": 55, "maps": ["16:3"] },
+    { "name": "Steven", "kind": "champion", "level": 58, "maps": ["16:4"] }
+  ],
+  "leagueApproachMaps": ["16:10"]
+}

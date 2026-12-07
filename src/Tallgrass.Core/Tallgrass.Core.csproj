@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Tallgrass.Core</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PKHeX.Core" Version="26.8.26" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <EmbeddedResource Include="Data/hacks-catalogue.json" />
+    <EmbeddedResource Include="Data/pokewalker-courses.json" />
+    <EmbeddedResource Include="Data/nextgoal.json" />
+    <EmbeddedResource Include="Data/berry-growth.json" />
+    <EmbeddedResource Include="Data/weekday-events.json" />
+    <EmbeddedResource Include="Data/legendary-checklist.json" />
+    <EmbeddedResource Include="Data/missing-items.json" />
+    <EmbeddedResource Include="Data/forms.json" />
+    <EmbeddedResource Include="Data/move-stats.json" />
+    <EmbeddedResource Include="Data/live/*.json" />
+    <EmbeddedResource Include="Data/nuzlocke/*.json" />
+    <EmbeddedResource Include="Data/bossteams/*.json" />
+    <EmbeddedResource Include="Data/maps/*.json" />
+    <EmbeddedResource Include="Data/routes/*.json" />
+  </ItemGroup>
+</Project>

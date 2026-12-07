@@ -1,0 +1,26 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Tallgrass.App.App"
+             RequestedThemeVariant="Default">
+  <Application.Styles>
+    <!-- Task V17-3: the Fluent palette comes from the same colours as Theme/Palette/Colours.axaml; V17-4a set the Hub values.
+         V146-6a (TGU-15) mapping, checked by FluentPaletteTests: Accent = TgColorAccent, RegionColor and Alt* = TgColorBack, BaseHigh and
+         BaseMediumHigh = TgColorText, ChromeLow and ChromeMediumLow = TgColorSurface1, ListLow = TgColorSurface2, ListMedium = TgColorSurface3.
+         Light ChromeMedium stays Surface1 and Dark ChromeMedium is Surface2 (the raised Fluent chrome reads on the dark back). -->
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#1A6E47" RegionColor="#E9EEEA"
+                               BaseHigh="#1D2A22" BaseMediumHigh="#1D2A22" BaseMedium="#737C76" BaseMediumLow="#9FA5A0" BaseLow="#E3E9E5"
+                               AltHigh="#E9EEEA" AltMediumHigh="#E9EEEA" AltMedium="#E9EEEA" AltMediumLow="#E9EEEA" AltLow="#E9EEEA"
+                               ChromeLow="#FFFFFF" ChromeMediumLow="#FFFFFF" ChromeMedium="#FFFFFF" ChromeHigh="#AAAFAB"
+                               ListLow="#EEF2EF" ListMedium="#E3E9E5" />
+        <ColorPaletteResources x:Key="Dark" Accent="#3DDC97" RegionColor="#07090C"
+                               BaseHigh="#F3F6F8" BaseMediumHigh="#F3F6F8" BaseMedium="#8F9BA6" BaseMediumLow="#66717B" BaseLow="#2B333B"
+                               AltHigh="#07090C" AltMediumHigh="#07090C" AltMedium="#07090C" AltMediumLow="#07090C" AltLow="#07090C"
+                               ChromeLow="#10151C" ChromeMediumLow="#10151C" ChromeMedium="#171E27" ChromeHigh="#4A5560"
+                               ListLow="#171E27" ListMedium="#202936" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://Tallgrass.App/Theme/Tallgrass.axaml" />
+  </Application.Styles>
+</Application>

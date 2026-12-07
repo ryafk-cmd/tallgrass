@@ -1,0 +1,2 @@
+# Theme contrast baseline (V115-QA3, check C4). Format: theme|foreground token|background token|task that clears it. May only shrink.
+# Empty since V115-10a: ControlEdge (3:1, input borders) replaced the hairline Edge in the pairs; the hairline stays decorative and soft.

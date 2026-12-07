@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Task V115-10a: the type steps (research report section 5.2): Caption 12/16, Body 14/20, BodyLarge 16/24, Subtitle 20/28, Title 28/36,
+       Display 40/48 (size/line height, line heights on the 4 px grid). Ui.ApplyTextSize multiplies both by the Text size setting (100/115/130 %).
+       Weights: Regular body, SemiBold labels, Bold headings. The TextBlock classes that use them are in Tallgrass.axaml (.caption .body .bodylarge
+       .subtitle .title .display, and the older .h1 .h2 .h3 .small .tiny .hint). Text in a button or tab is centred by the control, not by padding tricks. -->
+  <!-- V146-9: caption 12 -> 13 (round-24 audit: 12 px metadata read too small beside the body); the line height stays 16. -->
+  <x:Double x:Key="TgFontCaption">13</x:Double>
+  <x:Double x:Key="TgLineCaption">16</x:Double>
+  <x:Double x:Key="TgFontBody">14</x:Double>
+  <x:Double x:Key="TgLineBody">20</x:Double>
+  <x:Double x:Key="TgFontBodyLarge">16</x:Double>
+  <x:Double x:Key="TgLineBodyLarge">24</x:Double>
+  <x:Double x:Key="TgFontSubtitle">20</x:Double>
+  <x:Double x:Key="TgLineSubtitle">28</x:Double>
+  <x:Double x:Key="TgFontTitle">28</x:Double>
+  <x:Double x:Key="TgLineTitle">36</x:Double>
+  <x:Double x:Key="TgFontDisplay">40</x:Double>
+  <x:Double x:Key="TgLineDisplay">48</x:Double>
+  <!-- LF2-1: the TV step is the game title x1.5 for the sofa (60/72). Roles: caption = metadata only, body = the minimum for explanations
+       and content, body-large = key info, title = page titles, display = the game title. docs/design-system.md has the table. -->
+  <!-- V123-5b: Plus Jakarta Sans sets words tight (word gap 3-5 px at 17 px, measured), so running text gets 0.2 px of letter spacing;
+       headings (.h1 .title .display .h2 .subtitle) keep 0. -->
+  <x:Double x:Key="TgTrackBody">0.2</x:Double>
+  <x:Double x:Key="TgFontTvTitle">60</x:Double>
+  <x:Double x:Key="TgLineTvTitle">72</x:Double>
+  <!-- V146-6a (TGU-13): the other TV screen steps, in the board's 1920x1080 design pixels (the TV page sits in a Viewbox, so these
+       stay fixed; only TvTitle follows the Text size setting). Line, label/card name/pill, play button, and the cover initial letter. -->
+  <x:Double x:Key="TgFontTvLine">30</x:Double>
+  <x:Double x:Key="TgFontTvLabel">24</x:Double>
+  <x:Double x:Key="TgLineTvLabel">32</x:Double>
+  <x:Double x:Key="TgFontTvButton">28</x:Double>
+  <!-- V200-17 (look rule 12): the name under a Big Picture cover, the desktop cover name (Body Large 16/24) at 2x in size, one line. -->
+  <x:Double x:Key="TgFontTvName">32</x:Double>
+  <x:Double x:Key="TgLineTvName">40</x:Double>
+  <!-- V200-19 C2 (look rule 10 at 2x): a Big Picture section heading is the Subtitle step (20/28) doubled; the line under it is TvLine 30/40. -->
+  <x:Double x:Key="TgFontTvHeading">40</x:Double>
+  <x:Double x:Key="TgLineTvHeading">56</x:Double>
+  <x:Double x:Key="TgLineTvLine">40</x:Double>
+  <x:Double x:Key="TgFontCoverInitial">72</x:Double>
+  <FontFamily x:Key="TgFont">avares://Tallgrass.App/Assets/Fonts#Plus Jakarta Sans, Segoe UI Variable, Segoe UI</FontFamily>
+</ResourceDictionary>

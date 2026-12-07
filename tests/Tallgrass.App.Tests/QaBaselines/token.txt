@@ -1,0 +1,2 @@
+# Token lint baseline (V115-QA2, check C3). Format: file|rule|snippet|task that clears it. May only shrink.
+# A hit that is listed here is allowed until its task lands; delete the line when it is gone (test-results/token-lint.txt lists CLEARED lines).

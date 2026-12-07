@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Tallgrass.Platform.Windows</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Tallgrass.Core\Tallgrass.Core.csproj" />
+    <InternalsVisibleTo Include="Tallgrass.Platform.Windows.Tests" />
+  </ItemGroup>
+</Project>

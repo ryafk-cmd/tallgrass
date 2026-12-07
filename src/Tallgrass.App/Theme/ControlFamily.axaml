@@ -1,0 +1,799 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="using:Tallgrass.App.Theme">
+  <!-- Task V115-10b: one family for every control (research report section 5.6). The fix is at the source: Fluent draws every control from named
+       resource keys (ButtonBackground, TextControlBorderBrushFocused, ...), so this file points those keys at the Tg* tokens and every control of a
+       kind changes together. Resting = a Surface2 fill, hover and press = Surface3, disabled = Disabled ink on the resting fill, checked = the accent.
+       Input edges use ControlEdge (3:1) and turn accent on focus. The classes below (.primary .ghost .icon .sm .md .lg) are the sizes and roles;
+       a page picks a class and never a colour. Focus is one ring (a FocusAdorner), not the default dashed adorner. -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+      <!-- Button: secondary by default. -->
+      <StaticResource x:Key="ButtonBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+      <StaticResource x:Key="ButtonBorderBrushDisabled" ResourceKey="TgControlEdgeBrush" />
+      <!-- V143-6b: Surface2 on Back is 1.04:1 in Light, so a secondary button carries the ControlEdge (3.3:1) edge. V146-6a (TGU-11): Dark (1.19:1)
+           and High contrast (1.14:1) plates were as faint, so all three variants now carry it (docs/design-system.md "Secondary button edge"). -->
+      <StaticResource x:Key="TgSecondaryButtonEdgeBrush" ResourceKey="TgControlEdgeBrush" />
+
+      <!-- ToggleButton: off like a secondary button, on = the accent wash with accent ink. -->
+      <StaticResource x:Key="ToggleButtonBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="Transparent" />
+
+      <!-- TextBox (and the box inside NumericUpDown): a Surface2 field with a 3:1 edge, accent edge on focus, placeholder in Dim (4.5:1). -->
+      <StaticResource x:Key="TextControlBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="TgSurface1Brush" />
+      <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="TextControlBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="TgEdgeBrush" />
+      <StaticResource x:Key="TextControlForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundDisabled" ResourceKey="TgDisabledBrush" />
+
+      <!-- ComboBox: the same field, its list on an opaque Surface so text never sits on art. -->
+      <StaticResource x:Key="ComboBoxBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundFocused" ResourceKey="TgSurface1Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundUnfocused" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushDisabled" ResourceKey="TgEdgeBrush" />
+      <StaticResource x:Key="ComboBoxBackgroundBorderBrushFocused" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ComboBoxForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelected" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelectedPointerOver" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelectedPressed" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundSelected" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundSelectedPointerOver" ResourceKey="TgTextBrush" />
+
+      <!-- CheckBox: an unticked box has a 3:1 edge and a hover wash on the whole row; ticked = the accent. -->
+      <SolidColorBrush x:Key="CheckBoxBackgroundUnchecked" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxBackgroundUncheckedPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="CheckBoxBackgroundUncheckedPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundChecked" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxBackgroundCheckedPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="CheckBoxBackgroundCheckedPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedDisabled" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUnchecked" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillChecked" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeChecked" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundChecked" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUnchecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxForegroundChecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedDisabled" ResourceKey="TgDisabledBrush" />
+
+      <!-- RadioButton: the same wash on the row, a 3:1 ring, the accent when chosen. -->
+      <SolidColorBrush x:Key="RadioButtonBackground" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="RadioButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundDisabled" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStroke" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokePointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokePressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokeDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFill" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillDisabled" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStroke" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokePointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokePressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokeDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFill" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFill" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFillPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFillPressed" ResourceKey="TgOnAccentBrush" />
+
+      <!-- ToggleSwitch: a Surface3 track with a 3:1 edge when off (hover fills the track with the control edge, pressed with Dim), the accent when on. -->
+      <StaticResource x:Key="ToggleSwitchFillOff" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleSwitchFillOffPointerOver" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOffPressed" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOffDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOff" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOn" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOn" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOff" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOn" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnDisabled" ResourceKey="TgSurface2Brush" />
+      <!-- V143-6: the disabled label (Fluent 12.1.3 has only the Header key; it colours the whole control) at 3.75:1 on Back, not Fluent's ~2.5:1. -->
+      <StaticResource x:Key="ToggleSwitchHeaderForegroundDisabled" ResourceKey="TgDisabledBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+      <!-- Button: secondary by default. -->
+      <StaticResource x:Key="ButtonBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+      <StaticResource x:Key="ButtonBorderBrushDisabled" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="TgSecondaryButtonEdgeBrush" ResourceKey="TgControlEdgeBrush" />
+
+      <!-- ToggleButton: off like a secondary button, on = the accent wash with accent ink. -->
+      <StaticResource x:Key="ToggleButtonBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="Transparent" />
+
+      <!-- TextBox (and the box inside NumericUpDown): a Surface2 field with a 3:1 edge, accent edge on focus, placeholder in Dim (4.5:1). -->
+      <StaticResource x:Key="TextControlBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="TgSurface1Brush" />
+      <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="TextControlBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="TgEdgeBrush" />
+      <StaticResource x:Key="TextControlForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundDisabled" ResourceKey="TgDisabledBrush" />
+
+      <!-- ComboBox: the same field, its list on an opaque Surface so text never sits on art. -->
+      <StaticResource x:Key="ComboBoxBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundFocused" ResourceKey="TgSurface1Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundUnfocused" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushDisabled" ResourceKey="TgEdgeBrush" />
+      <StaticResource x:Key="ComboBoxBackgroundBorderBrushFocused" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ComboBoxForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelected" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelectedPointerOver" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelectedPressed" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundSelected" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundSelectedPointerOver" ResourceKey="TgTextBrush" />
+
+      <!-- CheckBox: an unticked box has a 3:1 edge and a hover wash on the whole row; ticked = the accent. -->
+      <SolidColorBrush x:Key="CheckBoxBackgroundUnchecked" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxBackgroundUncheckedPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="CheckBoxBackgroundUncheckedPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundChecked" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxBackgroundCheckedPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="CheckBoxBackgroundCheckedPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedDisabled" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUnchecked" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillChecked" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeChecked" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundChecked" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUnchecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxForegroundChecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedDisabled" ResourceKey="TgDisabledBrush" />
+
+      <!-- RadioButton: the same wash on the row, a 3:1 ring, the accent when chosen. -->
+      <SolidColorBrush x:Key="RadioButtonBackground" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="RadioButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundDisabled" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStroke" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokePointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokePressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokeDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFill" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillDisabled" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStroke" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokePointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokePressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokeDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFill" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFill" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFillPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFillPressed" ResourceKey="TgOnAccentBrush" />
+
+      <!-- ToggleSwitch: a Surface3 track with a 3:1 edge when off (hover fills the track with the control edge, pressed with Dim), the accent when on. -->
+      <StaticResource x:Key="ToggleSwitchFillOff" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleSwitchFillOffPointerOver" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOffPressed" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOffDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOff" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOn" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOn" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOff" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOn" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnDisabled" ResourceKey="TgSurface2Brush" />
+      <!-- V143-6: the disabled label (Fluent 12.1.3 has only the Header key; it colours the whole control) at 3.75:1 on Back, not Fluent's ~2.5:1. -->
+      <StaticResource x:Key="ToggleSwitchHeaderForegroundDisabled" ResourceKey="TgDisabledBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static theme:TgThemeVariants.HighContrast}">
+      <!-- Button: secondary by default. -->
+      <StaticResource x:Key="ButtonBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+      <StaticResource x:Key="ButtonBorderBrushDisabled" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="TgSecondaryButtonEdgeBrush" ResourceKey="TgControlEdgeBrush" />
+
+      <!-- ToggleButton: off like a secondary button, on = the accent wash with accent ink. -->
+      <StaticResource x:Key="ToggleButtonBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ToggleButtonBackgroundCheckedDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleButtonForegroundCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="Transparent" />
+
+      <!-- TextBox (and the box inside NumericUpDown): a Surface2 field with a 3:1 edge, accent edge on focus, placeholder in Dim (4.5:1). -->
+      <StaticResource x:Key="TextControlBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="TgSurface1Brush" />
+      <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="TextControlBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="TgEdgeBrush" />
+      <StaticResource x:Key="TextControlForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="TextControlForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundDisabled" ResourceKey="TgDisabledBrush" />
+
+      <!-- ComboBox: the same field, its list on an opaque Surface so text never sits on art. -->
+      <StaticResource x:Key="ComboBoxBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundFocused" ResourceKey="TgSurface1Brush" />
+      <StaticResource x:Key="ComboBoxBackgroundUnfocused" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="TgMutedBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ComboBoxBorderBrushDisabled" ResourceKey="TgEdgeBrush" />
+      <StaticResource x:Key="ComboBoxBackgroundBorderBrushFocused" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ComboBoxForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelected" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelectedPointerOver" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemBackgroundSelectedPressed" ResourceKey="TgSelectedBrush" />
+      <StaticResource x:Key="ComboBoxItemForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundSelected" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ComboBoxItemForegroundSelectedPointerOver" ResourceKey="TgTextBrush" />
+
+      <!-- CheckBox: an unticked box has a 3:1 edge and a hover wash on the whole row; ticked = the accent. -->
+      <SolidColorBrush x:Key="CheckBoxBackgroundUnchecked" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxBackgroundUncheckedPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="CheckBoxBackgroundUncheckedPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundChecked" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxBackgroundCheckedPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="CheckBoxBackgroundCheckedPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedDisabled" Color="Transparent" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUnchecked" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUncheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillChecked" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeChecked" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundChecked" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUnchecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundUncheckedDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="CheckBoxForegroundChecked" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="CheckBoxForegroundCheckedDisabled" ResourceKey="TgDisabledBrush" />
+
+      <!-- RadioButton: the same wash on the row, a 3:1 ring, the accent when chosen. -->
+      <SolidColorBrush x:Key="RadioButtonBackground" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonBackgroundPointerOver" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="RadioButtonBackgroundPressed" ResourceKey="TgSurface3Brush" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundDisabled" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonForeground" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonForegroundDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStroke" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokePointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokePressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseStrokeDisabled" ResourceKey="TgDisabledBrush" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFill" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="RadioButtonOuterEllipseFillDisabled" Color="Transparent" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStroke" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokePointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokePressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedStrokeDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFill" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="RadioButtonOuterEllipseCheckedFillDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFill" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFillPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="RadioButtonCheckGlyphFillPressed" ResourceKey="TgOnAccentBrush" />
+
+      <!-- ToggleSwitch: a Surface3 track with a 3:1 edge when off (hover fills the track with the control edge, pressed with Dim), the accent when on. -->
+      <StaticResource x:Key="ToggleSwitchFillOff" ResourceKey="TgSurface3Brush" />
+      <StaticResource x:Key="ToggleSwitchFillOffPointerOver" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOffPressed" ResourceKey="TgDimBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOffDisabled" ResourceKey="TgSurface2Brush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOff" ResourceKey="TgControlEdgeBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOffDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOn" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchFillOnDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOn" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnPointerOver" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnPressed" ResourceKey="TgAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchStrokeOnDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOff" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffPointerOver" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffPressed" ResourceKey="TgTextBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOffDisabled" ResourceKey="TgDisabledBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOn" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="TgOnAccentBrush" />
+      <StaticResource x:Key="ToggleSwitchKnobFillOnDisabled" ResourceKey="TgSurface2Brush" />
+      <!-- V143-6: the disabled label (Fluent 12.1.3 has only the Header key; it colours the whole control) at 3.75:1 on Back, not Fluent's ~2.5:1. -->
+      <StaticResource x:Key="ToggleSwitchHeaderForegroundDisabled" ResourceKey="TgDisabledBrush" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- Roles: primary = the accent fill (the .cta look), ghost = no fill until hover, icon = a square target. -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.primary /template/ ContentPresenter#PART_ContentPresenter, Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <!-- V115-G3/G6: the primary action reads as one: a bold label (every plain button is already semibold, so semibold here changed nothing), a soft lift on hover, a darker press (the 0.98 sink is global). -->
+  <Style Selector="Button.primary, Button.cta">
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <!-- LF2-1: the big actions use the large button radius (12); normal buttons keep button (10) from Tallgrass.axaml. -->
+  <Style Selector="Button.cta, Button.lg, ToggleButton.lg">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusButtonLarge}" />
+  </Style>
+  <Style Selector="Button.primary:pointerover, Button.cta:pointerover">
+    <Setter Property="Opacity" Value="0.92" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.cta:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BoxShadow" Value="0 4 14 0 #38000000" />
+  </Style>
+  <Style Selector="Button.primary:pressed, Button.cta:pressed">
+    <Setter Property="Opacity" Value="0.78" />
+  </Style>
+  <!-- The hero variant: the Play / Continue button on the game page (icon and label, larger, rounder). -->
+  <!-- V200-19 LF A1 (look rule 7): the Home Continue tile's Play is 56 tall (70 px at 125 %), so a two-line Display title fits above it. -->
+  <Style Selector="Button.cta.hero">
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Padding" Value="40,12" />
+    <Setter Property="FontSize" Value="{DynamicResource TgFontSubtitle}" />
+  </Style>
+  <!-- ESC-7: a disabled primary action keeps its label legible (muted ink on an object fill with an edge, at least 4.5:1) instead of dimming the whole control to half opacity (the Link Room Start label was about 2:1). -->
+  <Style Selector="Button.primary:disabled, Button.cta:disabled">
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.cta:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgControlEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Button.ghost, ToggleButton.ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="Button.ghost /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.ghost /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="Button.ghost:pressed /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.ghost:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+  </Style>
+  <Style Selector="Button.ghost:disabled /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.ghost:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TgDisabledBrush}" />
+  </Style>
+  <!-- V162-RL: a pinned Recent finder search's star takes the accent ink; it sits after the .ghost block because the later style wins. -->
+  <Style Selector="Button.ghost.recentpin.pinned">
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Button.ghost.recentpin.pinned /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- V143-6b: a secondary button takes the TgSecondaryButtonEdgeBrush edge (ControlEdge in every look since V146-6a) in every state but
+       disabled (Fluent's disabled edge stays). The same role list as V122-6 below, plus padkey (its own edge): card-like buttons stay edgeless. -->
+  <Style Selector="Button:not(:disabled):not(.primary):not(.cta):not(.ghost):not(.icon):not(.cover):not(.hubcard):not(.tvcard):not(.stylecard):not(.subnav):not(.dexchip):not(.tvpill):not(.party):not(.onzone):not(.nav):not(.tvplay):not(.chip):not(.padkey) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgSecondaryButtonEdgeBrush}" />
+  </Style>
+  <!-- V143-6b: a plain ToggleButton (Home "Filter") off reads like a secondary button and takes the same edge; on keeps the accent wash. Chips, pills,
+       nav and style cards stay edgeless. -->
+  <Style Selector="ToggleButton:not(:checked):not(:disabled):not(.ghost):not(.icon):not(.nav):not(.chip):not(.dexchip):not(.stylecard):not(.tvpill) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgSecondaryButtonEdgeBrush}" />
+  </Style>
+  <!-- V146-1: in Light an unchosen chip (Surface2 on Back, 1.04:1) read as faint text beside its chosen partner (Battle, Wi-Fi); it takes the
+       same edge as a secondary button (all three looks since V146-6a). -->
+  <Style Selector="ToggleButton.chip:not(:checked):not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgSecondaryButtonEdgeBrush}" />
+  </Style>
+  <!-- V122-6: in Dark a card and a secondary button share the Surface2 fill, so a plain button in a card (Wi-Fi Cancel, End session) read as
+       bare text; inside a card a secondary button keeps the ControlEdge (3:1) edge. Filled, transparent and card-like roles are left alone.
+       V170-3: a round icon button (the Vault box arrows) is a secondary button too: without the edge its chevron sat bare on the card. -->
+  <Style Selector="Border.card Button:not(.primary):not(.cta):not(.ghost):not(.cover):not(.hubcard):not(.tvcard):not(.stylecard):not(.subnav):not(.dexchip):not(.tvpill):not(.party):not(.onzone):not(.nav):not(.tvplay):not(.chip) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgControlEdgeBrush}" />
+  </Style>
+  <Style Selector="Button.icon, ToggleButton.icon">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="MinWidth" Value="{DynamicResource TgHitTarget}" />
+    <Setter Property="Padding" Value="0,8,0,0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- Sizes (pill height): sm 32 and md 40 for dense desktop rows, the default 44 is the touch target, lg 56 for the one big action. A page that uses
+       sm or md must keep a 44 px target around it; none does yet. Padding keeps the 10a label correction (top 8 px more than bottom's, minus 4). -->
+  <!-- V200-13: sm's top was 8, which layout lint measured as the label ink 2.3 px low in the 32 box (the first sm buttons on a QA screen);
+       a stretched label follows the top padding 1:1 (4 gave 1.7 high), so the label centres between even paddings instead (within 1 px). -->
+  <Style Selector="Button.sm, ToggleButton.sm">
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.md, ToggleButton.md">
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="16,8,16,0" />
+  </Style>
+  <!-- V200-16: the first lg buttons on a QA screen (the first run) measured the label 1.7 px high with 24,16,24,8 and 2.3 px low with
+       a top of 20 (it follows the top 1:1), so lg centres the label between even paddings like sm (V200-13). -->
+  <Style Selector="Button.lg, ToggleButton.lg">
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Padding" Value="24,12" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- Inputs: the field radius, a 1 px edge that goes to 2 px accent on focus (Fluent's own focus border thickness resource). -->
+  <Style Selector="TextBox, NumericUpDown, ComboBox">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+  <!-- Fluent draws the check/radio glyph in a 32 px cell pinned to the top while the label centres in the 44 px target, so the glyph rode 6 px high. -->
+  <Style Selector="CheckBox /template/ Grid > Grid, RadioButton /template/ Grid > Grid">
+    <Setter Property="Margin" Value="0,6,0,0" />
+  </Style>
+  <Style Selector="TextBox">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <!-- V123-5d: a multi-line box (Notes, Cheat codes) starts its text at the top; centred it floated mid-box with empty bands above and below. -->
+  <Style Selector="TextBox[AcceptsReturn=True]">
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <Style Selector="NumericUpDown">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- Motion: hover and press ease in over the Fast token; Reduce Motion (V115-13) zeroes the token. -->
+  <Style Selector="Button, ToggleButton">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="{DynamicResource TgMotionFast}" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="{DynamicResource TgMotionFast}" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <!-- V115-11b: the one place boldness is spent. A hovered or key-focused cover card lifts (hover shadow, accent edge, from Tallgrass.axaml) and
+       grows to 1.05 over its neighbours; pressed sinks to 0.98 (also the nav pills and every other button, from Tallgrass.axaml). -->
+  <Style Selector="Button.cover:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.04)" />
+    <Setter Property="ZIndex" Value="1" />
+  </Style>
+  <!-- V200-10 (look rule 9): key focus grows a little more than hover. -->
+  <Style Selector="Button.cover:focus-visible">
+    <Setter Property="RenderTransform" Value="scale(1.08)" />
+    <Setter Property="ZIndex" Value="1" />
+  </Style>
+  <Style Selector="Button.cover:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.98)" />
+  </Style>
+  <!-- D-06: a disabled card (a game that is running or being checked) reads as such; the whole card dims. -->
+  <Style Selector="Button.cover:disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- Focus: one ring for every control, drawn by the focus adorner on keyboard focus only (replaces the dashed default). The ring sits 2 px outside
+       the control and follows its shape (LF2-1 FollowControl: the control's own corner plus the ring offset, so pills stay pills), field radius for inputs. -->
+  <Style Selector="Button, ToggleButton">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-4" Stroke="{DynamicResource TgAccentBrush}" FollowControl="True" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <!-- V115-G5: the hero is always a dark scene, but the adorner layer sits outside its dark scope: a Light ring (dark green) on the scrim was 2.2:1. -->
+  <Style Selector="Border.hero Button">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-4" Stroke="{DynamicResource TgHeroRingBrush}" FollowControl="True" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.cover">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-8" Stroke="{DynamicResource TgAccentBrush}" FollowControl="True" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.hubcard, Button.subnav">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-4" Stroke="{DynamicResource TgAccentBrush}" FollowControl="True" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.tvcard, ToggleButton.stylecard">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-3" Stroke="{DynamicResource TgAccentBrush}" FollowControl="True" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <!-- V115-12c: the TV Play pill is coral, so an accent ring vanishes into it; a white ring, 8 px out, reads from the sofa. -->
+  <Style Selector="Button.tvplay">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-8" Stroke="{DynamicResource TgTextBrush}" FollowControl="True" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.party">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-3" Stroke="{DynamicResource TgAccentBrush}" FollowControl="True" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <!-- List rows sit on the 4 px grid (Fluent's 12,9,12,12 does not): V115-13a, D-15. -->
+  <Style Selector="ListBoxItem">
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+  <!-- V141-5: Fluent lit a chosen row as a solid accent bar with square ends (Team builder, Event gallery); it now takes the same accent
+       wash as a chosen chip, slot or style card, rounded, with the normal text colour. -->
+  <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedHoverBrush}" />
+  </Style>
+  <!-- V125-5b: an ON switch has no border to restyle and its track is the accent in every state, so hover and press let the surface through the
+       track (it follows any game accent or theme pack, no second accent token), and the switch gets the same outside ring as a check box. -->
+  <Style Selector="ToggleSwitch:checked:pointerover /template/ Border#SwitchKnobBounds">
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector="ToggleSwitch:checked:pressed /template/ Border#SwitchKnobBounds">
+    <Setter Property="Opacity" Value="0.6" />
+  </Style>
+  <Style Selector="CheckBox, RadioButton, ListBoxItem, ComboBox, ToggleSwitch">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <theme:FocusRing AdornerLayer.IsClipEnabled="False" Margin="-2" Stroke="{DynamicResource TgAccentBrush}" Radius="14" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+</Styles>

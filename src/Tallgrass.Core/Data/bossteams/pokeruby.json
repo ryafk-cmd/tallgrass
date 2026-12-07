@@ -1,0 +1,21 @@
+{
+  "id": "pokeruby",
+  "name": "Pokemon Ruby / Sapphire",
+  "generation": 3,
+  "source": "Parties = pret/pokeruby src/data/trainer_parties.h (gTrainerParty_Roxanne ... gTrainerParty_Steven; first fights, not rematches; Wallace is the eighth gym leader and Steven the champion in this game), fetched 2026-10-13. Species are national dex numbers (mapped through pret/pokeemerald include/constants/pokedex.h); levels are each Pokemon's own level. Types come from PKHeX's Gen 3 table at run time, not from this file.",
+  "bosses": [
+    { "name": "Roxanne", "teams": [{ "variant": null, "party": [{ "species": 74, "level": 14 },{ "species": 299, "level": 15 }] }] },
+    { "name": "Brawly", "teams": [{ "variant": null, "party": [{ "species": 66, "level": 17 },{ "species": 296, "level": 18 }] }] },
+    { "name": "Wattson", "teams": [{ "variant": null, "party": [{ "species": 81, "level": 22 },{ "species": 100, "level": 20 },{ "species": 82, "level": 23 }] }] },
+    { "name": "Flannery", "teams": [{ "variant": null, "party": [{ "species": 218, "level": 26 },{ "species": 218, "level": 26 },{ "species": 324, "level": 28 }] }] },
+    { "name": "Norman", "teams": [{ "variant": null, "party": [{ "species": 289, "level": 28 },{ "species": 288, "level": 30 },{ "species": 289, "level": 31 }] }] },
+    { "name": "Winona", "teams": [{ "variant": null, "party": [{ "species": 277, "level": 31 },{ "species": 279, "level": 30 },{ "species": 227, "level": 32 },{ "species": 334, "level": 33 }] }] },
+    { "name": "Tate & Liza", "teams": [{ "variant": null, "party": [{ "species": 337, "level": 42 },{ "species": 338, "level": 42 }] }] },
+    { "name": "Wallace", "teams": [{ "variant": null, "party": [{ "species": 370, "level": 40 },{ "species": 340, "level": 42 },{ "species": 364, "level": 40 },{ "species": 119, "level": 42 },{ "species": 350, "level": 43 }] }] },
+    { "name": "Sidney", "teams": [{ "variant": null, "party": [{ "species": 262, "level": 46 },{ "species": 275, "level": 48 },{ "species": 332, "level": 46 },{ "species": 319, "level": 48 },{ "species": 359, "level": 49 }] }] },
+    { "name": "Phoebe", "teams": [{ "variant": null, "party": [{ "species": 356, "level": 48 },{ "species": 354, "level": 49 },{ "species": 302, "level": 50 },{ "species": 354, "level": 49 },{ "species": 356, "level": 51 }] }] },
+    { "name": "Glacia", "teams": [{ "variant": null, "party": [{ "species": 362, "level": 50 },{ "species": 364, "level": 50 },{ "species": 364, "level": 52 },{ "species": 362, "level": 52 },{ "species": 365, "level": 53 }] }] },
+    { "name": "Drake", "teams": [{ "variant": null, "party": [{ "species": 372, "level": 52 },{ "species": 334, "level": 54 },{ "species": 330, "level": 53 },{ "species": 330, "level": 53 },{ "species": 373, "level": 55 }] }] },
+    { "name": "Steven", "teams": [{ "variant": null, "party": [{ "species": 227, "level": 57 },{ "species": 344, "level": 55 },{ "species": 306, "level": 56 },{ "species": 346, "level": 56 },{ "species": 348, "level": 56 },{ "species": 376, "level": 58 }] }] }
+  ]
+}

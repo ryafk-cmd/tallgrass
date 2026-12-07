@@ -1,0 +1,15 @@
+{
+  "id": "pokered",
+  "name": "Pokemon Red / Blue (USA, Europe)",
+  "generation": 1,
+  "headerTitles": ["POKEMON RED", "POKEMON BLUE"],
+  "gameCodes": [],
+  "source": "pret/pokered symbols branch, pokered.sym (fetched 2026-09-30): wPartyCount d163, wPartyMons d16b, wPlayerMoney d347, wObtainedBadges d356, wCurMap d35e",
+  "partyCount": { "address": "0xD163" },
+  "partyMons": { "address": "0xD16B" },
+  "partyMonSize": 44,
+  "money": { "at": { "address": "0xD347" }, "size": 3, "encoding": "bcd" },
+  "badges": { "at": { "address": "0xD356" }, "firstBit": 0, "count": 8 },
+  "mapNumber": { "address": "0xD35E" },
+  "encounter": { "source": "pret/pokered symbols (fetched 2026-10-01): wIsInBattle d057 (1 = wild), wEnemyMonSpecies cfe5 (internal index), wEnemyMonDVs cff1, wEnemyMonLevel cff3. V163-2 (pokered + pokeblue symbols fetched 2026-10-29, identical): wIsInBattle 2 = trainer, wEnemyMon cfe5 (battle struct), wLinkState d12b (4 = LINK_STATE_BATTLING). V181-2 (pokered + pokeblue symbols fetched 2026-11-01, identical; proved live in Red, plans/V181-1.md): wPlayerMonNumber cc2f = the party slot out now", "kind": "gb1", "battle": { "address": "0xD057" }, "wildValues": [1], "trainerValues": [2], "species": { "address": "0xCFE5" }, "level": { "address": "0xCFF3" }, "dvs": { "address": "0xCFF1" }, "enemyMon": { "address": "0xCFE5" }, "link": { "address": "0xD12B" }, "linkValue": 4, "playerSlot": { "address": "0xCC2F" } }
+}

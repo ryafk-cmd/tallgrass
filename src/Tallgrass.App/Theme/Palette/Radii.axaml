@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Task V115-10a: corner radii by role, not by size (research report section 5.3). LF2-1 (outside audit 1.15): pill 999 ONLY for chips,
+       segmented choices, nav and round icon buttons; normal buttons are button 10, large/call-to-action buttons button-large 12; card = cards
+       and tiles; hero = the game hero and large panels; overlay = menus, dialogs and toasts; input = fields. TgRadius and TgRadiusSmall are the
+       older names of card and tile and stay so no page changes. Full table and rules: docs/design-system.md. -->
+  <CornerRadius x:Key="TgRadiusPill">999</CornerRadius>
+  <CornerRadius x:Key="TgRadiusButton">10</CornerRadius>
+  <CornerRadius x:Key="TgRadiusButtonLarge">12</CornerRadius>
+  <CornerRadius x:Key="TgRadiusCard">12</CornerRadius>
+  <CornerRadius x:Key="TgRadiusHero">20</CornerRadius>
+  <CornerRadius x:Key="TgRadiusOverlay">24</CornerRadius>
+  <CornerRadius x:Key="TgRadiusInput">4</CornerRadius>
+  <CornerRadius x:Key="TgRadius">12</CornerRadius>
+  <CornerRadius x:Key="TgRadiusSmall">8</CornerRadius>
+  <!-- V200-17 (look rule 12): a Big Picture cover, the desktop cover radius (TgRadiusSmall 8) at 2x. -->
+  <CornerRadius x:Key="TgRadiusTvCover">16</CornerRadius>
+</ResourceDictionary>

@@ -1,0 +1,16 @@
+{
+  "id": "pokeruby",
+  "name": "Pokemon Ruby / Sapphire (USA)",
+  "generation": 3,
+  "headerTitles": [],
+  "gameCodes": ["AXVE", "AXPE"],
+  "source": "pret/pokeruby symbols branch, pokeruby.sym and pokesapphire.sym (fetched 2026-10-01; identical addresses): gPlayerPartyCount 03004350, gPlayerParty 03004360, gSaveBlock1 02025734 (a fixed address in Ruby/Sapphire, no pointer, no encryption key). Offsets from include/global.h: location.mapGroup 0x4, mapNum 0x5, money 0x490, flags 0x1220; FLAG_BADGE01_GET = 0x800 + 0x7. Addresses below are gSaveBlock1 + offset.",
+  "partyCount": { "address": "0x03004350" },
+  "partyMons": { "address": "0x03004360" },
+  "partyMonSize": 100,
+  "money": { "at": { "address": "0x02025BC4" }, "size": 4, "encoding": "little" },
+  "badges": { "at": { "address": "0x02026954" }, "firstBit": "0x807", "count": 8 },
+  "mapGroup": { "address": "0x02025738" },
+  "mapNumber": { "address": "0x02025739" },
+  "encounter": { "source": "pret/pokeruby + pokesapphire symbols (identical, fetched 2026-10-01): gEnemyParty 030045c0, gMain 03001770 (callback2 at +4), BattleMainCB2 0800f808 (+1 Thumb), gBattleTypeFlags 020239f8. V163-2 (fetched 2026-10-29, identical): gBattlerPartyIndexes 02024a6a (u16[4]), gBattleTypeFlags bit 0 = double, bit 1 = link", "kind": "gba", "foe": { "address": "0x030045C0" }, "callback2": { "address": "0x03001774" }, "battleCallback": "0x0800F809", "typeFlags": { "address": "0x020239F8" }, "partyIndexes": { "address": "0x02024A6A" } }
+}

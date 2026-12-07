@@ -1,0 +1,21 @@
+{
+  "id": "pokefirered",
+  "name": "Pokemon FireRed / LeafGreen",
+  "generation": 3,
+  "source": "Parties = pret/pokefirered src/data/trainer_parties.h (sParty_LeaderBrock ... sParty_EliteFourLance; Champion = sParty_ChampionFirstSquirtle, ...Bulbasaur, ...Charmander, one team per rival starter, named by his last Pokemon; first fights, not rematches), fetched 2026-10-13. Species are national dex numbers (mapped through pret/pokeemerald include/constants/pokedex.h); levels are each Pokemon's own level. Types come from PKHeX's Gen 3 table at run time, not from this file.",
+  "bosses": [
+    { "name": "Brock", "teams": [{ "variant": null, "party": [{ "species": 74, "level": 12 },{ "species": 95, "level": 14 }] }] },
+    { "name": "Misty", "teams": [{ "variant": null, "party": [{ "species": 120, "level": 18 },{ "species": 121, "level": 21 }] }] },
+    { "name": "Lt. Surge", "teams": [{ "variant": null, "party": [{ "species": 100, "level": 21 },{ "species": 25, "level": 18 },{ "species": 26, "level": 24 }] }] },
+    { "name": "Erika", "teams": [{ "variant": null, "party": [{ "species": 71, "level": 29 },{ "species": 114, "level": 24 },{ "species": 45, "level": 29 }] }] },
+    { "name": "Koga", "teams": [{ "variant": null, "party": [{ "species": 109, "level": 37 },{ "species": 89, "level": 39 },{ "species": 109, "level": 37 },{ "species": 110, "level": 43 }] }] },
+    { "name": "Sabrina", "teams": [{ "variant": null, "party": [{ "species": 64, "level": 38 },{ "species": 122, "level": 37 },{ "species": 49, "level": 38 },{ "species": 65, "level": 43 }] }] },
+    { "name": "Blaine", "teams": [{ "variant": null, "party": [{ "species": 58, "level": 42 },{ "species": 77, "level": 40 },{ "species": 78, "level": 42 },{ "species": 59, "level": 47 }] }] },
+    { "name": "Giovanni", "teams": [{ "variant": null, "party": [{ "species": 111, "level": 45 },{ "species": 51, "level": 42 },{ "species": 31, "level": 44 },{ "species": 34, "level": 45 },{ "species": 111, "level": 50 }] }] },
+    { "name": "Lorelei", "teams": [{ "variant": null, "party": [{ "species": 87, "level": 52 },{ "species": 91, "level": 51 },{ "species": 80, "level": 52 },{ "species": 124, "level": 54 },{ "species": 131, "level": 54 }] }] },
+    { "name": "Bruno", "teams": [{ "variant": null, "party": [{ "species": 95, "level": 51 },{ "species": 107, "level": 53 },{ "species": 106, "level": 53 },{ "species": 95, "level": 54 },{ "species": 68, "level": 56 }] }] },
+    { "name": "Agatha", "teams": [{ "variant": null, "party": [{ "species": 94, "level": 54 },{ "species": 42, "level": 54 },{ "species": 93, "level": 53 },{ "species": 24, "level": 56 },{ "species": 94, "level": 58 }] }] },
+    { "name": "Lance", "teams": [{ "variant": null, "party": [{ "species": 130, "level": 56 },{ "species": 148, "level": 54 },{ "species": 148, "level": 54 },{ "species": 142, "level": 58 },{ "species": 149, "level": 60 }] }] },
+    { "name": "Champion", "teams": [{ "variant": "Blastoise", "party": [{ "species": 18, "level": 59 },{ "species": 65, "level": 57 },{ "species": 112, "level": 59 },{ "species": 59, "level": 59 },{ "species": 103, "level": 61 },{ "species": 9, "level": 63 }] },{ "variant": "Venusaur", "party": [{ "species": 18, "level": 59 },{ "species": 65, "level": 57 },{ "species": 112, "level": 59 },{ "species": 130, "level": 59 },{ "species": 59, "level": 61 },{ "species": 3, "level": 63 }] },{ "variant": "Charizard", "party": [{ "species": 18, "level": 59 },{ "species": 65, "level": 57 },{ "species": 112, "level": 59 },{ "species": 103, "level": 59 },{ "species": 130, "level": 61 },{ "species": 6, "level": 63 }] }] }
+  ]
+}

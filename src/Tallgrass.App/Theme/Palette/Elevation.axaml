@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:theme="using:Tallgrass.App.Theme">
+  <!-- Task V115-10a: three elevations (research report section 5.4); a shadow is a depth cue, never decoration. Rest = a card sitting on the page,
+       Hover = the lifted card, Overlay = menus, dialogs, toasts. LF2-1: once per look, so use BoxShadow="{DynamicResource TgElevationRest}".
+       Light carries depth with stronger two-layer shadows tinted with its text colour, so its cards drop the 1 px edge (TgCardEdge 0);
+       Dark and HighContrast keep the edge because a shadow barely reads on near-black. docs/design-system.md has the table. -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <BoxShadows x:Key="TgElevationRest">0 1 3 0 #1F1D2A22, 0 4 14 0 #291D2A22</BoxShadows>
+      <BoxShadows x:Key="TgElevationHover">0 2 4 0 #1A1D2A22, 0 12 28 0 #2E1D2A22</BoxShadows>
+      <BoxShadows x:Key="TgElevationOverlay">0 4 8 0 #1F1D2A22, 0 24 56 0 #401D2A22</BoxShadows>
+      <Thickness x:Key="TgCardEdge">0</Thickness>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <BoxShadows x:Key="TgElevationRest">0 2 8 0 #40000000</BoxShadows>
+      <BoxShadows x:Key="TgElevationHover">0 8 24 0 #66000000</BoxShadows>
+      <BoxShadows x:Key="TgElevationOverlay">0 16 48 0 #80000000</BoxShadows>
+      <Thickness x:Key="TgCardEdge">1</Thickness>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="{x:Static theme:TgThemeVariants.HighContrast}">
+      <BoxShadows x:Key="TgElevationRest">0 2 8 0 #40000000</BoxShadows>
+      <BoxShadows x:Key="TgElevationHover">0 8 24 0 #66000000</BoxShadows>
+      <BoxShadows x:Key="TgElevationOverlay">0 16 48 0 #80000000</BoxShadows>
+      <Thickness x:Key="TgCardEdge">1</Thickness>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

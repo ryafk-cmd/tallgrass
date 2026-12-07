@@ -1,0 +1,161 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:theme="using:Tallgrass.App.Theme">
+  <!-- Task V115-10a: colour tokens in layers (research report section 5.1), once per look.
+       Primitives = TgColor* (raw values, named for what they are). Element layer = Tg*Brush (named for the job: Back, Surface1..3, Text, Muted,
+       Dim, Accent, ControlEdge...); pages and styles only ever use the Tg*Brush keys, so a look changes in this file alone.
+       Dark is the Hub look (near-black, Emerald accent, tinted surface steps). Light is its own palette, not an inversion.
+       HighContrast is a full look for a high-contrast switch (white on black, yellow accent, white edges); ThemeContrastTests holds all three to WCAG.
+       LF2-1 surface roles: Back = the ground, Zone (Surface1) = a page region or panel, Object (Surface2) = a card for a real thing (a game, a
+       Pokemon, a save, a device), Raised (Surface3) = hovered, focused or held. Groups of settings are not cards: spacing and dividers. -->
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="TgColorBack">#E9EEEA</Color>
+      <Color x:Key="TgColorSurface1">#FFFFFF</Color>
+      <Color x:Key="TgColorSurface2">#EEF2EF</Color>
+      <Color x:Key="TgColorSurface3">#E3E9E5</Color>
+      <Color x:Key="TgColorText">#1D2A22</Color>
+      <Color x:Key="TgColorMuted">#4C5851</Color>
+      <Color x:Key="TgColorDim">#56615A</Color><!-- V146-6a (CONTRAST-TG): was #5B665F, 4.39 on the hovered chosen wash. -->
+      <Color x:Key="TgColorDisabled">#707B74</Color>
+      <!-- Editor audit 15 Oct (TGU-8): the accent is also text (nav, kicker, counts), so it holds 4.5:1 on every Light surface and wash
+           (#1E7F52 was 3.73 on the nav wash over Surface3, 4.05 on Surface3); Warn likewise (#AD4F08 was 4.37 on Surface3). Same hues, darker. -->
+      <Color x:Key="TgColorAccent">#1A6E47</Color>
+      <Color x:Key="TgColorOnAccent">#FFFFFF</Color>
+      <Color x:Key="TgColorWarn">#A64C08</Color>
+      <Color x:Key="TgColorControlEdge">#7A857E</Color>
+      <Color x:Key="TgColorHairline">#1F1D2A22</Color>
+      <!-- V150-5: Vault box slot edge; the 12 % hairline was 1.3:1 on white, so the empty grid dissolved. About 2.1:1. -->
+      <Color x:Key="TgColorSlotEdge">#AEB6B1</Color>
+      <Color x:Key="TgColorAccentWash">#142F8F5B</Color>
+      <Color x:Key="TgColorAccentSelected">#E6F3EC</Color>
+      <Color x:Key="TgColorAccentSelectedHover">#D8EBE0</Color>
+      <Color x:Key="TgColorAccentChosen">#D8EBE0</Color>
+      <Color x:Key="TgColorAccentChosenHover">#C9E3D4</Color>
+
+      <SolidColorBrush x:Key="TgBackBrush" Color="{DynamicResource TgColorBack}" />
+      <SolidColorBrush x:Key="TgSurfaceBrush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgSurface1Brush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgSurface2Brush" Color="{DynamicResource TgColorSurface2}" />
+      <SolidColorBrush x:Key="TgSurface3Brush" Color="{DynamicResource TgColorSurface3}" />
+      <SolidColorBrush x:Key="TgZoneBrush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgObjectBrush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgRaisedBrush" Color="{DynamicResource TgColorSurface3}" />
+      <SolidColorBrush x:Key="TgTextBrush" Color="{DynamicResource TgColorText}" />
+      <SolidColorBrush x:Key="TgMutedBrush" Color="{DynamicResource TgColorMuted}" />
+      <SolidColorBrush x:Key="TgDimBrush" Color="{DynamicResource TgColorDim}" />
+      <SolidColorBrush x:Key="TgDisabledBrush" Color="{DynamicResource TgColorDisabled}" />
+      <SolidColorBrush x:Key="TgNavOnBrush" Color="{DynamicResource TgColorAccentWash}" />
+      <SolidColorBrush x:Key="TgAccentBrush" Color="{DynamicResource TgColorAccent}" />
+      <SolidColorBrush x:Key="TgOnAccentBrush" Color="{DynamicResource TgColorOnAccent}" />
+      <SolidColorBrush x:Key="TgEdgeBrush" Color="{DynamicResource TgColorHairline}" />
+      <SolidColorBrush x:Key="TgSlotEdgeBrush" Color="{DynamicResource TgColorSlotEdge}" />
+      <SolidColorBrush x:Key="TgControlEdgeBrush" Color="{DynamicResource TgColorControlEdge}" />
+      <SolidColorBrush x:Key="TgWarnBrush" Color="{DynamicResource TgColorWarn}" />
+      <SolidColorBrush x:Key="TgSelectedBrush" Color="{DynamicResource TgColorAccentSelected}" />
+      <SolidColorBrush x:Key="TgSelectedHoverBrush" Color="{DynamicResource TgColorAccentSelectedHover}" />
+      <SolidColorBrush x:Key="TgChosenBrush" Color="{DynamicResource TgColorAccentChosen}" />
+      <SolidColorBrush x:Key="TgChosenHoverBrush" Color="{DynamicResource TgColorAccentChosenHover}" />
+    </ResourceDictionary>
+
+    <!-- V17-4a: the Hub look (artifacts/v17-design-v2/BRIEF.md "Tokens"). Glass = rgba(18,22,28,.55) with a 1 px rgba(255,255,255,.12) edge (Avalonia has
+         no backdrop blur on a plain Border, so the glass is the translucent fill only) and is kept for overlays; cards and chips use the opaque Surface steps.
+         Accent = Emerald by default; GameAccent.For(title) gives each game its own. -->
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="TgColorBack">#07090C</Color>
+      <Color x:Key="TgColorGlass">#8C12161C</Color>
+      <Color x:Key="TgColorSurface1">#10151C</Color>
+      <Color x:Key="TgColorSurface2">#171E27</Color>
+      <Color x:Key="TgColorSurface3">#202936</Color>
+      <Color x:Key="TgColorText">#F3F6F8</Color>
+      <Color x:Key="TgColorMuted">#C9D3DC</Color>
+      <!-- V146-6a (CONTRAST-TG): Dim was #9FAAB5 (2.80 on the hovered selection over Surface3); the selection washes were 25/35 %.
+           Every Text/Muted/Dim/Accent ink now reads 4.5:1 on every wash over Back and Surface1-3 (ThemeContrastTests). -->
+      <Color x:Key="TgColorDim">#B0BBC6</Color>
+      <Color x:Key="TgColorDisabled">#78838E</Color>
+      <Color x:Key="TgColorAccent">#3DDC97</Color>
+      <Color x:Key="TgColorOnAccent">#07090C</Color>
+      <Color x:Key="TgColorWarn">#F2C83A</Color>
+      <Color x:Key="TgColorControlEdge">#6E7984</Color>
+      <Color x:Key="TgColorHairline">#1FFFFFFF</Color>
+      <Color x:Key="TgColorSlotEdge">#1FFFFFFF</Color>
+      <Color x:Key="TgColorAccentWash">#14FFFFFF</Color>
+      <Color x:Key="TgColorAccentSelected">#2E3DDC97</Color>
+      <Color x:Key="TgColorAccentSelectedHover">#383DDC97</Color>
+      <Color x:Key="TgColorAccentChosen">#2E3DDC97</Color>
+      <Color x:Key="TgColorAccentChosenHover">#383DDC97</Color>
+
+      <SolidColorBrush x:Key="TgBackBrush" Color="{DynamicResource TgColorBack}" />
+      <SolidColorBrush x:Key="TgSurfaceBrush" Color="{DynamicResource TgColorGlass}" />
+      <SolidColorBrush x:Key="TgSurface1Brush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgSurface2Brush" Color="{DynamicResource TgColorSurface2}" />
+      <SolidColorBrush x:Key="TgSurface3Brush" Color="{DynamicResource TgColorSurface3}" />
+      <SolidColorBrush x:Key="TgZoneBrush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgObjectBrush" Color="{DynamicResource TgColorSurface2}" />
+      <SolidColorBrush x:Key="TgRaisedBrush" Color="{DynamicResource TgColorSurface3}" />
+      <SolidColorBrush x:Key="TgTextBrush" Color="{DynamicResource TgColorText}" />
+      <SolidColorBrush x:Key="TgMutedBrush" Color="{DynamicResource TgColorMuted}" />
+      <SolidColorBrush x:Key="TgDimBrush" Color="{DynamicResource TgColorDim}" />
+      <SolidColorBrush x:Key="TgDisabledBrush" Color="{DynamicResource TgColorDisabled}" />
+      <SolidColorBrush x:Key="TgNavOnBrush" Color="{DynamicResource TgColorAccentWash}" />
+      <SolidColorBrush x:Key="TgAccentBrush" Color="{DynamicResource TgColorAccent}" />
+      <SolidColorBrush x:Key="TgOnAccentBrush" Color="{DynamicResource TgColorOnAccent}" />
+      <SolidColorBrush x:Key="TgEdgeBrush" Color="{DynamicResource TgColorHairline}" />
+      <SolidColorBrush x:Key="TgSlotEdgeBrush" Color="{DynamicResource TgColorSlotEdge}" />
+      <SolidColorBrush x:Key="TgControlEdgeBrush" Color="{DynamicResource TgColorControlEdge}" />
+      <SolidColorBrush x:Key="TgWarnBrush" Color="{DynamicResource TgColorWarn}" />
+      <SolidColorBrush x:Key="TgSelectedBrush" Color="{DynamicResource TgColorAccentSelected}" />
+      <SolidColorBrush x:Key="TgSelectedHoverBrush" Color="{DynamicResource TgColorAccentSelectedHover}" />
+      <SolidColorBrush x:Key="TgChosenBrush" Color="{DynamicResource TgColorAccentChosen}" />
+      <SolidColorBrush x:Key="TgChosenHoverBrush" Color="{DynamicResource TgColorAccentChosenHover}" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="{x:Static theme:TgThemeVariants.HighContrast}">
+      <Color x:Key="TgColorBack">#000000</Color>
+      <Color x:Key="TgColorSurface1">#0A0A0A</Color>
+      <Color x:Key="TgColorSurface2">#141414</Color>
+      <Color x:Key="TgColorSurface3">#1E1E1E</Color>
+      <Color x:Key="TgColorText">#FFFFFF</Color>
+      <Color x:Key="TgColorMuted">#F2F2F2</Color>
+      <!-- V146-6a (CONTRAST-TG): Dim was #DCDCDC and the washes 40/50 % (white text 3.96 on the hovered selection over Surface3). -->
+      <Color x:Key="TgColorDim">#E6E6E6</Color>
+      <Color x:Key="TgColorDisabled">#A8A8A8</Color>
+      <Color x:Key="TgColorAccent">#FFE14D</Color>
+      <Color x:Key="TgColorOnAccent">#000000</Color>
+      <Color x:Key="TgColorWarn">#FFD400</Color>
+      <Color x:Key="TgColorControlEdge">#FFFFFF</Color>
+      <Color x:Key="TgColorHairline">#80FFFFFF</Color>
+      <Color x:Key="TgColorSlotEdge">#80FFFFFF</Color>
+      <Color x:Key="TgColorAccentWash">#33FFE14D</Color>
+      <Color x:Key="TgColorAccentSelected">#4DFFE14D</Color>
+      <Color x:Key="TgColorAccentSelectedHover">#59FFE14D</Color>
+      <Color x:Key="TgColorAccentChosen">#4DFFE14D</Color>
+      <Color x:Key="TgColorAccentChosenHover">#59FFE14D</Color>
+
+      <SolidColorBrush x:Key="TgBackBrush" Color="{DynamicResource TgColorBack}" />
+      <SolidColorBrush x:Key="TgSurfaceBrush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgSurface1Brush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgSurface2Brush" Color="{DynamicResource TgColorSurface2}" />
+      <SolidColorBrush x:Key="TgSurface3Brush" Color="{DynamicResource TgColorSurface3}" />
+      <SolidColorBrush x:Key="TgZoneBrush" Color="{DynamicResource TgColorSurface1}" />
+      <SolidColorBrush x:Key="TgObjectBrush" Color="{DynamicResource TgColorSurface2}" />
+      <SolidColorBrush x:Key="TgRaisedBrush" Color="{DynamicResource TgColorSurface3}" />
+      <SolidColorBrush x:Key="TgTextBrush" Color="{DynamicResource TgColorText}" />
+      <SolidColorBrush x:Key="TgMutedBrush" Color="{DynamicResource TgColorMuted}" />
+      <SolidColorBrush x:Key="TgDimBrush" Color="{DynamicResource TgColorDim}" />
+      <SolidColorBrush x:Key="TgDisabledBrush" Color="{DynamicResource TgColorDisabled}" />
+      <SolidColorBrush x:Key="TgNavOnBrush" Color="{DynamicResource TgColorAccentWash}" />
+      <SolidColorBrush x:Key="TgAccentBrush" Color="{DynamicResource TgColorAccent}" />
+      <SolidColorBrush x:Key="TgOnAccentBrush" Color="{DynamicResource TgColorOnAccent}" />
+      <SolidColorBrush x:Key="TgEdgeBrush" Color="{DynamicResource TgColorHairline}" />
+      <SolidColorBrush x:Key="TgSlotEdgeBrush" Color="{DynamicResource TgColorSlotEdge}" />
+      <SolidColorBrush x:Key="TgControlEdgeBrush" Color="{DynamicResource TgColorControlEdge}" />
+      <SolidColorBrush x:Key="TgWarnBrush" Color="{DynamicResource TgColorWarn}" />
+      <SolidColorBrush x:Key="TgSelectedBrush" Color="{DynamicResource TgColorAccentSelected}" />
+      <SolidColorBrush x:Key="TgSelectedHoverBrush" Color="{DynamicResource TgColorAccentSelectedHover}" />
+      <SolidColorBrush x:Key="TgChosenBrush" Color="{DynamicResource TgColorAccentChosen}" />
+      <SolidColorBrush x:Key="TgChosenHoverBrush" Color="{DynamicResource TgColorAccentChosenHover}" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

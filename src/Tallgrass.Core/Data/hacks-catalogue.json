@@ -1,0 +1,267 @@
+[
+    {
+        "id":  "odyssey",
+        "name":  "Pokemon Odyssey",
+        "version":  "4.1.1 (Expanded Bag)",
+        "author":  "not stated in supplied readme",
+        "system":  "GBA",
+        "patchFormat":  "ups",
+        "patchSha1":  "0B02E93CD9CC331BD4AE18CFCB39C8802761B68D",
+        "tags":  [
+                     "complete"
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - FireRed Version (USA)",
+                         "crc32":  "DD88761C",
+                         "sha1":  "41CB23D8DCCC8EBD7C649CD8FBB58EEACE6E2FDC"
+                     }
+    },
+    {
+        "id":  "unbound",
+        "name":  "Pokemon Unbound",
+        "version":  "2.1.1+",
+        "author":  "Skeli (named in readme)",
+        "system":  "GBA",
+        "patchFormat":  "ups",
+        "patchSha1":  "E48B5D5B30C41522B78641E64E0F5A92D859D4F9",
+        "tags":  [
+                     "difficulty modes",
+                     "Gen 8 Pokemon",
+                     "Mega Evolution",
+                     "RTC"
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - FireRed Version (USA)",
+                         "crc32":  "DD88761C",
+                         "sha1":  "41CB23D8DCCC8EBD7C649CD8FBB58EEACE6E2FDC"
+                     }
+    },
+    {
+        "id":  "gaia",
+        "name":  "Pokemon Gaia",
+        "version":  "3.2",
+        "author":  "not stated in supplied readme",
+        "system":  "GBA",
+        "patchFormat":  "ups",
+        "patchSha1":  "B61B60DC64A32AE7B4C3F1D4888EF856B3F97465",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - FireRed Version (USA)",
+                         "crc32":  "DD88761C",
+                         "sha1":  "41CB23D8DCCC8EBD7C649CD8FBB58EEACE6E2FDC"
+                     },
+        "savesFrom":  [
+                          "3.0",
+                          "3.1"
+                      ]
+    },
+    {
+        "id":  "rocket-edition",
+        "name":  "Pokemon FireRed Rocket Edition",
+        "version":  "1.02 (FINAL)",
+        "author":  "not stated in supplied files",
+        "system":  "GBA",
+        "patchFormat":  "ips",
+        "patchSha1":  "BEC72AEC2D2E7A8BEBF15F430AB81381F654A762",
+        "tags":  [
+                     "complete"
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - FireRed Version (USA)",
+                         "crc32":  "DD88761C",
+                         "sha1":  "41CB23D8DCCC8EBD7C649CD8FBB58EEACE6E2FDC"
+                     }
+    },
+    {
+        "id":  "emerald-legacy",
+        "name":  "Pokemon Emerald Legacy",
+        "version":  "1.1.4",
+        "author":  "cRz-Shadows (GitHub account)",
+        "system":  "GBA",
+        "patchFormat":  "bps",
+        "patchSha1":  "D3F9704060DF4867D37CB1206793E7D5E6C05DBB",
+        "tags":  [
+                     "QoL",
+                     "parity"
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Emerald Version (USA, Europe)",
+                         "crc32":  "1F1C08FB",
+                         "sha1":  "F3AE088181BF583E55DAF962A92BB46F4F1D07B7"
+                     }
+    },
+    {
+        "id":  "rowe",
+        "name":  "Pokemon R.O.W.E.",
+        "version":  "unknown (as supplied)",
+        "author":  "belialclover (patcher site owner)",
+        "system":  "GBA",
+        "patchFormat":  "bps",
+        "patchSha1":  "36E84ED502378AAB5E1804250527AB2F19C5B29F",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Emerald Version (USA, Europe)",
+                         "crc32":  "1F1C08FB",
+                         "sha1":  "F3AE088181BF583E55DAF962A92BB46F4F1D07B7"
+                     }
+    },
+    {
+        "id":  "heart-and-soul",
+        "name":  "Pokemon Heart \u0026 Soul",
+        "version":  "2.0.6",
+        "author":  "PokemonHnS-Development (GitHub account)",
+        "system":  "GBA",
+        "patchFormat":  "ups",
+        "patchSha1":  "2D01FEEA53DD5180D8C78D296E4A2B1FF11BD835",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Emerald Version (USA, Europe)",
+                         "crc32":  "1F1C08FB",
+                         "sha1":  "F3AE088181BF583E55DAF962A92BB46F4F1D07B7"
+                     }
+    },
+    {
+        "id":  "soulgold",
+        "name":  "Pokemon SoulGold",
+        "version":  "1.1.4",
+        "author":  "Eemeliri (GitHub account)",
+        "system":  "GBA",
+        "patchFormat":  "bps",
+        "patchSha1":  "05665BFDF1EDBDB5DF5A39BB0A7352933D15E64F",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Emerald Version (USA, Europe)",
+                         "crc32":  "1F1C08FB",
+                         "sha1":  "F3AE088181BF583E55DAF962A92BB46F4F1D07B7"
+                     }
+    },
+    {
+        "id":  "dreamstone-mysteries",
+        "name":  "Pokemon Dreamstone Mysteries",
+        "version":  "release 2025-11-21",
+        "author":  "dsmyst (GitHub account)",
+        "system":  "GBA",
+        "patchFormat":  "ups",
+        "patchSha1":  "218F967B546D5D0EE66B29BB184AA019A7A4B53E",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Emerald Version (USA, Europe)",
+                         "crc32":  "1F1C08FB",
+                         "sha1":  "F3AE088181BF583E55DAF962A92BB46F4F1D07B7"
+                     }
+    },
+    {
+        "id":  "pure-red",
+        "name":  "Pokemon PureRed",
+        "version":  "2.7.6",
+        "author":  "Vortyne (GitHub account)",
+        "system":  "GBC",
+        "patchFormat":  "bps",
+        "patchSha1":  "5D5A94FF9769201303B00AC8C768E7A386F91A57",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Red Version (USA, Europe) (SGB Enhanced)",
+                         "crc32":  "9F7FDD53",
+                         "sha1":  "EA9BCAE617FDF159B045185467AE58B2E4A48B9A"
+                     }
+    },
+    {
+        "id":  "pure-blue",
+        "name":  "Pokemon PureBlue",
+        "version":  "2.7.6",
+        "author":  "Vortyne (GitHub account)",
+        "system":  "GBC",
+        "patchFormat":  "bps",
+        "patchSha1":  "4C05AEC005F5C007DE7214D945B791B75808DE63",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Blue Version (USA, Europe) (SGB Enhanced)",
+                         "crc32":  "D6DA8A1A",
+                         "sha1":  "D7037C83E1AE5B39BDE3C30787637BA1D4C48CE2"
+                     }
+    },
+    {
+        "id":  "pure-green",
+        "name":  "Pokemon PureGreen",
+        "version":  "2.7.6",
+        "author":  "Vortyne (GitHub account)",
+        "system":  "GBC",
+        "patchFormat":  "bps",
+        "patchSha1":  "CA9DF09ADAD7265B1393E1316FE1930A0137D111",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Blue Version (USA, Europe) (SGB Enhanced)",
+                         "crc32":  "D6DA8A1A",
+                         "sha1":  "D7037C83E1AE5B39BDE3C30787637BA1D4C48CE2"
+                     }
+    },
+    {
+        "id":  "yellow-legacy",
+        "name":  "Pokemon Yellow Legacy",
+        "version":  "1.0.10",
+        "author":  "cRz-Shadows (GitHub account)",
+        "system":  "GBC",
+        "patchFormat":  "bps",
+        "patchSha1":  "DA2CACEED7EC044C35C17FC44B67EC08B209326B",
+        "tags":  [
+                     "QoL",
+                     "parity"
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)",
+                         "crc32":  "7D527D62",
+                         "sha1":  "CC7D03262EBFAF2F06772C1A480C7D9D5F4A38E1"
+                     }
+    },
+    {
+        "id":  "crystal-legacy",
+        "name":  "Pokemon Crystal Legacy",
+        "version":  "1.3.1",
+        "author":  "cRz-Shadows (GitHub account)",
+        "system":  "GBC",
+        "patchFormat":  "bps",
+        "patchSha1":  "838B890E81528D2CD3FC3584E5EFD996D303483B",
+        "tags":  [
+                     "QoL",
+                     "parity"
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Crystal Version (USA)",
+                         "crc32":  "EE6F5188",
+                         "sha1":  "F4CD194BDEE0D04CA4EAC29E09B8E4E9D818C133"
+                     }
+    },
+    {
+        "id":  "ambrosia",
+        "name":  "Pokemon Ambrosia",
+        "version":  "2.9.0",
+        "author":  "AndrewC101 (GitHub account)",
+        "system":  "GBC",
+        "patchFormat":  "ips",
+        "patchSha1":  "A65301218FC4F7E6F1BA3CCEEAEFA65505750FD0",
+        "tags":  [
+
+                 ],
+        "baseGame":  {
+                         "name":  "Pokemon - Crystal Version (USA, Europe) (Rev 1)",
+                         "crc32":  "3358E30A",
+                         "sha1":  "F2F52230B536214EF7C9924F483392993E226CFB"
+                     }
+    }
+]

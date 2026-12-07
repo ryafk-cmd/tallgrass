@@ -1,0 +1,2 @@
+# State coverage baseline (V115-QA4, check C7). Format: screen|state|probe|audit D-number and task that clears it. May only shrink.
+# A hit is a state that changes 2 % or less of the control's pixels, or a focus ring under 3:1; delete a line when test-results/states.txt lists it CLEARED.

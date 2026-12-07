@@ -1,0 +1,99 @@
+{
+  "note": "V200-22: one entry per libretro core in cores/. commit = the exact source commit the dll now in cores/ was built from; sha256 = that dll. Read by tools/win/build-core.ps1 and, copied to cores\\core-pins.json, by the Diagnostics text (src/Tallgrass.Core/CorePins.cs).",
+  "cores": [
+    {
+      "name": "mGBA",
+      "file": "mgba_libretro.dll",
+      "repo": "https://github.com/libretro/mgba",
+      "commit": "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+      "version": "0.11-212-7a12d6d",
+      "sha256": "447c119bee8637701ecfb08afbdee26ddf3c0fac252b5c62ce2e6dbd9f4fb756",
+      "built": "2026-11-14",
+      "how": "tools/win/build-core.ps1 -Core mgba (Docker tools/docker/libretro-make, mingw-w64 posix, static); replaced the 2026-09-24 libretro buildbot dll sha256 674089194b419b02f0c2eeedb263170e116e2bab85e901323f3dc53bb660c3e7",
+      "commitEvidence": "embedded hash: the dll reports 0.11-212-7a12d6d (retro_get_system_info); 7a12d6d expanded in a treeless clone of libretro/mgba (master, 2026-09-16 'Libretro: Disable debug logging noise')"
+    },
+    {
+      "name": "SameBoy",
+      "file": "sameboy_libretro.dll",
+      "repo": "https://github.com/LIJI32/SameBoy",
+      "commit": "8230189896a8bb6598574d302ba0ad3658f98ab4",
+      "version": "1.0.3 8230189",
+      "sha256": "f9e140936bf9bdcd2dd2cb405524688da18745bd3fb762f56b24e58e4daddb0d",
+      "built": "2026-11-14",
+      "how": "tools/win/build-core.ps1 -Core sameboy (Docker tools/docker/libretro-make, mingw-w64 posix, static, boot ROMs from the repo's BootROMs/prebuilt); replaced the 2026-09-30 libretro buildbot dll sha256 a938fe05287dac40016228fcf818d74fd30179774088904e1d774369681732ec",
+      "commitEvidence": "embedded hash: the dll reports 1.0.3 8230189; expanded through the GitHub commits API on LIJI32/SameBoy ('Update libretro branch to v1.0.3', 2026-03-04, parent = tag v1.0.3). It is an old tip of LIJI32's force-pushed libretro branch (the branch git.libretro.com builds), so no branch holds it now; it is fetchable by full SHA. Not in libretro/SameBoy (stale fork, version 0.15.4)"
+    },
+    {
+      "name": "gpSP",
+      "file": "gpsp_libretro.dll",
+      "repo": "https://github.com/libretro/gpsp",
+      "commit": "5819380c2ffb0900219d700a382ee68c464ebb99",
+      "version": "v1.1.0-5819380",
+      "sha256": "2ceeae7df9fd04c92becf554b71237e1fba6a6d06b5dac51e8ed0a844675b30e",
+      "built": "2026-11-14",
+      "how": "tools/win/build-core.ps1 -Core gpsp (Docker tools/docker/libretro-make, mingw-w64 posix, static); replaced the 2026-09-30 libretro buildbot dll sha256 bd280df770099799a8dbae6c90aeaacb9dd843e91bfe97383ff528220e213255",
+      "commitEvidence": "embedded hash: the dll reports v1.1.0-5819380; expanded in a treeless clone of libretro/gpsp (master, 2026-09-19 'Keep the PSG status bits readable in SOUNDCNT_X')"
+    },
+    {
+      "name": "Gambatte",
+      "file": "gambatte_libretro.dll",
+      "repo": "https://github.com/libretro/gambatte-libretro",
+      "commit": "d9d6cd06382d1ced30de34d56d3609452323dab1",
+      "version": "v0.5.0-netlink d9d6cd0",
+      "sha256": "aaeb63fd8b58a06084dbcb9ce38d3f0d3d724152c1a8bad782eae55544b2e80a",
+      "built": "2026-11-14",
+      "how": "tools/win/build-core.ps1 -Core gambatte (Docker tools/docker/libretro-make, mingw-w64 posix, static); replaced the 2026-09-30 libretro buildbot dll sha256 413cc72aafc9a997bfa5aff56f635c11fb630e19389570ac3b8658d538bb0bef",
+      "commitEvidence": "embedded hash: the dll reports v0.5.0-netlink d9d6cd0; expanded in a treeless clone of libretro/gambatte-libretro (master, 2026-08-21); the next master commit is dated 2026-10-23, after the 2026-09-30 buildbot build"
+    },
+    {
+      "name": "melonDS",
+      "file": "melonds_libretro.dll",
+      "repo": "https://github.com/libretro/melonDS",
+      "commit": "66b5d2634cd0a79030562811e6e05f5532f800ba",
+      "version": "0.9.3",
+      "sha256": "f1a630127dac83c35f2a7e5d67882ac6c1c620614deba53a7319e92abfc75fb5",
+      "built": "2026-10-09",
+      "how": "tools/win/build-melonds.ps1 (Docker, mingw-w64 posix, static) with the patches in tools/docker/melonds",
+      "commitEvidence": "build script pin (tools/win/build-melonds.ps1 $commit; tools/DOWNLOADS.md)"
+    },
+    {
+      "name": "melonDS DS",
+      "file": "melondsds_libretro.dll",
+      "repo": "https://github.com/JesseTG/melonds-ds",
+      "commit": "f394adbacb5722ee97c1b37c8064da9a25818310",
+      "version": "1.4.0",
+      "sha256": "f0101b34a27d8aa74da773732108e8c92bd096d9db44341d8002f1159c5b6da3",
+      "built": "2026-11-15",
+      "how": "tools/docker/melondsds/build.ps1 (Docker MXE static mingw image pinned by digest, --network none, ENABLE_NETWORKING=ON as upstream CI, LTO off) with the carried patches below applied before the compile (V200-27d; builds 8 and 9 --no-cache byte-identical, 5,092,352 bytes); deps in tools/docker/melondsds/deps.txt; replaced the unpatched 2026-11-14 build sha256 c64e24275df9e953c0f5372183f42653ef3adab21c9f4761d4650e6e5358d23a",
+      "commitEvidence": "tools/docker/melondsds/deps.txt line 7 (tag v1.4.0)",
+      "license": "GPL-3.0",
+      "patches": [
+        "tools/docker/melondsds/melondsds-rom-one-copy.patch"
+      ],
+      "deps": [
+        "deps/melonds-src@16f127dbb587a73371827ce79689c5d237c4b59b",
+        "deps/libretro-common-src@fa8a1b572a444fcb552007019f8caf68281108aa",
+        "deps/embed-binaries-src@078b62beba97e8192c99bfb16d5e17220cfc7598",
+        "deps/glm-src@6f14f4792a0cde5d0cf2c910506724d61cb95834",
+        "deps/libslirp-src@e61dbd459c8c06607b3a84694489427e8ec60f17",
+        "deps/pntr-src@a47fe167703b0ac3bfad00785b20b0dce6712509",
+        "deps/fmt-src@1be298e1bd68957e4cd352e1f676f00e07dcfb57",
+        "deps/yamc-src@4e015a7e8eb0d61c34e6928676c8c78881a72d73",
+        "deps/span-lite-src@f63fe2974943b5f555b928b10d910e457fbb93d4",
+        "deps/date-src@179a6b921ccd6179b5b04dce812a89f71a51b4df",
+        "deps/zlib-src@da607da739fa6047df13e66a2af6b8bec7c2a498"
+      ]
+    },
+    {
+      "name": "Azahar",
+      "file": "azahar_libretro.dll",
+      "repo": "https://github.com/azahar-emu/azahar",
+      "commit": "9e6f523a57fac9564ac0bf8286db3c3702d301ec",
+      "version": "2126.1.2",
+      "sha256": "ccd18d767604f5b139f3cc15ff2d25c1736cb09c4e3a13ae7bdc7b8d6af4a76f",
+      "built": "2026-09-30",
+      "how": "tools/win/build-azahar.ps1 (Docker, MXE static mingw image pinned by digest), tag 2126.1.2",
+      "commitEvidence": "build script pin (tools/win/build-azahar.ps1 $commit, tag 2126.1.2; tools/DOWNLOADS.md)"
+    }
+  ]
+}

@@ -1,0 +1,1340 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Task V17-3: the one place for colours, type scale, spacing, corner radius and control styles. Pages never hard-code any of them
+       (UiConsistencyTests greps src/Tallgrass.App for it). The Light and Dark values are provisional until V17-4 applies Ryan's look;
+       only this file and the palettes in App.axaml change then. -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Tallgrass.App/Theme/Palette/Colours.axaml" />
+        <ResourceInclude Source="avares://Tallgrass.App/Theme/Palette/Spacing.axaml" />
+        <ResourceInclude Source="avares://Tallgrass.App/Theme/Palette/Radii.axaml" />
+        <ResourceInclude Source="avares://Tallgrass.App/Theme/Palette/Type.axaml" />
+        <ResourceInclude Source="avares://Tallgrass.App/Theme/Palette/Elevation.axaml" />
+        <ResourceInclude Source="avares://Tallgrass.App/Theme/Palette/Motion.axaml" />
+        <ResourceInclude Source="avares://Tallgrass.App/Theme/Icons.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <!-- V115-G5: the hero is a dark scene in every theme (art under a scrim): its plate and focus ring are the Dark look's Back and Accent. -->
+      <SolidColorBrush x:Key="TgHeroBackBrush" Color="#07090C" />
+      <SolidColorBrush x:Key="TgHeroRingBrush" Color="#3DDC97" />
+
+      <!-- V200-11 (look rule 7): the hero scrim runs from 0 % black at the middle to 85 % at the bottom (the lower half of the art).
+           V200-19 LF D3: one even ramp (25 % at 5/8, 50 % at 3/4, 70 % at 7/8), not the old step to 60 % within 13 % of the height. -->
+      <LinearGradientBrush x:Key="TgHeroScrimBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#00000000" Offset="0" />
+        <GradientStop Color="#00000000" Offset="0.5" />
+        <GradientStop Color="#40000000" Offset="0.625" />
+        <GradientStop Color="#80000000" Offset="0.75" />
+        <GradientStop Color="#B3000000" Offset="0.875" />
+        <GradientStop Color="#D9000000" Offset="1" />
+      </LinearGradientBrush>
+      <!-- LF4-2, V200-11: the left-to-right layer under the title column. Tightened to clear at 54 % so DS/GBA sharp art clears 40 %
+           at 1100 wide while keeping >= 4.5:1 text contrast over the 48 % title and Play column (look rules 1 and 7). -->
+      <LinearGradientBrush x:Key="TgHeroScrimLeftBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#CC000000" Offset="0" />
+        <GradientStop Color="#B8000000" Offset="0.38" />
+        <GradientStop Color="#9E000000" Offset="0.48" />
+        <GradientStop Color="#00000000" Offset="0.54" />
+      </LinearGradientBrush>
+      <!-- V200-19 LF3 E4 (look rule 7, "scrim only where text sits"): the bottom scrim (TgHeroScrimBrush) is held to the title and Play
+           column (0.48), so the art on the right keeps its full brightness to its foot. -->
+      <LinearGradientBrush x:Key="TgHeroScrimMaskBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#FF000000" Offset="0" />
+        <GradientStop Color="#FF000000" Offset="0.48" />
+        <GradientStop Color="#00000000" Offset="0.58" />
+      </LinearGradientBrush>
+      <!-- V200-19 LF D1: the full-height hero art fades in over its left 10 %, onto its own blurred copy (whole art, nothing cropped). -->
+      <LinearGradientBrush x:Key="TgHeroArtFeatherBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#00000000" Offset="0" />
+        <GradientStop Color="#FF000000" Offset="0.1" />
+      </LinearGradientBrush>
+      <!-- V200-11 (look rule 5): the page background's black scrim over the blurred art (Dark only). V200-19 LF D2: 88 %, not 65 %:
+           at 65 % Platinum's white title screen left the ground at RGB (93,94,96), a mid grey; 88 % keeps it near TgBack (about 34). -->
+      <SolidColorBrush x:Key="TgAmbientScrimBrush" Color="#E007090C" />
+
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- V17-4a: Plus Jakarta Sans everywhere (bundled, SIL OFL); the window's font is inherited by every control. -->
+  <Style Selector="Window">
+    <Setter Property="FontFamily" Value="{DynamicResource TgFont}" />
+    <Setter Property="Background" Value="{DynamicResource TgBackBrush}" />
+  </Style>
+  <!-- ESC-9: Avalonia 12 draws a 4th caption button (full screen) beside minimise/maximise/close on an extended window; Win11 has three
+       and TitleBar.CaptionInset clears three, so the 4th sat over the clock and the Search box. Tallgrass keeps its own full-screen path. -->
+  <Style Selector="Button#PART_FullScreenButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="TextBlock.num">
+    <Setter Property="FontFeatures" Value="+tnum" />
+  </Style>
+  <Style Selector="TextBlock.dimmer">
+    <Setter Property="Foreground" Value="{DynamicResource TgDimBrush}" />
+  </Style>
+
+  <!-- Text -->
+  <!-- V123-5b: one body tracking for all running text; the heading classes below reset it to 0 (later styles win). -->
+  <Style Selector="TextBlock">
+    <Setter Property="LetterSpacing" Value="{DynamicResource TgTrackBody}" />
+  </Style>
+  <Style Selector="TextBlock.h1, TextBlock.title">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTitle}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineTitle}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="0" />
+  </Style>
+  <Style Selector="TextBlock.display">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontDisplay}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineDisplay}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="0" />
+  </Style>
+  <Style Selector="TextBlock.h2, TextBlock.subtitle">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontSubtitle}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineSubtitle}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="0" />
+  </Style>
+  <!-- V200-14 look fix (look rule 8): a Game hub section's heading, Subtitle 20/28 SemiBold, over its content on the ground. -->
+  <Style Selector="TextBlock.sectionhead">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontSubtitle}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineSubtitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="0" />
+  </Style>
+  <!-- V123-5b: settings row heading, Body Large 16/24 SemiBold, between Subtitle sections and Body rows. -->
+  <Style Selector="TextBlock.rowhead">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBodyLarge}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBodyLarge}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- V200-25b review: a group's name inside one settings row (Handheld look: Blending, Scale, Colour correction), Body 14/20
+       SemiBold: under the row head, above the muted hints, so the groups read as groups and not as one more hint line. -->
+  <Style Selector="TextBlock.subhead">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBody}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- V163-3: a stat tile with no number ("not recorded", "Not stored") says so in Body Large on the Subtitle line, so the
+       word never wraps onto two big lines and its label sits on the same line as the number tiles beside it. -->
+  <Style Selector="TextBlock.statword">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBodyLarge}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineSubtitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.h3, TextBlock.bodylarge">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBodyLarge}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBodyLarge}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="TextBlock.body">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBody}" />
+  </Style>
+  <Style Selector="TextBlock.strong">
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <!-- LF2-1: caption 12/16 is for metadata only (.caption .tiny); explanations and content (.small .hint) are body 14/20 at the least. -->
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineCaption}" />
+  </Style>
+  <Style Selector="TextBlock.small">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBody}" />
+  </Style>
+  <Style Selector="TextBlock.itemname">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.tiny">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineCaption}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.dim">
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="TextBlock.warn">
+    <Setter Property="Foreground" Value="{DynamicResource TgWarnBrush}" />
+  </Style>
+  <Style Selector="TextBlock.hint">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBody}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <!-- Surfaces -->
+  <!-- V115-10c: a card is a Surface1 plate at the Rest elevation; glass (translucent) is for fixed overlays only. -->
+  <!-- LF2-1: a card is an object (Surface2) on the ground or a zone; Light drops the edge (TgCardEdge) and carries depth with its shadow. -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource TgCardEdge}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationRest}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadius}" />
+    <Setter Property="Padding" Value="{DynamicResource TgCardPadding}" />
+  </Style>
+  <!-- V200-19 LF D4 (look rule 8): a list inside a card is the card's own rows, not a second, darker plate (Team's Your Pokémon list).
+       Opt-in with "flat" so only the screens named in the look fix change (the Event gallery list keeps its plate). -->
+  <Style Selector="Border.card ListBox.flat">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <!-- V115-13d: the panel holding the Settings rows is capped at a readable line.
+       LF2-1: a Settings row is a GROUP row, not a card (cards only for real objects, docs/design-system.md): no plate, no radius, no
+       shadow, one hairline divider under it and 16 px of air above and below (4 top + the panel's 12 spacing). -->
+  <Style Selector="Border.settingcard">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="0,4,0,16" />
+  </Style>
+  <!-- V137-4: a row that spans the full page (Memory watch, Battle recap) ran its hint 850-1030 px wide, about 140 characters a line; 640 px is about 85. -->
+  <Style Selector="Border.settingcard TextBlock.hint">
+    <Setter Property="MaxWidth" Value="640" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <!-- V131-5: the switch's own label sat flush under the hint (6 px) and read as the hint's last line; 4 px more air sets it apart. -->
+  <Style Selector="Border.settingcard ToggleSwitch">
+    <Setter Property="Margin" Value="0,4,0,0" />
+  </Style>
+  <!-- LF2-5: a game-page section (Milestones, cover, clock, comfort) is a GROUP inside the lower zone's glass, not a card nested in
+       a card (cards only for real objects, docs/design-system.md): no plate, edge, radius or shadow of its own. -->
+  <Style Selector="Border.card.gamesection">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="BoxShadow" Value="none" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <!-- V123-2: a section card on its own Surface2 plate. V200-14 look fix: no Game hub section uses it any more (look rule 8); the
+       Breeding page's daycare cards still do. -->
+  <Style Selector="Border.card.gamesection.plate">
+    <Setter Property="Background" Value="{DynamicResource TgSurface2Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource TgCardEdge}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+  <!-- V115-13e (D-25): every App dialog window is one Surface3 plate with a 24 epx gutter (Theme/DialogShell.cs); the window is the
+       rectangle, so the plate has no radius of its own. -->
+  <Style Selector="Border.dialog">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+    <Setter Property="Padding" Value="24" />
+  </Style>
+  <!-- V115-12a (D-36): the empty-library panel is a roomy hero-radius plate with an accent edge (no dashes: Border cannot draw them). -->
+  <Style Selector="Border.emptydrop">
+    <Setter Property="Background" Value="{DynamicResource TgSurface1Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusHero}" />
+    <Setter Property="Padding" Value="48,56" />
+  </Style>
+  <!-- V115-11a: the toast is a Surface3 plate with the Overlay shadow (research report 5.5); it never moves the page. -->
+  <Style Selector="Border.toast">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+    <!-- V144-L2: the hairline edge vanished over a pale cover; the control edge keeps the plate readable on any art. -->
+    <Setter Property="BorderBrush" Value="{DynamicResource TgControlEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationOverlay}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadius}" />
+    <Setter Property="Padding" Value="16,12,8,12" />
+  </Style>
+  <!-- V119-5: Quick jump (Ctrl+K). One Overlay plate at the top centre like the toast; a row is a quiet rounded bar, the chosen row lights with the selected fill. -->
+  <Style Selector="Border.quickjump">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationOverlay}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusOverlay}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="Width" Value="560" />
+  </Style>
+  <!-- V133-2: the on-screen keyboard is the same Overlay plate as Quick jump, docked at the bottom centre; a key is a 48 px square button, Shift glows with the accent while it is on. -->
+  <Style Selector="Border.padkeyboard">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationOverlay}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusOverlay}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="Width" Value="640" />
+  </Style>
+  <Style Selector="Border.qjrow">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusButton}" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+  <Style Selector="Border.qjrow.sel">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedBrush}" />
+  </Style>
+  <Style Selector="Border.tile">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+  <!-- V127-4: a bracket elbow line in the tile edge colour. feedtop = a feeder's line in, turning down; feedbottom = the other feeder's
+       line in, turning up; stub = the line out to the card they feed. -->
+  <Style Selector="Border.connector">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+  </Style>
+  <Style Selector="Border.connector.feedtop">
+    <Setter Property="BorderThickness" Value="0,1,1,0" />
+  </Style>
+  <Style Selector="Border.connector.feedbottom">
+    <Setter Property="BorderThickness" Value="0,0,1,1" />
+  </Style>
+  <Style Selector="Border.connector.stub">
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+  <!-- V127-4: a word mark (Fine / Note / Check / Fix) as an outline pill; the word, never colour alone, carries the level. -->
+  <Style Selector="Border.mark">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Border.mark.warn">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+  </Style>
+  <!-- V145-3: Compare two Pokemon. A differing row sits on the selected tint and carries a "Different" mark with an accent edge,
+       so the word, not colour alone, says what differs. -->
+  <Style Selector="Border.mark.diff">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.diffrow">
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+  <Style Selector="Border.diffrow.differs">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedBrush}" />
+  </Style>
+  <!-- V146-6: a tile that holds one list group (a Forms species: heading, chips, lines); the edge separates the groups. -->
+  <Style Selector="Border.tile.group">
+    <Setter Property="Padding" Value="12" />
+  </Style>
+  <Style Selector="Border.tile.attention">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+  </Style>
+  <Style Selector="Border.tile.selected">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedBrush}" />
+  </Style>
+  <!-- V115-13b: a Vault box slot. Held = Surface1 plate; empty = bare outline; selected = accent edge + tint; over = a valid drop target under
+       the dragged Pokemon (accent edge, hover tint); refused = a drop that cannot happen (warn edge). One 1 px edge in every state, so the
+       text never shifts. -->
+  <Style Selector="Border.slot">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgSlotEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="BorderBrush" Duration="{DynamicResource TgMotionFast}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.slot:pointerover">
+    <Setter Property="Background" Value="{DynamicResource TgRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgControlEdgeBrush}" />
+  </Style>
+  <Style Selector="Border.slot.empty">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+  <Style Selector="Border.slot.attention">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+  </Style>
+  <Style Selector="Border.slot.selected">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.slot.over">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.slot.refused">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+  </Style>
+  <!-- V148-5: a box grid narrower than 160 per cell (BoxGridPanel adds "compact"; 128 before V175-3V's 2x icon) shows each slot's
+       icon above its name; wider, the icon sits beside name, level and types. -->
+  <Style Selector=".boxgrid.compact :is(Control).slotwide">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector=".boxgrid:not(.compact) :is(Control).slotcompact">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector=".boxgrid.compact Border.slot">
+    <Setter Property="Padding" Value="4" />
+  </Style>
+  <!-- V148-4: Box tidy preview slots are read only (no hand cursor); a Pokemon that lands in a new slot gets the accent edge and tint. -->
+  <Style Selector="Border.slot.preview">
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+  <Style Selector="Border.slot.moved">
+    <Setter Property="Background" Value="{DynamicResource TgSelectedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.card.over">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.card.refused">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+  </Style>
+  <!-- V148-1: a 1 px edge, so the chip still reads on a card of the same Surface2 fill (Pikachu's "Electric" showed bare).
+       V149-1: edge 1 + padding 7 = an 8 px ink inset, back on the 4 px grid (5 gave 6). -->
+  <Style Selector="Border.slotchip">
+    <Setter Property="Background" Value="{DynamicResource TgSurface2Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Padding" Value="7,0" />
+  </Style>
+  <Style Selector="Border.bar">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+
+  <!-- LF3-1a: the empty part of a progress bar (Ui.ProgressRow); the filled part is Border.bar. -->
+  <Style Selector="Border.bartrack">
+    <Setter Property="Background" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+
+  <!-- V147-8: the stand-in for a missing species picture (SpriteImages.EmptySlot): an inset disc with a muted glyph, so a list has no holes. -->
+  <Style Selector="Border.iconslot">
+    <Setter Property="Background" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+  </Style>
+  <Style Selector="Border.iconslot > PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+
+  <!-- V126-6: a callout is a note that asks for an action (the advisor's suggestion): the accent wash (TgNavOnBrush is the wash brush)
+       with a 4 px accent edge on the left, the small radius and 12/16 padding, so it reads apart from the muted explanation above it.
+       .stepdot is one step of the tour's progress row: the empty track, .on the accent. -->
+  <Style Selector="Border.callout">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="4,0,0,0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="12,12,16,12" />
+  </Style>
+  <Style Selector="Border.stepdot">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="4" />
+    <Setter Property="Background" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+  <Style Selector="Border.stepdot.on">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="TextBlock.kicker">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineCaption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+
+  <!-- LF3-3: the inset panel of an empty page's preview (Ui.EmptyPreview): the inset fill (Surface2) with the card radius; its skeleton bars are Border.bartrack. -->
+  <Style Selector="Border.previewpanel">
+    <Setter Property="Background" Value="{DynamicResource TgSurface2Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadius}" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+
+  <Style Selector="Border.glass">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusOverlay}" />
+    <Setter Property="Padding" Value="24,20" />
+  </Style>
+
+  <!-- V17-4b: the Home hero (board Main): key art full width, a scrim so the title stays readable on any picture, one glass strip. -->
+  <Style Selector="Border.hero">
+    <Setter Property="Background" Value="{DynamicResource TgHeroBackBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusHero}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Height" Value="320" />
+  </Style>
+  <!-- LF4-2, V200-11: the art keeps its own proportions (fitted to the banner height, right-aligned), whole and uncropped, on its own
+       blurred copy; a capture is drawn at a whole-number scale (CrispImage). The player's hero art ("full") fills the hero. -->
+  <Style Selector="Image.heroart">
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Image.heroart.full">
+    <Setter Property="Stretch" Value="UniformToFill" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+  </Style>
+  <!-- V200-13 (look rule 1): the box's place (centred-right, even margins, at least 24 from each edge) is set by its CaptureSlot (HeroArtView.cs). -->
+  <Style Selector="Border.heroartbox">
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.heroartbox.full">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <!-- V200-19 LF A1: the Home Continue tile's art runs top to bottom flush right; the hero's own radius (20) rounds its corners.
+       LF D1 (look rules 1 and 4): its left edge melts into its own blurred copy, so the hero reads as one picture edge to edge, not an inset. -->
+  <Style Selector="Border.heroartbox.bleed">
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="OpacityMask" Value="{DynamicResource TgHeroArtFeatherBrush}" />
+  </Style>
+  <!-- V200-11 (look rule 3): "New in this update" as a one-line strip (40 px), a hairline plate, never a card. -->
+  <Style Selector="Border.newsstrip">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="16,0,4,0" />
+  </Style>
+  <Style Selector="Border.ambientscrim">
+    <Setter Property="Background" Value="{DynamicResource TgAmbientScrimBrush}" />
+  </Style>
+  <Style Selector="Border.wash">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Opacity" Value="0.16" />
+  </Style>
+  <Style Selector="Border.scrim">
+    <Setter Property="Background" Value="{DynamicResource TgHeroScrimBrush}" />
+    <Setter Property="OpacityMask" Value="{DynamicResource TgHeroScrimMaskBrush}" />
+  </Style>
+  <Style Selector="Border.scrimleft">
+    <Setter Property="Background" Value="{DynamicResource TgHeroScrimLeftBrush}" />
+  </Style>
+  <Style Selector="Border.chip">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <!-- V146-9: an empty chip slot keeps a line as tall as one with a chip (Breeding pair rows stay one height). -->
+  <Style Selector="Border.chip.ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <!-- V146-5: an owned form's chip on the Living Dex Forms list carries the accent edge; missing ones keep the plain edge and dim ink. -->
+  <Style Selector="Border.chip.owned">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- V148-1: the Egg moves next steps: Find (get a breeder) sits inset on the Surface2 fill; Chain (needs a chain father) carries the warn edge. -->
+  <Style Selector="Border.chip.find">
+    <Setter Property="Background" Value="{DynamicResource TgSurface2Brush}" />
+  </Style>
+  <Style Selector="Border.chip.chain">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+  </Style>
+  <!-- V149-2: a hyper-trained stat on the Vault Stats card: the Max accent edge on the inset Surface2 fill, so Trained and Max read apart. -->
+  <Style Selector="Border.chip.trained">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource TgSurface2Brush}" />
+  </Style>
+  <!-- LF2-9: "Experimental" tag for features whose real-session checks are still open (the warn yellow, outline only). -->
+  <Style Selector="Border.experimental">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <!-- V116-3: couch-mode seat badge (P1/P2); idle = the seat has no working input yet. -->
+  <Style Selector="Border.seatpill">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Padding" Value="10,2" />
+    <Setter Property="MinWidth" Value="40" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.seatpill.idle">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="TextBlock.seattext">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <Style Selector="Border.seatpill.idle TextBlock.seattext">
+    <Setter Property="Foreground" Value="{DynamicResource TgDimBrush}" />
+  </Style>
+  <!-- V122-4: the Link Table strip. A cartridge is a Surface plate inside the card, the cable a rounded bar between them that lights in the
+       accent while a trade crosses it, and a crossing Pokemon an accent pill (14 px, never the 12 px metadata size). -->
+  <Style Selector="Border.cartridge">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="16,12" />
+  </Style>
+  <Style Selector="Border.cable">
+    <Setter Property="Background" Value="{DynamicResource TgControlEdgeBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Height" Value="4" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.cable.live">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.crossmon">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Padding" Value="16,8" />
+  </Style>
+  <Style Selector="TextBlock.crossmontext">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <!-- V122-6: Link Room over Wi-Fi. The pairing code sits on a raised plate, the waiting line on the accent wash with an accent edge,
+       and the "other PC went away" card on the raised plate with a warn edge (mock artifacts/V122-1/mock-4/6). -->
+  <Style Selector="Border.wirecode">
+    <Setter Property="Background" Value="{DynamicResource TgRaisedBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+  <!-- V123-5d: a "how it works" step tile: raised plate, accent number disc, lead line on the Body Large step. -->
+  <Style Selector="Border.wirestep">
+    <Setter Property="Background" Value="{DynamicResource TgRaisedBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+  <Style Selector="Border.wirenum">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="TextBlock.wirenumtext">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.wirestatus">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+  <Style Selector="Border.wirelost">
+    <Setter Property="Background" Value="{DynamicResource TgRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgWarnBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+  <!-- V115-11a: the search field's magnifier and the profile chip's initial. -->
+  <Style Selector="PathIcon.fieldicon">
+    <Setter Property="Foreground" Value="{DynamicResource TgDimBrush}" />
+  </Style>
+  <Style Selector="TextBlock.avatarinitial">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <Style Selector="Border.dot">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+  </Style>
+  <!-- V200-19 LF A2 (look rule 11): a Home hero party chip: the Pokémon's own sprite (whole-number scale; its transparent frame may
+       run past the pill) and its level, as tall as Play. -->
+  <Style Selector="Border.partychip">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Height" Value="56" />
+    <Setter Property="Padding" Value="4,0,16,0" />
+  </Style>
+  <Style Selector="Border.badge">
+    <Setter Property="Background" Value="{DynamicResource TgDimBrush}" />
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+    <Setter Property="RenderTransform" Value="rotate(45deg)" />
+    <Setter Property="Margin" Value="4,0" />
+  </Style>
+  <Style Selector="Border.badge.earned">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.badge.next">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <!-- V17-4c3: a party button is a glass card; the card (not the button) carries the type-coloured ring when picked. -->
+  <Style Selector="Button.party">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusCard}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.party /template/ ContentPresenter#PART_ContentPresenter, Button.party:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.party:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="Border.partycard">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource TgCardEdge}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationRest}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusCard}" />
+    <Setter Property="Padding" Value="14,12" />
+  </Style>
+  <!-- V145-6: a Collection box cell is a narrow party card; slimmer sides leave its species name room at 1100 px. -->
+  <Style Selector="Border.partycard.dexcell">
+    <Setter Property="Padding" Value="8,12" />
+  </Style>
+  <Style Selector="Border.partycard.sel">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <!-- V17-4c4: the picture box of a save slot (empty slots show just the box). -->
+  <Style Selector="Border.slotthumb">
+    <Setter Property="Background" Value="{DynamicResource TgEdgeBrush}" />
+  </Style>
+  <Style Selector="Button.cta">
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Padding" Value="36,12" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.cta /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.cta:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.cover">
+    <Setter Property="MinWidth" Value="120" />
+    <Setter Property="MinHeight" Value="72" />
+    <Setter Property="Margin" Value="0,0,12,0" />
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadius}" />
+  </Style>
+  <Style Selector="Button.cover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Button.cover.picked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <!-- Controls -->
+  <Style Selector="Button:not(.compact), ToggleButton, RadioButton, CheckBox">
+    <Setter Property="MinHeight" Value="{DynamicResource TgHitTarget}" />
+  </Style>
+  <!-- LF2-1: normal buttons are rounded rectangles (button 10); pills only for chips, segmented choices, nav and round icon buttons. -->
+  <Style Selector="Button:not(.compact), ToggleButton">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusButton}" />
+    <Setter Property="Padding" Value="16,12,16,4" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- V133-2b: a key is a narrow square; these come after the Button defaults above (Avalonia lets the later style win, not the more specific one),
+       or the 16 px side padding leaves a 9 px text area and clips the letters. -->
+  <Style Selector="Button.padkey">
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Padding" Value="4,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Button.padkey.on">
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- Input paddings on the 4 px grid (Fluent ships 12,5,0,7 and 10,6,6,5); V115-10b restyles the controls themselves. -->
+  <Style Selector="ComboBox">
+    <Setter Property="Padding" Value="12,8,0,8" />
+    <Setter Property="MinHeight" Value="{DynamicResource TgHitTarget}" />
+  </Style>
+  <!-- V143-4c: a TextBox measured 36 px beside a 44 px ComboBox in one row (Breeding goal: Species vs Nature); inputs share one height. -->
+  <Style Selector="TextBox">
+    <Setter Property="Padding" Value="12,8,8,8" />
+    <Setter Property="MinHeight" Value="{DynamicResource TgHitTarget}" />
+    <!-- V156-8: selected text (a number box selects its value on focus) was white on the bright accent fill; the accent ink reads on it. -->
+    <Setter Property="SelectionBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <Style Selector="NumericUpDown">
+    <Setter Property="Padding" Value="12,8,8,8" />
+    <!-- V156-RL (review minor 9): Fluent's spinner buttons end square with no right edge beside the rounded fields, so every number box
+         hides them; typing, the arrow keys and the mouse wheel still step the value. -->
+    <Setter Property="ShowButtonSpinner" Value="False" />
+  </Style>
+  <!-- LF2-1: chips (the cover grid's console pills, the Filter panel's chips) are segmented choices, so they stay pills. -->
+  <Style Selector="ToggleButton.chip">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <!-- V142-6c: in Light the chosen chip's Selected wash (#E6F3EC) sat on Surface2 (#EEF2EF), so Trade / Battle and This PC / Wi-Fi
+       showed no choice; the chosen chip carries the accent edge (5.5:1 on Surface2) in every theme. Its label keeps Text ink (accent ink
+       on the Light wash was 4.37:1 before the 15 Oct accent darkening, 5.47:1 now). V148-1: the edge alone read too faint
+       (EV "Stat to train"), so the chosen label now takes the accent ink too, as the dexchip does. -->
+  <Style Selector="ToggleButton.chip:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- V162-4: a ToggleSwitch with no On/Off text still reserves a 12 dip text gap on the right, so a row's switch stopped 15 px short of the card edge the search box and lists end on. -->
+  <Style Selector="ToggleSwitch.bare">
+    <Setter Property="Margin" Value="0,0,-12,0" />
+  </Style>
+  <!-- V162-2: the star beside a Recent finder chip is a round ghost button; a pinned search's star takes the accent ink (that rule lives in ControlFamily.axaml after the .ghost block: Avalonia has no selector specificity, the later style wins, and ControlFamily is included last). -->
+  <Style Selector="Button.recentpin">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="MinWidth" Value="32" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <!-- ESC-7: the Collection's Generation chips: an object fill and an edge so they read on the glass rail in Dark and Light; lit with the accent when chosen. -->
+  <Style Selector="ToggleButton.dexchip">
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.dexchip /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <!-- V123-5a: Light drops TgCardEdge, which left the unchosen chips as bare numerals on the white rail; a chip always keeps its 1 px edge. -->
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ToggleButton.dexchip:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.dexchip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.dexchip:checked">
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- V121-4: Light drops TgCardEdge, so the chosen chip kept no border and read as a tint; it always carries a 1 px accent edge. -->
+  <Style Selector="ToggleButton.dexchip:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- The hub bar: pills, the open hub lit with a soft fill and the accent as its text. -->
+  <Style Selector="ToggleButton.nav">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.nav:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.nav:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- LF2-6: the Collection's secondary row (Journal, Vault, ...): 44 px pills (the hit target) with a muted icon and label, the accent on hover and key focus. -->
+  <Style Selector="Button.subnav">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="Margin" Value="0,0,8,8" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="Button.subnav /template/ ContentPresenter#PART_ContentPresenter, Button.subnav:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource TgCardEdge}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusPill}" />
+  </Style>
+  <Style Selector="Button.subnav:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.subnav:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <!-- V17-4f: the two big play-style cards (board HubSettings): a glass card, the chosen one ringed in the accent. -->
+  <Style Selector="ToggleButton.stylecard">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <!-- V124-3: a button centres vertically by default, so the shorter Comfort card sat lower and shorter than Classic; both fill the row. -->
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusHero}" />
+    <Setter Property="Padding" Value="24,24" />
+    <!-- V146-6: 128 holds a title and two body lines (48 + 28 + 8 + 38 = 122 measured), so the card height stays on the 4 px grid. -->
+    <Setter Property="MinHeight" Value="128" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.stylecard /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <!-- V124-3: the hairline edge vanished on flat Dark (C8 3); the unchosen card uses the control edge. -->
+    <Setter Property="BorderBrush" Value="{DynamicResource TgControlEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ToggleButton.stylecard:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+  </Style>
+  <!-- V144-L2: the chosen card used the pale selected fill, which on Light is nearly the surface (#E6F3EC on white); it takes the deeper fill so the choice reads at a glance. -->
+  <Style Selector="ToggleButton.stylecard:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.stylecard:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgChosenBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="ToggleButton.stylecard:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgChosenHoverBrush}" />
+  </Style>
+  <!-- V119-9: a theme pack tile is a smaller stylecard (swatches, name, font); the chosen one is ringed in the accent. -->
+  <Style Selector="ToggleButton.stylecard.packtile">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusCard}" />
+    <Setter Property="Padding" Value="16,16" />
+    <Setter Property="MinHeight" Value="84" />
+    <Setter Property="Width" Value="248" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <!-- V115-S4: the idle screensaver is black with white type in every theme, like the TV screen. -->
+  <Style Selector="Grid.saver">
+    <Setter Property="Background" Value="#000000" />
+  </Style>
+  <Style Selector="TextBlock.savercaption">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontSubtitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Margin" Value="48,0,48,40" />
+    <Setter Property="MaxWidth" Value="720" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.saverhint">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="Foreground" Value="#B3FFFFFF" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Margin" Value="48,0,48,40" />
+  </Style>
+  <!-- V17-4g2: the TV screen (board HubTV, 1920x1080 design pixels drawn inside a Viewbox, so these sizes are the board's). -->
+  <Style Selector="TextBlock.tvtitle">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTvTitle}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.tvline">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTvLine}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.tvlabel">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTvLabel}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+  </Style>
+  <!-- V200-17 (look rules 2 and 12): the name sits UNDER the cover on the ground, one line, the focused game's in the text colour. -->
+  <Style Selector="TextBlock.tvcardname">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTvName}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineTvName}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="MaxLines" Value="1" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.tvcardname.sel">
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <!-- V200-19 C2 (look rules 8 and 10): a Big Picture section is a heading plus content on the ground, never a card. -->
+  <Style Selector="TextBlock.tvheading">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTvHeading}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineTvHeading}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.tvline.tvitem">
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineTvLine}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.tvline.tvnote">
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineTvLine}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <!-- V200-17: the Big Picture cover (2:3, whole, clipped to its corner) and the ring drawn over its edge (rule 9 at 2x: 6 px). -->
+  <Style Selector="Border.tvcover">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusTvCover}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationRest}" />
+  </Style>
+  <Style Selector="Button.tvcard.sel Border.tvcover, Button.tvcard:pointerover Border.tvcover">
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationHover}" />
+  </Style>
+  <Style Selector="Border.tvring">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusTvCover}" />
+    <Setter Property="BorderThickness" Value="6" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.tvcard:pointerover Border.tvring">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="Button.tvcard.sel Border.tvring, Button.tvcard.sel:pointerover Border.tvring">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.tvpill">
+    <Setter Property="Height" Value="56" />
+    <Setter Property="Padding" Value="32,12,32,0" />
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTvLabel}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="CornerRadius" Value="28" />
+  </Style>
+  <!-- V115-12c: the one big primary action on the TV screen (Section 6 TV row): 80 px tall, 32 px label, label centred by the 10a padding rule scaled up.
+       LF2-1: a large button, not a pill: button-large 12 at the TV x1.5 scale = 18. -->
+  <!-- V200-17 (look rule 12): Play is at least 80 px tall at 1920x1080; the label is centred by the presenter, not by padding. -->
+  <Style Selector="Button.tvplay">
+    <Setter Property="Height" Value="{DynamicResource TgTvPlayHeight}" />
+    <Setter Property="MinWidth" Value="280" />
+    <Setter Property="Padding" Value="64,0" />
+    <Setter Property="FontSize" Value="{DynamicResource TgFontTvButton}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusHero}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.tvplay /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusHero}" />
+    <Setter Property="Padding" Value="64,0" />
+  </Style>
+  <Style Selector="Button.tvcard:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <!-- V200-17 (look rule 9 at 2x): every cover keeps its layout size; hover grows it to 1.04, the focused one is 1.08 (TvShelf.SelectedScale),
+       from the cover's bottom centre so it never covers its own name and the 32 px gap keeps the neighbours clear. -->
+  <Style Selector="Button.tvcard">
+    <Setter Property="RenderTransformOrigin" Value="50%,100%" />
+  </Style>
+  <Style Selector="Button.tvcard:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.04)" />
+  </Style>
+  <Style Selector="Button.tvcard.sel">
+    <Setter Property="RenderTransform" Value="scale(1.08)" />
+  </Style>
+  <Style Selector="Button.tvcard.sel:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.1)" />
+  </Style>
+  <Style Selector="Button.tvcard.sel:pressed">
+    <Setter Property="RenderTransform" Value="scale(1.02)" />
+  </Style>
+  <Style Selector="ToggleButton.tvpill /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="ToggleButton.tvpill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.tvpill:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.tvpill:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgOnAccentBrush}" />
+  </Style>
+  <!-- V200-17: the button is only the hit area; the cover (Border.tvcover) and its ring (Border.tvring) draw everything. -->
+  <Style Selector="Button.tvcard">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusTvCover}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.tvcard /template/ ContentPresenter#PART_ContentPresenter, Button.tvcard:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.tvcard:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusTvCover}" />
+  </Style>
+  <!-- V200-17 step 3: the Add games tile is a cover-sized plain surface with a plus; the pad folder browser's rows are 88 px plates with
+       the cover's radius and ring (the button is only the hit area, as for Button.tvcard). -->
+  <Style Selector="Border.tvaddtile">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+  </Style>
+  <Style Selector="Button.tvrow">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusTvCover}" />
+  </Style>
+  <Style Selector="Button.tvrow /template/ ContentPresenter#PART_ContentPresenter, Button.tvrow:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.tvrow:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusTvCover}" />
+  </Style>
+  <Style Selector="Border.tvrowface">
+    <Setter Property="Background" Value="{DynamicResource TgSurfaceBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusTvCover}" />
+    <Setter Property="BorderThickness" Value="6" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Padding" Value="32,0" />
+  </Style>
+  <!-- Optical lift: the 32/40 name's ink sat 1.1 px low in the 88 px row (QA text-centre lint). Padding moves it in 2 px steps on
+       the 4 px grid (1.4 px high), so the name is drawn 1 px higher without changing the layout. -->
+  <Style Selector="Border.tvrowface > TextBlock">
+    <Setter Property="RenderTransform" Value="translate(0px, -1px)" />
+  </Style>
+  <Style Selector="Border.tvrowface.tvrowuse">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+  </Style>
+  <Style Selector="Button.tvrow:pointerover Border.tvrowface">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgTextBrush}" />
+  </Style>
+  <Style Selector="Button.tvrow.sel Border.tvrowface, Button.tvrow.sel:pointerover Border.tvrowface">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <!-- V115-7: the tile's name is Body Large semibold, two lines then an ellipsis; the saved line is one muted Caption; the footer is Surface2. -->
+  <Style Selector="TextBlock.covername">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBodyLarge}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBodyLarge}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TgTextBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="MaxLines" Value="2" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.coversaved">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineCaption}" />
+    <Setter Property="Foreground" Value="{DynamicResource TgMutedBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="Border.coverfooter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0,8,0,0" />
+  </Style>
+  <Style Selector="TextBlock.coverinitial">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCoverInitial}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="Border.coverart">
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+  </Style>
+  <Style Selector="Border.coverchip">
+    <Setter Property="Padding" Value="8,4" />
+  </Style>
+  <!-- V200-10: the designed Tallgrass cover's lettering (DesignedCover): badge and series line Caption, the title word Subtitle SemiBold. -->
+  <Style Selector="TextBlock.coverbadge">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineCaption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.coverseries">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineCaption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="2" />
+  </Style>
+  <Style Selector="TextBlock.covertitle">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontSubtitle}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineSubtitle}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="MaxLines" Value="2" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="Button.cover">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusCard}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+  <!-- V115-10c: the card rests at the Rest elevation and lifts to Hover; the presenter (not the button) clips the picture to the rounded corners,
+       so the button itself can let its shadow out. -->
+  <Style Selector="Button.cover /template/ ContentPresenter#PART_ContentPresenter, Button.cover:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.cover:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <!-- V200-10: no plate: the cover (Border.coverbox) is the object and the name sits under it on the ground. -->
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusCard}" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="BoxShadow" Value="none" />
+  </Style>
+  <!-- V115-13a: a Collection hub item is one whole-card button: Surface1 plate at the Rest elevation, accent edge and Hover lift on hover or key focus,
+       an accent-wash icon disc, the title, one muted line and (once loaded) an accent count line. -->
+  <Style Selector="Button.hubcard">
+    <Setter Property="MinHeight" Value="96" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusCard}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Button.hubcard /template/ ContentPresenter#PART_ContentPresenter, Button.hubcard:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.hubcard:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource TgCardEdge}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusCard}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationRest}" />
+    <!-- V132-5: the 1 px card edge sits inside the presenter, so 15 + 1 = the 16 px inset and the card height stays on the 4 px grid. -->
+    <Setter Property="Padding" Value="15" />
+  </Style>
+  <Style Selector="Button.hubcard:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.hubcard:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationHover}" />
+  </Style>
+  <Style Selector="Button.hubcard:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgRaisedBrush}" />
+  </Style>
+  <!-- V122-3: a secondary button on a Zone card (Surface1) would vanish into it; onzone gives it the Object fill and the card edge, Raised on hover. -->
+  <Style Selector="Button.onzone /template/ ContentPresenter#PART_ContentPresenter, Button.onzone:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.onzone:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgObjectBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgControlEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Button.onzone:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TgRaisedBrush}" />
+  </Style>
+  <!-- V122-3: a recipe in the Run recipes list is a compact hub card; the chosen one keeps the accent edge. -->
+  <Style Selector="Button.hubcard.recipe">
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+  <Style Selector="Button.hubcard.sel /template/ ContentPresenter#PART_ContentPresenter, Button.hubcard.sel:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Button.hubcard:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <Style Selector="Border.hubicon">
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="CornerRadius" Value="24" />
+    <Setter Property="Background" Value="{DynamicResource TgSelectedBrush}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <!-- V146-9: the icon sits above the title, so the title and line get the card's full width. -->
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.hubicon PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <!-- V144-5: a hub card title wraps instead of clipping ("Couch tournament" was cut to "Couch tournamer" in a 3-column grid at 1100). -->
+  <Style Selector="Button.hubcard TextBlock.subtitle">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <!-- V115-G5: the one muted line on a hub card is read as body text (14/20), not caption (12/16). -->
+  <Style Selector="Button.hubcard TextBlock.hint">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontBody}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineBody}" />
+  </Style>
+  <!-- V132-5: when the Experimental badge wraps under a long title it is a 22 px row; 24 keeps the card height on the 4 px grid. -->
+  <Style Selector="Button.hubcard Border.experimental">
+    <Setter Property="MinHeight" Value="24" />
+  </Style>
+  <Style Selector="TextBlock.hubcount">
+    <Setter Property="Foreground" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TgLineCaption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+  </Style>
+  <!-- V200-10 (look rules 2, 8, 9): the cover is a 2:3 box, radius TgRadiusSmall, clipped so the art keeps the rounded corners, at the Rest
+       elevation; hover lifts it to Hover and draws the 3 px accent ring over its edge (also on the picked card). -->
+  <Style Selector="Border.coverface">
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+  <Style Selector="Border.coverbox">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Background" Value="{DynamicResource TgSurface3Brush}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationRest}" />
+  </Style>
+  <Style Selector="Border.coverring">
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+    <Setter Property="BorderThickness" Value="3" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.cover:pointerover Border.coverbox, Button.cover:focus-visible Border.coverbox">
+    <Setter Property="BoxShadow" Value="{DynamicResource TgElevationHover}" />
+  </Style>
+  <Style Selector="Button.cover:pointerover Border.coverring, Button.cover:focus-visible Border.coverring, Button.cover.sel Border.coverring">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+  </Style>
+  <Style Selector="Border.tvkey">
+    <Setter Property="Background" Value="{DynamicResource TgNavOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TgEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="24" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Padding" Value="12,0" />
+  </Style>
+  <!-- V166-3: a compact button was a bare 24 px square-cornered box (Screenshots "Open folder"); it is now the sm size (32 px, ControlFamily)
+       with the button radius and weight, so all 18 uses read as buttons. Padding keeps sm's label correction. -->
+  <Style Selector="Button.compact">
+    <Setter Property="FontSize" Value="{DynamicResource TgFontCaption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusButton}" />
+    <Setter Property="Padding" Value="12,8,12,0" />
+  </Style>
+
+  <!-- Keyboard focus is the one accent ring drawn by the focus adorner (Theme/ControlFamily.axaml); a text field shows it as its own 2 px edge. -->
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource TgAccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="StackPanel#PageHost">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="{DynamicResource TgMotionPage}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <!-- V115-11b: a loading placeholder (Theme/Skeleton.cs); it breathes only while motion is on. -->
+  <Style Selector="Border.skeleton">
+    <Setter Property="Background" Value="{DynamicResource TgSurface2Brush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource TgRadiusSmall}" />
+  </Style>
+  <Style Selector="StackPanel.fading">
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <!-- V200-17 step 2 (look rule 13): Big Picture fades out as a game starts (TvView.SetLaunching sets the TgMotionLaunch transition). -->
+  <Style Selector="Grid.tvlaunching">
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <Style Selector="Button:pressed, ToggleButton:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.98)" />
+  </Style>
+  <!-- V115-10b: the control family (Fluent resource keys pointed at the tokens, roles, sizes, one focus ring). Last, so it wins at equal specificity. -->
+  <StyleInclude Source="avares://Tallgrass.App/Theme/ControlFamily.axaml" />
+  <StyleInclude Source="avares://Tallgrass.App/Theme/OverlayFamily.axaml" />
+</Styles>

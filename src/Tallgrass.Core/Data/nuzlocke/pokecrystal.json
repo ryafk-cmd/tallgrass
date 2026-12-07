@@ -1,0 +1,30 @@
+{
+  "id": "pokecrystal",
+  "name": "Pokemon Crystal",
+  "source": "Levels = the highest level in each leader's party (every trainer of the group) in pret/pokecrystal data/trainers/parties.asm (FalknerGroup ... ChampionGroup, LtSurgeGroup ... BlueGroup, RedGroup), fetched 2026-10-01. Map ids = group:number counted from pret/pokecrystal constants/map_constants.asm (newgroup starts a group, each map_const is the next number from 1; checked against the '; n' comments and against the running game: Player's room 24:7). Badge bits: 0-7 Johto (Zephyr, Hive, Plain, Fog, Storm, Mineral, Glacier, Rising), 8-15 Kanto (Boulder, Cascade, Thunder, Rainbow, Soul, Marsh, Volcano, Earth). Order: Johto gyms, the Elite Four and Lance, then the Kanto gyms (open after the league), then Red. The league counts as passed once any Kanto badge is held; Kanto gyms are taken in badge-bit order.",
+  "bosses": [
+    { "name": "Falkner", "kind": "gym", "badge": 0, "level": 9, "maps": ["10:7"] },
+    { "name": "Bugsy", "kind": "gym", "badge": 1, "level": 16, "maps": ["8:5"] },
+    { "name": "Whitney", "kind": "gym", "badge": 2, "level": 20, "maps": ["11:3"] },
+    { "name": "Morty", "kind": "gym", "badge": 3, "level": 25, "maps": ["4:7"] },
+    { "name": "Chuck", "kind": "gym", "badge": 4, "level": 30, "maps": ["22:5"] },
+    { "name": "Jasmine", "kind": "gym", "badge": 5, "level": 35, "maps": ["1:2"] },
+    { "name": "Pryce", "kind": "gym", "badge": 6, "level": 31, "maps": ["2:2"] },
+    { "name": "Clair", "kind": "gym", "badge": 7, "level": 40, "maps": ["5:1", "5:2"] },
+    { "name": "Will", "kind": "elite4", "level": 42, "maps": ["16:3"] },
+    { "name": "Koga", "kind": "elite4", "level": 44, "maps": ["16:4"] },
+    { "name": "Bruno", "kind": "elite4", "level": 46, "maps": ["16:5"] },
+    { "name": "Karen", "kind": "elite4", "level": 47, "maps": ["16:6"] },
+    { "name": "Lance", "kind": "champion", "level": 50, "maps": ["16:7"] },
+    { "name": "Brock", "kind": "gym", "badge": 8, "level": 44, "maps": ["14:4"] },
+    { "name": "Misty", "kind": "gym", "badge": 9, "level": 47, "maps": ["7:6"] },
+    { "name": "Lt. Surge", "kind": "gym", "badge": 10, "level": 46, "maps": ["12:11"] },
+    { "name": "Erika", "kind": "gym", "badge": 11, "level": 46, "maps": ["21:21"] },
+    { "name": "Janine", "kind": "gym", "badge": 12, "level": 39, "maps": ["17:8"] },
+    { "name": "Sabrina", "kind": "gym", "badge": 13, "level": 48, "maps": ["25:4"] },
+    { "name": "Blaine", "kind": "gym", "badge": 14, "level": 50, "maps": ["6:4"] },
+    { "name": "Blue", "kind": "gym", "badge": 15, "level": 58, "maps": ["23:4"] },
+    { "name": "Red", "kind": "bonus", "level": 81, "maps": ["3:76"] }
+  ],
+  "leagueApproachMaps": ["16:2"]
+}

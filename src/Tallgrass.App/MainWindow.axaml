@@ -1,0 +1,811 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Tallgrass.App"
+        x:Class="Tallgrass.App.MainWindow"
+        Title="Tallgrass"
+        Icon="/Assets/tallgrass.ico"
+        WindowDecorations="Full" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="48"
+        DragDrop.AllowDrop="True"
+        Width="900" Height="600" MinWidth="640" MinHeight="420">
+  <Grid>
+  <!-- LF2-3: the current game's picture and accent, faint, behind every page (AmbientBackdrop.cs; set by the pages). -->
+  <local:AmbientBackdrop Name="Ambient" />
+  <DockPanel Name="MainRoot">
+    <!-- V115-S2: the top bar is the window's 48 epx title bar (client area extended into the decorations, system caption buttons at the
+         right edge, Win11 snap layouts kept). TitleDrag is the one drag area (role set in code); everything on the bar is a control above
+         it, so it stays clickable, and the mark and name let a drag through. TitleContent's right padding clears the caption buttons. -->
+    <Grid Name="TitleBarRow" DockPanel.Dock="Top" Height="48">
+      <Border Name="TitleDrag" Background="Transparent" />
+      <Border Name="TitleContent" MaxWidth="{DynamicResource TgContentMaxWidth}">
+      <!-- Task V17-1b: the hubs, a fixed bar that never moves. Every feature has one home (knowledge/ui-map.md). V200-14 step 2.7: three
+           hubs, Home, Pokémon and Settings (the Tools page is gone). -->
+      <!-- V115-11a (D-07): one centred row. Left: mark, name, the hubs. Right: search, profile chip, clock; the bar never moves between pages. -->
+      <Grid Name="TopBar" ColumnDefinitions="Auto,*,Auto" Height="48" Margin="24,0">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <!-- V17-4a Hub header: the grass mark and name, then the hubs as pills. -->
+          <Path IsHitTestVisible="False" Data="M4 21c1-6 1-11 0-17 3 4 4 9 4 17 M10 21c0-5 1-10 4-15 0 6 0 10-1 15 M16 21c0-4 2-7 5-9-1 4-2 6-2 9"
+                Stroke="{DynamicResource TgAccentBrush}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round"
+                Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"
+                AutomationProperties.Name="Tallgrass" />
+          <TextBlock Name="BrandName" Text="Tallgrass" Classes="h3" IsHitTestVisible="False" VerticalAlignment="Center" Margin="0,0,16,0" />
+          <ToggleButton Classes="nav" Name="NavPlayButton" Content="Home" IsChecked="True" ToolTip.Tip="Home (Ctrl+1)" />
+          <ToggleButton Classes="nav" Name="NavCollectionButton" Content="Pokémon" ToolTip.Tip="Pokémon (Ctrl+2)" />
+          <ToggleButton Classes="nav" Name="NavSettingsButton" Content="Settings" ToolTip.Tip="Settings (Ctrl+3)" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Button Name="RestartUpdateButton" Content="Restart to update" Click="OnRestartUpdateClick" IsVisible="False" Height="44" VerticalAlignment="Center" />
+          <TextBox Name="SearchBox" AutomationProperties.Name="Search games" PlaceholderText="Search games" Width="200" Height="44" IsVisible="False" VerticalAlignment="Center">
+            <TextBox.InnerLeftContent>
+              <PathIcon Data="{DynamicResource TgIconMagnifyingGlass}" Width="16" Height="16" Margin="12,0,0,0" Classes="fieldicon" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <Button Name="ProfileChip" Classes="ghost" Height="44" Padding="12,0" AutomationProperties.Name="Profile" VerticalAlignment="Center" IsVisible="False">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Width="24" Height="24" CornerRadius="{DynamicResource TgRadiusPill}" Background="{DynamicResource TgAccentBrush}" VerticalAlignment="Center">
+                <TextBlock Name="ProfileInitial" Text="T" Classes="avatarinitial"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Name="ProfileName" Text="Default" VerticalAlignment="Center" MaxWidth="120" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Button>
+          <TextBlock Name="ClockText" Classes="muted" VerticalAlignment="Center" MinWidth="56" TextAlignment="Right" />
+        </StackPanel>
+      </Grid>
+      </Border>
+    </Grid>
+    <StackPanel Name="BackHost" DockPanel.Dock="Top" Margin="0,8,0,0" Spacing="8" MaxWidth="{DynamicResource TgContentMaxWidth}">
+      <StackPanel Name="BackBar" Orientation="Horizontal" Spacing="8" IsVisible="False" Margin="8,0">
+        <!-- V115-11a (D-16): one back control; the page's own header carries the title, so the old grey breadcrumb word is gone.
+             V146-6: bar margin 12 + the ghost button's 12 padding puts the caret on the page's 24 content edge, in line with the title. -->
+        <Button Name="BackButton" Content="Back" Classes="ghost" Padding="12,0" ToolTip.Tip="Back (Esc)">
+          <Button.ContentTemplate>
+            <DataTemplate x:DataType="x:String">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Data="{DynamicResource TgIconCaretLeft}" Width="16" Height="16" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+              </StackPanel>
+            </DataTemplate>
+          </Button.ContentTemplate>
+        </Button>
+      </StackPanel>
+    </StackPanel>
+    <ScrollViewer Name="PageScroll">
+      <StackPanel Name="PageHost" MaxWidth="{DynamicResource TgContentMaxWidth}">
+        <StackPanel x:Name="HomeCardsPanel" Margin="24,8,24,0" Spacing="8" />
+        <!-- V200-13 (plans/V200-12.md section 2): the Home shelves (Recent, Pinned, Hacks, the player's own) above All games. -->
+        <StackPanel x:Name="HomeShelvesHost" Margin="24,8,24,0" Spacing="8" />
+        <StackPanel Name="PlayControls" Margin="24,16,24,12" Spacing="8">
+          <!-- V200-13 (Manager, item A): the All games controls are ONE row, so a new library's first cover row shows whole at 1100 x 800.
+               Left: the heading, the Living Dex count as quiet text, the cover grid's console pills (they fold away whole when they do not
+               fit; the Filter panel has the same consoles). Right: Clear filters (only while one is on), the sort box, Add games and More
+               (Filter, New shelf). -->
+          <DockPanel Name="AllGamesRow">
+            <TextBlock Name="AllGamesHeading" DockPanel.Dock="Left" Text="All games" Classes="h2" VerticalAlignment="Center" IsVisible="False" />
+            <!-- LF2-6: the Living Dex progress, a quiet status that opens the Collection (hidden until the dex has been read). -->
+            <Button Name="DexStatusButton" DockPanel.Dock="Left" Classes="ghost sm" Margin="4,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Living Dex progress" ToolTip.Tip="Open Pokémon" IsVisible="False" Click="OnDexStatusClick">
+              <TextBlock Name="DexStatus" Classes="muted" />
+            </Button>
+            <!-- V115-12a (D-02): the chip wall sits behind Filter (in More); the cover grid's own pills pick a console. -->
+            <Button Name="AllGamesMoreButton" DockPanel.Dock="Right" Content="More ▾" Margin="8,0,0,0" AutomationProperties.Name="More: filter and shelves" IsVisible="False">
+              <Button.Flyout>
+                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                  <MenuItem Name="FilterMenuItem" Header="Show filters" ToolTip.Tip="Show or hide the filter chips" />
+                  <!-- V200-14 step 2.6: adding a hack works before the Hacks shelf exists (it shows from the first hack). -->
+                  <MenuItem Name="AddHackMenuItem" Header="Add a ROM hack..." Click="OnAddHackClick" />
+                  <MenuItem Name="StudioHacksMenuItem" Header="Add Hack Studio hacks" Click="OnStudioHacksClick" IsVisible="False" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+            <Button Name="AddGamesButton" DockPanel.Dock="Right" Content="Add games" Margin="8,0,0,0" Click="OnAddGamesClick" />
+            <!-- V200-15: a whole folder (sub-folders too) in one step; every skipped file gets its reason. -->
+            <Button Name="AddFolderButton" DockPanel.Dock="Right" Content="Add folder" Margin="8,0,0,0" Click="OnAddFolderClick"
+                    ToolTip.Tip="Add every game in a folder and its sub-folders" />
+            <ContentControl Name="CoverSortHost" DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center" />
+            <Button Name="ClearFiltersButton" DockPanel.Dock="Right" Content="Clear filters" Classes="ghost" Margin="8,0,0,0" Click="OnClearFiltersClick" IsVisible="False" />
+            <ContentControl Name="CoverPillsHost" Margin="12,0,0,0" VerticalAlignment="Center" />
+          </DockPanel>
+          <Border Name="FilterPanel" Classes="card" IsVisible="False">
+            <WrapPanel Name="FilterChips" IsVisible="False" />
+          </Border>
+        </StackPanel>
+        <StackPanel x:Name="ShelvesPanel" Margin="24,0,24,24" Spacing="8" />
+        <!-- V17-7c4 (M5): the game page is part of the page's scroll flow, under the cover grid, and scrolls into view on a pick. -->
+        <StackPanel Name="GameDetails" Margin="24,8,24,16" Spacing="4" IsVisible="False" />
+
+        <!-- V200-14 step 2.5: the Pokémon area's header over its four tabs (Dex, Vault, Team, Trainer card): the title and the tabs on one
+             line, then the open tab's actions row (44 px secondary buttons; Item finder on every tab). PokemonAreaView shows the actions of
+             the open tab; a page opened from one goes Back to the same tab. Screenshots and Save compare live on the Game hub (plan rows 12, 14). -->
+        <StackPanel x:Name="PokemonHeader" Margin="24,24,24,0" Spacing="16" IsVisible="False">
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <TextBlock Text="Pokémon" Classes="h1" VerticalAlignment="Center" />
+            <StackPanel Name="PokemonTabs" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <ToggleButton Name="PokemonTabDex" Classes="nav" Tag="Pokemon" Content="Dex" AutomationProperties.Name="Dex tab" ToolTip.Tip="Every species you own, across all your games and the Vault, box by box." Click="OnPokemonTabClick" />
+              <ToggleButton Name="PokemonTabVault" Classes="nav" Tag="Vault" Content="Vault" AutomationProperties.Name="Vault tab" ToolTip.Tip="A place outside any game to keep Pokémon and move them between your saves." Click="OnPokemonTabClick" />
+              <ToggleButton Name="PokemonTabTeam" Classes="nav" Tag="TeamBuilder" Content="Team" AutomationProperties.Name="Team tab" ToolTip.Tip="Pick a team of six from every Pokémon you own, and save it by name." Click="OnPokemonTabClick" />
+              <ToggleButton Name="PokemonTabTrainerCard" Classes="nav" Tag="TrainerCard" Content="Trainer card" AutomationProperties.Name="Trainer card tab" ToolTip.Tip="Each game's trainer card and Hall of Fame, read from its save." Click="OnPokemonTabClick" />
+            </StackPanel>
+          </StackPanel>
+          <local:BalancedWrapPanel Name="CollectionNav">
+            <Button Name="LivingDexButton" Classes="subnav" AutomationProperties.Name="Dex list" ToolTip.Tip="The same Living Dex as a plain list: every Pokémon you have caught, across all your games and the Vault." Click="OnLivingDexClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconSquaresFour}" />
+                <TextBlock Text="Dex list" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="EventGalleryButton" Classes="subnav" AutomationProperties.Name="Event gallery" ToolTip.Tip="Official Mystery Gift events, added to a Nintendo DS save's gift slots (Gen 6 and 7 events are listed only)." Click="OnEventGalleryClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconGift}" />
+                <TextBlock Text="Event gallery" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="EvolveButton" Classes="subnav" AutomationProperties.Name="Ready to evolve" ToolTip.Tip="Pokémon in your saves and the Vault that have reached their evolution level, and those waiting on a stone, a trade or friendship." Click="OnEvolveClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconArrowFatLinesUp}" />
+                <TextBlock Text="Ready to evolve" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="BallsButton" Classes="subnav" AutomationProperties.Name="Ball collection" ToolTip.Tip="Which species you own in each kind of Poké Ball, across your saves and the Vault (Gen 3 and later)." Click="OnBallsClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconCirclesFour}" />
+                <TextBlock Text="Ball collection" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="TransferButton" Classes="subnav" AutomationProperties.Name="Transfer" ToolTip.Tip="Pal Park and Poke Transfer: move a Pokémon from a Gen 3 save to a Gen 4 save, or Gen 4 to Gen 5." Click="OnTransferClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconArrowsLeftRight}" />
+                <TextBlock Text="Transfer" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="BreedingButton" Classes="subnav" AutomationProperties.Name="Breeding tracker" ToolTip.Tip="Set the nature and IVs you are breeding for and see which of your Pokémon are closest and what is still missing." Click="OnBreedingClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconFootprints}" />
+                <TextBlock Text="Breeding" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="FriendshipButton" Classes="subnav" AutomationProperties.Name="Friendship" ToolTip.Tip="How friendly each Pokémon in your saves and the Vault is with you, and which ones evolve by friendship." Click="OnFriendshipClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconHeart}" />
+                <TextBlock Text="Friendship" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="EvPlannerButton" Classes="subnav" AutomationProperties.Name="EV planner" ToolTip.Tip="How many EVs each Pokémon has, how many are left and where to earn more." Click="OnEvPlannerClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconBarbell}" />
+                <TextBlock Text="EV planner" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="JournalButton" Classes="subnav" AutomationProperties.Name="Journal" ToolTip.Tip="Hours, streaks and milestones across every game." Click="OnJournalClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconNotebook}" />
+                <TextBlock Text="Journal" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="YearButton" Classes="subnav" AutomationProperties.Name="Year in review" ToolTip.Tip="A shareable picture of your year (or last 30 days) of play: hours per game, shinies, Nuzlockes, badges." Click="OnYearClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconStar}" />
+                <TextBlock Text="Year in review" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="ItemFinderButton" Classes="subnav" AutomationProperties.Name="Item finder" ToolTip.Tip="Type an item name and see which game, save and pocket holds it, from the saves in your library." Click="OnItemFinderClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon Width="20" Height="20" Data="{DynamicResource TgIconMagnifyingGlass}" />
+                <TextBlock Text="Item finder" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </local:BalancedWrapPanel>
+        </StackPanel>
+        <StackPanel x:Name="CollectionPanel" Margin="24" Spacing="16" IsVisible="False">
+          <StackPanel x:Name="CollectionGridHost" />
+        </StackPanel>
+
+        <!-- V17-4f (board HubSettings): sections in a sidebar; the rows of the open section on the right. A search shows matches from every section. -->
+        <Grid ColumnDefinitions="Auto,*">
+        <Border Name="SettingsSidebar" Classes="glass" Grid.Column="0" Margin="24,24,0,24" Padding="12" CornerRadius="{DynamicResource TgRadiusCard}" VerticalAlignment="Top" MinWidth="208" IsVisible="False">
+          <StackPanel Spacing="4">
+            <TextBox Name="SettingsSearchBox" AutomationProperties.Name="Search settings" PlaceholderText="Search settings" HorizontalAlignment="Stretch" Margin="0,0,0,8" />
+            <ToggleButton Name="SettingsSectionPlay" Classes="nav" Tag="play" Content="Play style" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" CornerRadius="{DynamicResource TgRadiusSmall}" />
+            <ToggleButton Name="SettingsSectionControls" Classes="nav" Tag="controls" Content="Controls" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" CornerRadius="{DynamicResource TgRadiusSmall}" />
+            <ToggleButton Name="SettingsSectionDisplay" Classes="nav" Tag="display" Content="Display" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" CornerRadius="{DynamicResource TgRadiusSmall}" />
+            <ToggleButton Name="SettingsSectionLibrary" Classes="nav" Tag="library" Content="Library and saves" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" CornerRadius="{DynamicResource TgRadiusSmall}" />
+            <ToggleButton Name="SettingsSectionAdvanced" Classes="nav" Tag="advanced" Content="Advanced" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" CornerRadius="{DynamicResource TgRadiusSmall}" />
+            <ToggleButton Name="SettingsSectionAbout" Classes="nav" Tag="about" Content="About and updates" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" CornerRadius="{DynamicResource TgRadiusSmall}" />
+          </StackPanel>
+        </Border>
+        <local:FlowColumnsPanel x:Name="SettingsPanel" Grid.Column="1" Margin="24" Spacing="12" HorizontalAlignment="Stretch" IsVisible="False">
+          <TextBlock Name="SettingsSectionTitle" Text="Settings" Classes="h1" />
+          <TextBlock Name="SettingsEmptyText" Text="No setting matches that. Clear the box to see them all." IsVisible="False" TextWrapping="Wrap" />
+          <TextBlock Name="SettingsAllGamesHeading" Text="All games" Classes="h2" Margin="0,8,0,0" />
+          <Border Name="AppearanceRow" Tag="appearance" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Appearance" Classes="rowhead" />
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <RadioButton Name="ThemeSystemRadio" GroupName="Theme" Content="Follow Windows" />
+                <RadioButton Name="ThemeLightRadio" GroupName="Theme" Content="Light" />
+                <RadioButton Name="ThemeDarkRadio" GroupName="Theme" Content="Dark" />
+                <RadioButton Name="ThemeHighContrastRadio" GroupName="Theme" Content="High contrast" />
+              </StackPanel>
+              <TextBlock Text="High contrast: black ground, white text, yellow highlights and white edges on every control." Classes="hint" TextWrapping="Wrap" />
+              <TextBlock Name="ThemePackAppearanceNote" Text="A theme pack is chosen below, and it decides light or dark (High contrast still wins)." Classes="hint" TextWrapping="Wrap" IsVisible="False" />
+            </StackPanel>
+          </Border>
+          <Border Name="TextSizeRow" Tag="text-size" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Text size" Classes="rowhead" />
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <RadioButton Name="TextNormalRadio" GroupName="TextSize" Content="100 %" />
+                <RadioButton Name="TextLargeRadio" GroupName="TextSize" Content="115 %" />
+                <RadioButton Name="TextLargerRadio" GroupName="TextSize" Content="130 %" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="TvModeRow" Tag="tv-mode" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Big Picture" Classes="rowhead" />
+              <TextBlock Text="A big-screen home for a TV and a controller: one row of game cards, the shoulder buttons switch console, A plays. On, Tallgrass opens in Big Picture each time; Esc or F11 steps out and back. B leaves only when it is off." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="TvModeCheck" Content="Open in Big Picture" />
+            </StackPanel>
+          </Border>
+          <Border Name="ReduceMotionRow" Tag="reduce-motion" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Reduce motion" Classes="rowhead" />
+              <TextBlock Text="Turns off the fades and easing between pages and on buttons, so the app changes instantly." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="ReduceMotionCheck" Content="Change pages instantly" />
+            </StackPanel>
+          </Border>
+          <Border Name="MicaBackdropRow" Tag="mica-backdrop" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Windows 11 backdrop" Classes="rowhead" />
+              <TextBlock Text="Lets the window ground take the colour of your Windows 11 wallpaper instead of the solid Tallgrass ground. Reduce motion and high contrast keep the solid ground. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="MicaBackdropCheck" Content="Use the Windows 11 backdrop" />
+            </StackPanel>
+          </Border>
+          <Border Name="ColourSafeMarksRow" Tag="colour-safe-marks" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Colour-blind-safe marks" Classes="rowhead" />
+              <TextBlock Text="Adds a shape and a two-letter code to every Pokémon type and a word to every HP bar, so nothing is told apart by colour alone. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="ColourSafeMarksCheck" Content="Show shapes and codes with colours" />
+            </StackPanel>
+          </Border>
+          <Border Name="UiSoundsRow" Tag="ui-sounds" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Menu sounds" Classes="rowhead" />
+              <TextBlock Text="A soft click when you move, press, go back or switch hub in the app. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="UiSoundsCheck" Content="Play menu sounds" />
+            </StackPanel>
+          </Border>
+          <Border Name="UiRumbleRow" Tag="ui-rumble" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Controller rumble" Classes="rowhead" />
+              <TextBlock Text="A short buzz in the controller when you choose something, go back or reach the end of a list. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="UiRumbleCheck" Content="Buzz the controller in menus" />
+              <!-- V200-23b: the game's own rumble (libretro), separate from the menu buzz above. -->
+              <ToggleSwitch Name="GameRumbleCheck" Content="Rumble in games" />
+              <TextBlock Text="Lets a game shake the controller when it asks to. On by default; most games never ask." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="OnScreenKeyboardRow" Tag="on-screen-keyboard" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="On-screen keyboard" Classes="rowhead" />
+              <TextBlock Text="Press A on a text box to type with the controller: D-pad picks a key, A types, Y deletes, B closes. On by itself in Big Picture." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="OnScreenKeyboardCheck" Content="Type with the controller" />
+            </StackPanel>
+          </Border>
+          <!-- V200-23a: the player window's hotkeys; shown since the Player reads the map (23b). Rows are built by ShortcutsCard. -->
+          <Border Name="PlayerShortcutsRow" Tag="player-shortcuts" Classes="settingcard">
+            <StackPanel Spacing="8">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Player shortcuts" Classes="rowhead" />
+                <TextBlock Text="The keys you use while a game runs. Choose Change, then press the new key; Esc or B cancels. Keys a game uses are never offered. Changes apply the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              </StackPanel>
+              <StackPanel Name="ShortcutsList" Spacing="4" />
+              <TextBlock Name="ShortcutsNote" Classes="hint" TextWrapping="Wrap" IsVisible="False" />
+              <Button Name="ShortcutsResetAllButton" Content="Reset all" HorizontalAlignment="Left" />
+            </StackPanel>
+          </Border>
+          <Border Name="ScreensaverRow" Tag="screensaver" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Screensaver" Classes="rowhead" />
+              <TextBlock Text="After you have been idle for a while, the app shows your own screenshots one by one. Any key or click brings it back. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <ComboBox Name="ScreensaverCombo" AutomationProperties.Name="Start the screensaver after" Width="180" />
+            </StackPanel>
+          </Border>
+          <Border Name="LivingCoversRow" Tag="living-covers" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Covers from your screenshots" Classes="rowhead" />
+              <TextBlock Text="Each game's cover becomes the newest screenshot you took of it, so your shelf changes as you play. A cover you picked yourself always wins. Your own pictures only. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="LivingCoversCheck" Content="Change covers from my own screenshots" />
+            </StackPanel>
+          </Border>
+          <Border Name="ThemePacksRow" Tag="theme-packs" Classes="settingcard">
+            <StackPanel Spacing="8">
+              <TextBlock Text="Theme packs" Classes="rowhead" />
+              <TextBlock Text="Re-skin the app with a folder of colours and a font. A pack is one theme.json file in the themes folder; nothing in it can run, and a pack that is wrong is listed with the reason and never used. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <WrapPanel Name="ThemePackTiles" Orientation="Horizontal" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="ThemePacksOpenButton" Content="Open themes folder" />
+                <Button Name="ThemePacksRefreshButton" Content="Look again" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="DisplayFilterRow" Tag="display-filter" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Screen filter (Game Boy, Color, Advance)" Classes="rowhead" />
+              <TextBlock Text="A look drawn over the picture while you play: None is the game as it is; LCD grid and CRT scanlines add fine dark lines. Takes effect the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="FilterGbCombo" AutomationProperties.Name="Screen filter for Game Boy games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy Color" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="FilterGbcCombo" AutomationProperties.Name="Screen filter for Game Boy Color games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy Advance" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="FilterGbaCombo" AutomationProperties.Name="Screen filter for Game Boy Advance games" Width="192" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <!-- V200-25a: the handheld look; shown since the Player reads it (25b). Wired by HandheldLookCard. -->
+          <Border Name="HandheldLookRow" Tag="handheld-look" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Handheld look (Game Boy, Color, Advance)" Classes="rowhead" />
+              <TextBlock Text="Blending mixes each frame with the last, like the slow handheld screen. Whole pixels keeps every pixel the same size; Fill uses the whole window; Sharp fill does too, with crisp edges. Colour correction shows the colours the real Color and Advance screens had. Link play keeps the core's own look. Takes effect the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              <!-- V200-25b S7: one choice per row (label 144 + box 192, as the other Display cards), so the card fits the
+                   two-column page at 1500 and 1920; the two boxes side by side ran past the column. The labels wrap at the
+                   larger text size ("Game Boy Advance" was cut to "Game Boy Advar").
+                   25b review: three groups, each a SemiBold subhead (12 px under the hint, 16 between groups, 8 to its rows);
+                   rows 8 apart so two-line labels at the larger text size keep air; the colour switches sit in the control
+                   column like the boxes (label left, control right), not under a label of their own. -->
+              <StackPanel Spacing="16" Margin="0,8,0,0">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="Blending" Classes="subhead" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ComboBox Name="LookBlendGbCombo" AutomationProperties.Name="Blending for Game Boy games" Width="192" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy Color" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ComboBox Name="LookBlendGbcCombo" AutomationProperties.Name="Blending for Game Boy Color games" Width="192" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy Advance" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ComboBox Name="LookBlendGbaCombo" AutomationProperties.Name="Blending for Game Boy Advance games" Width="192" />
+                  </StackPanel>
+                </StackPanel>
+                <StackPanel Spacing="8">
+                  <TextBlock Text="Scale" Classes="subhead" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ComboBox Name="LookScaleGbCombo" AutomationProperties.Name="Scale for Game Boy games" Width="192" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy Color" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ComboBox Name="LookScaleGbcCombo" AutomationProperties.Name="Scale for Game Boy Color games" Width="192" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy Advance" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ComboBox Name="LookScaleGbaCombo" AutomationProperties.Name="Scale for Game Boy Advance games" Width="192" />
+                  </StackPanel>
+                </StackPanel>
+                <StackPanel Spacing="8">
+                  <TextBlock Text="Colour correction" Classes="subhead" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy Color" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ToggleSwitch Name="LookColourGbcSwitch" AutomationProperties.Name="Colour correction for Game Boy Color games" VerticalAlignment="Center" Margin="0" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Game Boy Advance" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                    <ToggleSwitch Name="LookColourGbaSwitch" AutomationProperties.Name="Colour correction for Game Boy Advance games" VerticalAlignment="Center" Margin="0" />
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="DisplayPaletteRow" Tag="display-palette" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Screen colours (Game Boy, Color)" Classes="rowhead" />
+              <TextBlock Text="Paints the picture in one of six four-colour palettes, like an original Game Boy screen. Starts the game in its original Game Boy mode: Super Game Boy colours and borders are off, a Color-only game stays as drawn, and save states made the other way will not load. Takes effect the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="PaletteGbCombo" AutomationProperties.Name="Screen colours for Game Boy games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy Color" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="PaletteGbcCombo" AutomationProperties.Name="Screen colours for Game Boy Color games" Width="192" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="DisplayBorderRow" Tag="display-border" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Screen border" Classes="rowhead" />
+              <TextBlock Text="Fills the empty space around the game picture with a drawn border. The picture itself never moves or changes. Takes effect the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="BorderGbCombo" AutomationProperties.Name="Screen border for Game Boy games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy Color" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="BorderGbcCombo" AutomationProperties.Name="Screen border for Game Boy Color games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Game Boy Advance" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="BorderGbaCombo" AutomationProperties.Name="Screen border for Game Boy Advance games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Nintendo DS" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="BorderDsCombo" AutomationProperties.Name="Screen border for Nintendo DS games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Nintendo 3DS" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="Border3dsCombo" AutomationProperties.Name="Screen border for Nintendo 3DS games" Width="192" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="DisplaySmoothingRow" Tag="display-smoothing" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Screen scaling (DS, 3DS)" Classes="rowhead" />
+              <TextBlock Text="Sharp pixels keeps hard edges; Smooth blends neighbouring pixels when the screens are enlarged. Takes effect the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Nintendo DS" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="SmoothDsCombo" AutomationProperties.Name="Screen scaling for Nintendo DS games" Width="192" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Nintendo 3DS" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="Smooth3dsCombo" AutomationProperties.Name="Screen scaling for Nintendo 3DS games" Width="192" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="Quality3dsRow" Tag="quality-3ds" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="3DS quality" Classes="rowhead" />
+              <TextBlock Text="Balanced changes nothing. Performance uses frame skip and lighter shader maths for a slower PC; Quality draws the 3D screens at 2x for a stronger one. A game's own Game performance choices win. Takes effect the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Nintendo 3DS" VerticalAlignment="Center" Width="144" TextWrapping="Wrap" />
+                <ComboBox Name="Quality3dsCombo" AutomationProperties.Name="3DS quality preset" Width="192" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="ExtrasRow" Tag="extras" Classes="settingcard">
+            <StackPanel Spacing="12">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Extras" Classes="rowhead" />
+                <TextBlock Text="Everything else in Tallgrass is always on. These extras start off: turn on the ones you want. Nothing here changes how a game plays." Classes="hint" TextWrapping="Wrap" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="ExtrasAllOnButton" Classes="primary" Content="Turn all on" AutomationProperties.Name="Turn all extras on" />
+                <Button Name="ExtrasHideAllButton" Classes="ghost" Content="Hide all extras" AutomationProperties.Name="Hide all extras" />
+              </StackPanel>
+              <StackPanel Name="ExtrasList" Spacing="16" />
+            </StackPanel>
+          </Border>
+          <Border Name="PlayStyleRow" Tag="play-style">
+            <StackPanel Spacing="8">
+              <TextBlock Text="How you like to play" Classes="rowhead" />
+              <TextBlock Text="One choice sets the helpers below. You can change it whenever you like." Classes="hint" />
+              <Grid ColumnDefinitions="*,16,*">
+                <ToggleButton Name="StyleClassicCard" Classes="stylecard" Grid.Column="0" AutomationProperties.Name="Classic play style">
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="Classic" Classes="h2" />
+                    <TextBlock Text="Plays like the original hardware. Every helper and comfort switch is off, so a mistake stays a mistake." Classes="body" TextWrapping="Wrap" />
+                  </StackPanel>
+                </ToggleButton>
+                <ToggleButton Name="StyleComfortCard" Classes="stylecard" Grid.Column="2" AutomationProperties.Name="Comfort play style">
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="Comfort" Classes="h2" />
+                    <TextBlock Text="Pick your helpers one by one. Anything you leave off stays off." Classes="body" TextWrapping="Wrap" />
+                  </StackPanel>
+                </ToggleButton>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Name="HelperToolsRow" Tag="helper-tools" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Helpers" Classes="rowhead" />
+              <TextBlock Text="Party panel, Nuzlocke and shiny hunt rows while a game runs." Classes="hint" />
+              <ToggleSwitch Name="HelperToolsCheck" Content="Helper tools in the pause menu" />
+              <TextBlock Name="HelperGroupNote" Text="Choose Comfort in Play style to use the helpers. Instant text, Run indoors, Skip the intro, Fast HP and EXP bars and Battle animations off are set on each game's own page." Classes="hint" Margin="0,8,0,0" />
+            </StackPanel>
+          </Border>
+          <Border Name="StreamOverlayRow" Tag="stream-overlay" Classes="settingcard">
+            <StackPanel Spacing="4" HorizontalAlignment="Left">
+              <TextBlock Text="Stream overlay address" Classes="rowhead" />
+              <TextBlock Name="StreamOverlayAddressText" Classes="hint" />
+              <Button Name="StreamOverlayCopyButton" Content="Copy address" Click="OnCopyStreamOverlayClick" />
+              <TextBlock Text="Turn the overlay on in the pause menu while a game runs, then add this address as an OBS Browser source. If this PC blocks that port, the pause-menu toast shows the real address. It never leaves this PC." Classes="hint" />
+            </StackPanel>
+          </Border>
+          <Border Name="ResetClassicRow" Tag="reset-classic" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Reset to classic" Classes="rowhead" />
+              <TextBlock Text="Turns every helper and comfort switch off. Your theme, text size and screen filter choices stay." Classes="hint" />
+              <Button Name="ResetClassicButton" Content="Reset" AutomationProperties.Name="Reset to classic" />
+            </StackPanel>
+          </Border>
+          <Border Name="ControllerSetupRow" Tag="controller-setup" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Controller setup" Classes="rowhead" />
+              <TextBlock Text="Press a button for each action on your game controller." Classes="hint" />
+              <TextBlock Name="ControllerStatusText" Classes="hint" TextWrapping="Wrap" />
+              <Button Name="ControllerSetupButton" Content="Set up a controller" Click="OnControllerSetupClick" />
+            </StackPanel>
+          </Border>
+          <Border Name="ControllerSetupDsRow" Tag="controller-setup-ds" Classes="settingcard" IsVisible="False">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Controller setup (Nintendo DS)" Classes="rowhead" />
+              <TextBlock Text="The DS layout adds X, Y, L and R." Classes="hint" />
+              <Button Name="ControllerSetupDsButton" Content="Set up for DS" Click="OnControllerSetupDsClick" IsVisible="False" />
+            </StackPanel>
+          </Border>
+          <Border Name="SaveSyncRow" Tag="save-sync" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Save sync" Classes="rowhead" />
+              <TextBlock Text="Keep your saves in step between two PCs through a folder you choose." Classes="hint" />
+              <TextBlock Name="SaveSyncStatusText" Classes="hint" TextWrapping="Wrap" />
+              <Button Name="SaveSyncButton" Content="Set up save sync" Click="OnSaveSyncClick" />
+            </StackPanel>
+          </Border>
+          <Border Name="AutoBackupRow" Tag="auto-backup" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Automatic backup" Classes="rowhead" />
+              <TextBlock Text="Backs up your whole library (saves, states and settings, not ROMs) to a folder on this PC when the app starts or closes and a backup is due, and keeps only the last few. Off by default." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <ComboBox Name="AutoBackupDaysCombo" AutomationProperties.Name="Back up the library" Width="180" />
+                <ComboBox Name="AutoBackupKeepCombo" AutomationProperties.Name="How many backups to keep" Width="180" />
+              </StackPanel>
+              <TextBlock Name="AutoBackupFolderText" Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Name="AutoBackupChooseButton" Content="Choose folder" Click="OnAutoBackupChooseClick" />
+                <Button Name="AutoBackupDefaultButton" Content="Use default folder" Click="OnAutoBackupDefaultClick" />
+              </StackPanel>
+              <TextBlock Name="AutoBackupStatusText" Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="PkhexPathRow" Tag="pkhex-path" Classes="settingcard">
+            <StackPanel Spacing="4" HorizontalAlignment="Left">
+              <TextBlock Text="PKHeX" Classes="rowhead" />
+              <TextBox Name="PkhexPathBox" AutomationProperties.Name="PKHeX.exe path" PlaceholderText="C:\Tools\PKHeX\PKHeX.exe" Width="420" HorizontalAlignment="Left" />
+              <TextBlock Text="Where PKHeX.exe is. The Pokémon page's Open in PKHeX button uses it." Classes="hint" />
+            </StackPanel>
+          </Border>
+          <Border Name="MemoryWatchRow" Tag="memory-watch" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Memory watch" Classes="rowhead" />
+              <TextBlock Text="Watch up to 8 numbers in a game's memory and see which just changed. Add the addresses on each game's own page; the live values show on the WATCH tab of the Party panel. Read-only: it never changes the game or your save." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="MemoryWatchCheck" Content="Show the Memory watch" />
+              <TextBlock Name="MemoryWatchNote" Text="Choose Comfort in Play style to use the Memory watch." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <!-- V200-15: where the library is, and moving it (copy, check every file, then remove the old copy). -->
+          <Border Name="LibraryFolderRow" Tag="library-folder" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Library folder" Classes="rowhead" />
+              <TextBlock Name="LibraryFolderPath" TextWrapping="Wrap" />
+              <TextBlock Text="Your games, saves and save states. Moving copies everything to an empty folder, checks every file, then removes the old copy and restarts Tallgrass." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="LibraryMoveButton" Content="Move library..." Click="OnLibraryMoveClick" />
+                <Button Name="LibraryMoveStopButton" Content="Stop" Click="OnLibraryMoveStopClick" IsVisible="False" />
+              </StackPanel>
+              <ProgressBar Name="LibraryMoveProgress" Minimum="0" Maximum="1" IsVisible="False" />
+              <TextBlock Name="LibraryMoveStatus" Classes="hint" TextWrapping="Wrap" IsVisible="False" />
+            </StackPanel>
+          </Border>
+          <Border Name="LibraryCareRow" Tag="library-care" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Library care" Classes="rowhead" />
+              <TextBlock Text="Check a save for damage and repair it, back up the whole library to a folder or USB stick, and restore from that backup." Classes="hint" TextWrapping="Wrap" />
+              <Button Name="SettingsLibraryCareButton" Content="Open library care" Click="OnLibraryCareClick" />
+            </StackPanel>
+          </Border>
+          <Border Name="ProfilesRow" Tag="profiles" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Profiles" Classes="rowhead" />
+              <TextBlock Text="One library per person on this PC: add, switch or delete a profile." Classes="hint" TextWrapping="Wrap" />
+              <Button Name="SettingsProfilesButton" Content="Manage profiles" Click="OnProfilesClick" />
+            </StackPanel>
+          </Border>
+          <Border Name="CouchModeRow" Tag="couch-mode" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="Couch mode" Classes="rowhead" VerticalAlignment="Center" />
+                <Border Name="CouchExperimentalBadge" Classes="experimental"><TextBlock Text="Experimental" Classes="warn hint" /></Border>
+              </StackPanel>
+              <TextBlock Text="Up to four people on one PC, each on their own pad. Turn it on in the Link Room." Classes="hint" TextWrapping="Wrap" />
+              <Button Name="SettingsCouchModeButton" Content="Open the Link Room" Click="OnLinkRoomClick" />
+            </StackPanel>
+          </Border>
+          <Border Name="PlayLimitRow" Tag="play-limit" Classes="settingcard">
+            <StackPanel Spacing="8" HorizontalAlignment="Left">
+              <TextBlock Text="Play-time limit" Classes="rowhead" />
+              <TextBlock Text="A limit you set yourself. Five minutes before it ends a note shows on the game picture, then the game saves and closes the usual way, so no progress is lost. Off by default. A change applies the next time a game starts." Classes="hint" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <ComboBox Name="PlayLimitCombo" AutomationProperties.Name="Play-time limit" Width="180" />
+                <ComboBox Name="PlayLimitModeCombo" AutomationProperties.Name="Count the limit" Width="180" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="BerryTimersRow" Tag="berry-timers" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Berry timers" Classes="rowhead" />
+              <TextBlock Text="Adds a Berry timers card to a game's own page: which berries your newest save has planted and when each is ripe. Ruby, Sapphire and Emerald are read; other games say plainly why not. Times count from your last save and nothing is guessed. Read-only: it never changes the game or your save." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="BerryTimersCheck" Content="Show the Berry timers card on game pages" />
+              <TextBlock Name="BerryTimersNote" Text="Choose Comfort in Play style to use the Berry timers card." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="NextGoalRow" Tag="next-goal" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Next goal" Classes="rowhead" />
+              <TextBlock Text="Adds a Next goal card to a game's own page: your badges, the next gym town and which of your team know a field move such as Cut or Surf. Read from your newest save, nothing guessed. Game Boy, Game Boy Color, Game Boy Advance and DS games. Read-only: it never changes the game or your save." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="NextGoalCheck" Content="Show the Next goal card on game pages" />
+              <TextBlock Name="NextGoalNote" Text="Choose Comfort in Play style to use the Next goal card." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="BattleRecapRow" Tag="battle-recap" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Battle recap" Classes="rowhead" />
+              <TextBlock Text="Adds one line to your Journal each time a battle ends: who it was against, won, caught or lost, how many of your team are still standing and any level-ups. Game Boy, Game Boy Color and Game Boy Advance games. Read-only: it never changes the game or your save." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="BattleRecapCheck" Content="Write a Journal line after each battle" />
+              <TextBlock Name="BattleRecapNote" Text="Choose Comfort in Play style to use the Battle recap." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="SessionSummaryRow" Tag="session-summary" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Session summary" Classes="rowhead" />
+              <TextBlock Text="When you close a game, a small card says how long you played and, where Tallgrass can see it, your battles, catches and milestones. Battle and catch counts need the Battle recap switch and a Game Boy, Game Boy Color or Game Boy Advance game; other games show the time only. Read-only: it never changes the game or your save." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="SessionSummaryCheck" Content="Show a summary card when a game closes" />
+              <TextBlock Name="SessionSummaryNote" Text="Choose Comfort in Play style to use the Session summary." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="WelcomeBackRow" Tag="welcome-back" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Welcome-back recap" Classes="rowhead" />
+              <TextBlock Text="When you open a game's page after 3 or more days away, a card says where you last saved, your latest battles and milestones, your next goal and any challenge or Nuzlocke run. Lines Tallgrass cannot read are left out, never guessed. Read-only: it never changes the game or your save." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="WelcomeBackCheck" Content="Show a recap on game pages after a few days away" />
+              <TextBlock Name="WelcomeBackNote" Text="Choose Comfort in Play style to use the Welcome-back recap." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="WeekdayEventsRow" Tag="weekday-events" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Weekday events" Classes="rowhead" />
+              <TextBlock Text="Adds a Weekday events card to the game page of Gold, Silver, Crystal, HeartGold and SoulSilver: today's weekday on the game's clock and what that day brings, such as the Bug-Catching Contest, the weekly callers, shops and ships. The weekday is your PC's day plus the Game clock offset. ROM hacks and other games show nothing. Read-only: it never changes the game or your save." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="WeekdayEventsCheck" Content="Show the Weekday events card on game pages" />
+              <TextBlock Name="WeekdayEventsNote" Text="Choose Comfort in Play style to use the Weekday events card." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="TodayCardRow" Tag="today-card" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Today card" Classes="rowhead" />
+              <TextBlock Text="Adds a Today card to Home with what is due across your games: eggs about to hatch, berries ripe now or within a day, today's weekday events and how long since you last played. Read from your saves and the PC's clock; when nothing is due there is no card." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="TodayCardCheck" Content="Show the Today card on Home" />
+              <TextBlock Name="TodayCardNote" Text="Choose Comfort in Play style to use the Today card." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="BossPreviewRow" Tag="boss-preview" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Know your opponent" Classes="rowhead" />
+              <TextBlock Text="Adds a Know your opponent card to the game page of Red to Emerald and FireRed and LeafGreen: the next gym leader or the champion, with their Pokémon, levels and types, and which of your party hits each one hardest. The Pokémon stay hidden until you press Show their team." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="BossPreviewCheck" Content="Show the Know your opponent card on game pages" />
+              <TextBlock Name="BossPreviewNote" Text="Choose Comfort in Play style to use the Know your opponent card." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="LegendaryChecklistRow" Tag="legendary-checklist" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Legendary checklist" Classes="rowhead" />
+              <TextBlock Text="Adds a Legendary checklist card to the game page of Red to Platinum, HeartGold and SoulSilver: the legendaries, gifts, eggs, fossils and one-of-a-kind Pokémon, each with its town, and a count such as 7 of 12 caught. A line is ticked when your newest save has caught it or holds it." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="LegendaryChecklistCheck" Content="Show the Legendary checklist card on game pages" />
+              <TextBlock Name="LegendaryChecklistNote" Text="Choose Comfort in Play style to use the Legendary checklist card." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="MissingItemsRow" Tag="missing-items" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Missing TMs and key items" Classes="rowhead" />
+              <TextBlock Text="Adds a Missing TMs and key items card to the game page of Red to Emerald and FireRed and LeafGreen: the TMs, HMs and key items of the game, each marked as in your bag or PC or not, with a count such as 31 of 50 in your bag, and a note on the ones that can be missed for good. A TM is used up in these games, so one that is not in the bag says not in bag, never missing." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="MissingItemsCheck" Content="Show the Missing TMs and key items card on game pages" />
+              <TextBlock Name="MissingItemsNote" Text="Choose Comfort in Play style to use the Missing TMs and key items card." Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Name="CheckUpdatesRow" Tag="check-updates" Classes="settingcard">
+            <StackPanel Spacing="4" HorizontalAlignment="Left">
+              <Button Name="CheckUpdatesButton" Content="Check for updates" Click="OnCheckUpdatesClick" />
+              <TextBlock Name="VersionText" Classes="hint" />
+            </StackPanel>
+          </Border>
+          <Border Name="IntroCardsRow" Tag="intro-cards" Classes="settingcard">
+            <StackPanel Spacing="4" HorizontalAlignment="Left" Margin="0,8,0,0">
+              <TextBlock Text="Tour and what's new" Classes="rowhead" />
+              <TextBlock Text="The first-run tour and the card that says what changed show on Home once. Turn them off here; the buttons below still show them." Classes="hint" TextWrapping="Wrap" />
+              <ToggleSwitch Name="IntroCardsCheck" Content="Show the tour and what's new by themselves" />
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Name="ShowTourButton" Content="Show the tour" Click="OnShowTourClick" />
+                <Button Name="ShowWhatsNewButton" Content="Show what's new" Click="OnShowWhatsNewClick" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="CopyDiagnosticsRow" Tag="copy-diagnostics" Classes="settingcard">
+            <StackPanel Spacing="4" HorizontalAlignment="Left">
+              <Button Name="CopyDiagnosticsButton" Content="Copy diagnostics" Click="OnCopyDiagnosticsClick" />
+              <TextBlock Text="Copies versions, recent log lines and any crash, to paste into a message when something goes wrong." Classes="hint" />
+            </StackPanel>
+          </Border>
+          <TextBlock Name="SettingsOneGameHeading" Text="One game at a time" Classes="h2" Margin="0,8,0,0" />
+          <Border Name="GameClockRow" Tag="game-clock" Classes="settingcard">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Game clock offset" Classes="rowhead" />
+              <TextBlock Text="Lives on the game's own page: Play, pick a Game Boy Color game (Gold, Silver, Crystal), then look under its milestones." Classes="hint" />
+            </StackPanel>
+          </Border>
+        </local:FlowColumnsPanel>
+        </Grid>
+
+        <StackPanel x:Name="JournalPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="VaultPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="LivingDexPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="TrainerCardPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="TeamBuilderPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="EventGalleryPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="TransferPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="ScreenshotsPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="YearPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="SaveComparePanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="ItemFinderPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="BreedingPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="DuplicatesPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="PokemonComparePanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="BoxTidyPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="EvolvePanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="FriendshipPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="EvPlannerPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="BallsPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="LinkRoomPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="PrintsPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="RunRecipesPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="TournamentPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="SoulLinkPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="NuzlockeRunPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="LibraryCarePanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="ProfilesPanel" Margin="24" Spacing="4" IsVisible="False" />
+        <StackPanel x:Name="PokewalkerPanel" Margin="24" Spacing="4" IsVisible="False" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+  <ContentControl Name="TvHost" IsVisible="False" />
+  <!-- V200-16: the 3-screen first run (FirstRunView), over the window for a new install only; the toast stays above it. -->
+  <ContentControl Name="FirstRunHost" IsVisible="False" />
+  <!-- V119-5: Quick jump (Ctrl+K). A transparent scrim catches a click outside the plate and closes it; the toast and the screensaver sit above it. -->
+  <Grid Name="QuickJumpHost" IsVisible="False">
+    <Border Name="QuickJumpScrim" Background="Transparent" PointerPressed="OnQuickJumpScrimPressed" />
+    <Grid Name="QuickJumpPlate" />
+  </Grid>
+  <!-- V133-2: the on-screen keyboard plate (PadKeyboardView) sits at the bottom centre; no scrim, so the box being typed into stays in view above it. -->
+  <Grid Name="PadKeyboardHost" IsVisible="False" VerticalAlignment="Bottom" />
+  <!-- V115-11a: the toast replaces the status line. One plate at the bottom centre, over everything (TV too); it shows while any of its three
+       lines is showing and the status lines hide themselves after a while (MainWindow.ShowStatus). -->
+  <Border Name="ToastHost" Classes="toast" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24" MaxWidth="560" IsVisible="False">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <StackPanel Spacing="8" VerticalAlignment="Center">
+        <TextBlock Name="StatusText" TextWrapping="Wrap" IsVisible="False" />
+        <!-- V200-17: offered once, the first time a controller is found (MainWindow.Tv.cs); Start on the pad does the same. -->
+        <Button Name="BigPictureOfferButton" Content="Open Big Picture" Click="OnBigPictureOfferClick" IsVisible="False" HorizontalAlignment="Left" />
+        <!-- V200-15: while games are added, a bar and Stop; afterwards "See skipped files" lists every skip with its reason. -->
+        <ProgressBar Name="ImportProgressBar" Minimum="0" Maximum="1" IsVisible="False" />
+        <StackPanel Name="ImportActions" Orientation="Horizontal" Spacing="8" IsVisible="False">
+          <Button Name="ImportStopButton" Content="Stop" Click="OnImportStopClick" IsVisible="False" />
+          <Button Name="ImportSkippedButton" Content="See skipped files" Click="OnImportSkippedClick" IsVisible="False" />
+        </StackPanel>
+        <TextBlock Name="UpdateStatusText" TextWrapping="Wrap" IsVisible="False" />
+        <Button Name="RestoreBackupButton" Content="Restore last backup" Click="OnRestoreBackupClick" IsVisible="False" HorizontalAlignment="Left" />
+        <Button Name="UndoRemoveButton" Content="Undo" Click="OnUndoRemoveClick" IsVisible="False" HorizontalAlignment="Left" />
+      </StackPanel>
+      <Button Name="ToastDismissButton" Grid.Column="1" Classes="ghost icon" VerticalAlignment="Top" Click="OnToastDismissClick"
+              AutomationProperties.Name="Dismiss message">
+        <PathIcon Data="{StaticResource TgIconX}" Width="16" Height="16" />
+      </Button>
+    </Grid>
+  </Border>
+  <!-- V115-S4: the idle screensaver, over everything (toast too). Black in every theme like the TV screen; two pictures cross-fade. -->
+  <Grid Name="ScreensaverHost" Classes="saver" IsVisible="False" AutomationProperties.Name="Screensaver">
+    <Border Name="SaverStage" Margin="48,48,48,96" />
+    <TextBlock Name="SaverCaption" Classes="savercaption" />
+    <TextBlock Text="Press any key to return" Classes="saverhint" />
+  </Grid>
+  </Grid>
+</Window>

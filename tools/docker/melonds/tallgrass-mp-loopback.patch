@@ -1,0 +1,103 @@
+diff --git a/src/libretro/libretro.cpp b/src/libretro/libretro.cpp
+--- a/src/libretro/libretro.cpp
++++ b/src/libretro/libretro.cpp
+@@ -26,6 +26,7 @@
+ 
+ char retro_base_directory[4096];
+ static char retro_saves_directory[4096];
++extern int TallgrassMPSlot; // Tallgrass patch (V118-2), defined in platform.cpp
+ 
+ struct retro_log_callback logging;
+ 
+@@ -419,6 +420,13 @@
+          Config::RandomizeMAC = 0;
+    }
+ 
++   // Tallgrass patch (V118-2): local MP slot 0-3 (platform.cpp); anything else keeps the original broadcast path
++   var.key = "melonds_tallgrass_mp_slot";
++   TallgrassMPSlot = -1;
++   if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value
++       && var.value[0] >= '0' && var.value[0] <= '3' && var.value[1] == '\0')
++      TallgrassMPSlot = var.value[0] - '0';
++
+ #ifdef HAVE_THREADS
+    var.key = "melonds_threaded_renderer";
+    if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+diff --git a/src/libretro/platform.cpp b/src/libretro/platform.cpp
+--- a/src/libretro/platform.cpp
++++ b/src/libretro/platform.cpp
+@@ -72,6 +72,24 @@
+ sockaddr_t MPSendAddr;
+ u8 PacketBuffer[2048];
+ 
++// Tallgrass patch (V118-2): opt-in local MP for several instances on one PC. Windows delivers the 255.255.255.255
++// broadcast to no second local socket, so with a slot set each instance binds 127.0.0.1:(7064 + slot) and sends every
++// frame to the other slots' ports. -1 (option off, the default) keeps the original broadcast path unchanged.
++// Set by libretro.cpp from the core option melonds_tallgrass_mp_slot.
++int TallgrassMPSlot = -1;
++#define TALLGRASS_MP_SLOTS 4
++#if defined(_WIN32) && defined(HAVE_WIFI) && !defined(SIO_UDP_CONNRESET)
++#define SIO_UDP_CONNRESET _WSAIOW(IOC_VENDOR, 12)
++#endif
++
++static void TallgrassMPAddr(sockaddr_in* addr, int slot)
++{
++   memset(addr, 0, sizeof(*addr));
++   addr->sin_family = AF_INET;
++   addr->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++   addr->sin_port = htons(7064 + slot);
++}
++
+ namespace Platform
+ {
+     FILE* OpenFile(const char* path, const char* mode, bool mustexist)
+@@ -241,6 +259,27 @@
+          return false;
+       }
+ 
++      if (TallgrassMPSlot >= 0)
++      {
++         sockaddr_in laddr;
++         TallgrassMPAddr(&laddr, TallgrassMPSlot);
++         if (bind_socket(MPSocket, (sockaddr_t*)&laddr, sizeof(laddr)) < 0)
++         {
++            printf("MP_Init: bind 127.0.0.1:%d failed\n", 7064 + TallgrassMPSlot);
++            closesocket(MPSocket);
++            MPSocket = INVALID_SOCKET;
++            return false;
++         }
++#if defined(_WIN32) && defined(HAVE_WIFI)
++         // without this, a send to a slot port nobody has bound makes the NEXT recvfrom fail with WSAECONNRESET
++         BOOL connreset = FALSE;
++         DWORD returned = 0;
++         WSAIoctl(MPSocket, SIO_UDP_CONNRESET, &connreset, sizeof(connreset), NULL, 0, &returned, NULL, NULL);
++#endif
++         printf("MP_Init: local MP slot %d on 127.0.0.1:%d\n", TallgrassMPSlot, 7064 + TallgrassMPSlot);
++         return true;
++      }
++
+       res = setsockopt(MPSocket, SOL_SOCKET, SO_REUSEADDR, (const char*)&opt_true, sizeof(int));
+       if (res < 0)
+       {
+@@ -306,6 +345,21 @@
+       *(u16*)&PacketBuffer[6] = htons(len);
+       memcpy(&PacketBuffer[8], data, len);
+ 
++      if (TallgrassMPSlot >= 0)
++      {
++         int best = 0;
++         for (int i = 0; i < TALLGRASS_MP_SLOTS; i++)
++         {
++            if (i == TallgrassMPSlot) continue;
++            sockaddr_in to;
++            TallgrassMPAddr(&to, i);
++            int r = sendto(MPSocket, (const char*)PacketBuffer, len+8, 0, (sockaddr_t*)&to, sizeof(to));
++            if (r > best) best = r;
++         }
++         if (best < 8) return 0;
++         return best - 8;
++      }
++
+       int slen = sendto(MPSocket, (const char*)PacketBuffer, len+8, 0, &MPSendAddr, sizeof(sockaddr_t));
+       if (slen < 8) return 0;
+       return slen - 8;

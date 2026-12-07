@@ -1,0 +1,2 @@
+# Layout lint baseline (V115-QA4, check C2). Format: screen|rule|path|audit D-number and task that clears it. May only shrink.
+# "style>" and "each>" paths group one off-grid style value or one repeated item kind per screen; delete a line when test-results/layout-lint.txt lists it CLEARED.

@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Task V115-10a: the 4 px spacing scale (research report section 5.2). Every margin, padding and gap in the app is a step of this scale; the
+       QA-2 token lint and the QA-4 layout lint hold the pages to it. Names are the value. -->
+  <x:Double x:Key="TgSpace4">4</x:Double>
+  <x:Double x:Key="TgSpace8">8</x:Double>
+  <x:Double x:Key="TgSpace12">12</x:Double>
+  <x:Double x:Key="TgSpace16">16</x:Double>
+  <x:Double x:Key="TgSpace24">24</x:Double>
+  <x:Double x:Key="TgSpace32">32</x:Double>
+  <x:Double x:Key="TgSpace40">40</x:Double>
+  <x:Double x:Key="TgSpace48">48</x:Double>
+  <x:Double x:Key="TgSpace64">64</x:Double>
+  <x:Double x:Key="TgGap">8</x:Double>
+  <x:Double x:Key="TgGapLarge">16</x:Double>
+  <!-- V200-13 (look rule 4): the gap between covers on a shelf, so six 160 px covers fit the 832 DIP row of a 1100 px window. -->
+  <x:Double x:Key="TgShelfGap">12</x:Double>
+  <Thickness x:Key="TgPagePadding">24</Thickness>
+  <Thickness x:Key="TgCardPadding">16</Thickness>
+  <!-- V17-4a: every touch and click target is at least 44 px tall. -->
+  <x:Double x:Key="TgHitTarget">44</x:Double>
+  <!-- V200-19 LF D6 (look rule 12): Big Picture's Play in its 1920x1080 design. 80 drew 79 px in a 1920x1080 window (the Viewbox scales the
+       design to the client area under the title bar), so 88 keeps it at least 80 on screen. -->
+  <x:Double x:Key="TgTvPlayHeight">88</x:Double>
+  <!-- V115-11a: the page column is centred and never wider than this (report section 5; the QA-4 max-width rule reads 1280).
+       LF2-2: the column is 1328 wide so its 24 px page padding and a 16 px extra margin (>= 1200 windows) leave 1280 of ink and 40 px gutters. -->
+  <x:Double x:Key="TgContentMaxWidth">1328</x:Double>
+  <!-- LF2-2: windows this wide or wider get the 40 px gutter (16 extra on top of the 24 page padding). -->
+  <x:Double x:Key="TgGutterBreakpoint">1200</x:Double>
+  <x:Double x:Key="TgGutterExtra">16</x:Double>
+</ResourceDictionary>

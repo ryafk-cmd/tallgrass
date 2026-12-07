@@ -1,0 +1,15 @@
+{
+  "id": "pokeyellow",
+  "name": "Pokemon Yellow (USA, Europe)",
+  "generation": 1,
+  "headerTitles": ["POKEMON YEL", "POKEMON YELLOW"],
+  "gameCodes": [],
+  "source": "pret/pokeyellow symbols branch, pokeyellow.sym (fetched 2026-10-01): wPartyCount d162, wPartyMons d16a, wPlayerMoney d346, wObtainedBadges d355, wCurMap d35d (Red/Blue minus 1)",
+  "partyCount": { "address": "0xD162" },
+  "partyMons": { "address": "0xD16A" },
+  "partyMonSize": 44,
+  "money": { "at": { "address": "0xD346" }, "size": 3, "encoding": "bcd" },
+  "badges": { "at": { "address": "0xD355" }, "firstBit": 0, "count": 8 },
+  "mapNumber": { "address": "0xD35D" },
+  "encounter": { "source": "pret/pokeyellow symbols (fetched 2026-10-01): wIsInBattle d056, wEnemyMonSpecies cfe4, wEnemyMonDVs cff0, wEnemyMonLevel cff2. V163-2 (pokeyellow symbols fetched 2026-10-29): wIsInBattle 2 = trainer, wEnemyMon cfe4 (battle struct), wLinkState d12a (4 = LINK_STATE_BATTLING). V181-2 (pokeyellow symbols fetched 2026-11-01; symbol only, the label Red proved live): wPlayerMonNumber cc2f = the party slot out now", "kind": "gb1", "battle": { "address": "0xD056" }, "wildValues": [1], "trainerValues": [2], "species": { "address": "0xCFE4" }, "level": { "address": "0xCFF2" }, "dvs": { "address": "0xCFF0" }, "enemyMon": { "address": "0xCFE4" }, "link": { "address": "0xD12A" }, "linkValue": 4, "playerSlot": { "address": "0xCC2F" } }
+}

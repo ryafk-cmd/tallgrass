@@ -1,0 +1,21 @@
+{
+  "id": "pokeyellow",
+  "name": "Pokemon Yellow",
+  "generation": 1,
+  "source": "Parties = pret/pokeyellow data/trainers/parties.asm (BrockData ... LanceData; GiovanniData entry under '; Viridian Gym'; Rival3Data = the champion rival, one team per starter variant, named by his last Pokemon), fetched 2026-10-13. Species are national dex numbers; levels are each Pokemon's own level. Types come from PKHeX's Gen 1 table at run time, not from this file.",
+  "bosses": [
+    { "name": "Brock", "teams": [{ "variant": null, "party": [{ "species": 74, "level": 10 },{ "species": 95, "level": 12 }] }] },
+    { "name": "Misty", "teams": [{ "variant": null, "party": [{ "species": 120, "level": 18 },{ "species": 121, "level": 21 }] }] },
+    { "name": "Lt. Surge", "teams": [{ "variant": null, "party": [{ "species": 26, "level": 28 }] }] },
+    { "name": "Erika", "teams": [{ "variant": null, "party": [{ "species": 114, "level": 30 },{ "species": 70, "level": 32 },{ "species": 44, "level": 32 }] }] },
+    { "name": "Koga", "teams": [{ "variant": null, "party": [{ "species": 48, "level": 44 },{ "species": 48, "level": 46 },{ "species": 48, "level": 48 },{ "species": 49, "level": 50 }] }] },
+    { "name": "Sabrina", "teams": [{ "variant": null, "party": [{ "species": 63, "level": 50 },{ "species": 64, "level": 50 },{ "species": 65, "level": 50 }] }] },
+    { "name": "Blaine", "teams": [{ "variant": null, "party": [{ "species": 38, "level": 48 },{ "species": 78, "level": 50 },{ "species": 59, "level": 54 }] }] },
+    { "name": "Giovanni", "teams": [{ "variant": null, "party": [{ "species": 51, "level": 50 },{ "species": 53, "level": 53 },{ "species": 31, "level": 53 },{ "species": 34, "level": 55 },{ "species": 112, "level": 55 }] }] },
+    { "name": "Lorelei", "teams": [{ "variant": null, "party": [{ "species": 87, "level": 54 },{ "species": 91, "level": 53 },{ "species": 80, "level": 54 },{ "species": 124, "level": 56 },{ "species": 131, "level": 56 }] }] },
+    { "name": "Bruno", "teams": [{ "variant": null, "party": [{ "species": 95, "level": 53 },{ "species": 107, "level": 55 },{ "species": 106, "level": 55 },{ "species": 95, "level": 56 },{ "species": 68, "level": 58 }] }] },
+    { "name": "Agatha", "teams": [{ "variant": null, "party": [{ "species": 94, "level": 56 },{ "species": 42, "level": 56 },{ "species": 93, "level": 55 },{ "species": 24, "level": 58 },{ "species": 94, "level": 60 }] }] },
+    { "name": "Lance", "teams": [{ "variant": null, "party": [{ "species": 130, "level": 58 },{ "species": 148, "level": 56 },{ "species": 148, "level": 56 },{ "species": 142, "level": 60 },{ "species": 149, "level": 62 }] }] },
+    { "name": "Rival", "teams": [{ "variant": "Jolteon", "party": [{ "species": 28, "level": 61 },{ "species": 65, "level": 59 },{ "species": 103, "level": 61 },{ "species": 91, "level": 61 },{ "species": 38, "level": 63 },{ "species": 135, "level": 65 }] },{ "variant": "Flareon", "party": [{ "species": 28, "level": 61 },{ "species": 65, "level": 59 },{ "species": 103, "level": 61 },{ "species": 82, "level": 61 },{ "species": 91, "level": 63 },{ "species": 136, "level": 65 }] },{ "variant": "Vaporeon", "party": [{ "species": 28, "level": 61 },{ "species": 65, "level": 59 },{ "species": 103, "level": 61 },{ "species": 38, "level": 61 },{ "species": 82, "level": 63 },{ "species": 134, "level": 65 }] }] }
+  ]
+}

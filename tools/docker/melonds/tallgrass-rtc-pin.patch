@@ -1,0 +1,54 @@
+diff --git a/src/RTC.cpp b/src/RTC.cpp
+index 905a8d8..229fba4 100644
+--- a/src/RTC.cpp
++++ b/src/RTC.cpp
+@@ -21,9 +21,27 @@
+ 
+ #include <stdio.h>
+ #include <string.h>
++#include <stdlib.h>
+ #include <time.h>
+ #include "RTC.h"
+ 
++// Tallgrass patch (DS-CLK): TALLGRASS_DS_RTC=<unix seconds> pins the DS clock to that UTC instant (golden tests only; unset = host clock).
++// Win32 call, not getenv: the static CRT keeps its own copy of the environment taken at load time.
++extern "C" __declspec(dllimport) unsigned long __stdcall GetEnvironmentVariableA(const char* name, char* buf, unsigned long size);
++static void TgNow(struct tm* out)
++{
++    char buf[32];
++    unsigned long n = GetEnvironmentVariableA("TALLGRASS_DS_RTC", buf, sizeof(buf));
++    if (n > 0 && n < sizeof(buf))
++    {
++        time_t pinned = (time_t)strtoll(buf, NULL, 10);
++        gmtime_r(&pinned, out);
++        return;
++    }
++    time_t timestamp = time(NULL);
++    localtime_r(&timestamp, out);
++}
++
+ 
+ namespace RTC
+ {
+@@ -128,9 +146,8 @@ void ByteIn(u8 val)
+ 
+             case 0x20:
+                 {
+-                    time_t timestamp = time(NULL);
+                     struct tm timedata;
+-                    localtime_r(&timestamp, &timedata);
++                    TgNow(&timedata);
+ 
+                     Output[0] = BCD(timedata.tm_year - 100);
+                     Output[1] = BCD(timedata.tm_mon + 1);
+@@ -144,9 +161,8 @@ void ByteIn(u8 val)
+ 
+             case 0x60:
+                 {
+-                    time_t timestamp = time(NULL);
+                     struct tm timedata;
+-                    localtime_r(&timestamp, &timedata);
++                    TgNow(&timedata);
+ 
+                     Output[0] = BCD(timedata.tm_hour);
+                     Output[1] = BCD(timedata.tm_min);

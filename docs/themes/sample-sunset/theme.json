@@ -1,0 +1,15 @@
+{
+  "name": "Sunset",
+  "base": "dark",
+  "font": "Segoe UI",
+  "colors": {
+    "TgColorBack": "#1A1020",
+    "TgColorSurface1": "#241830",
+    "TgColorSurface2": "#2E2040",
+    "TgColorSurface3": "#3A2A50",
+    "TgColorText": "#FFF1E6",
+    "TgColorMuted": "#D9BFD0",
+    "TgColorDim": "#A58BA3",
+    "TgColorAccent": "#FF8A4C"
+  }
+}

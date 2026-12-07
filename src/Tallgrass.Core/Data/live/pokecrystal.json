@@ -1,0 +1,16 @@
+{
+  "id": "pokecrystal",
+  "name": "Pokemon Crystal (USA, Europe; 1.0 and Rev 1)",
+  "generation": 2,
+  "headerTitles": ["PM_CRYSTAL", "POKEMON_CRY"],
+  "gameCodes": [],
+  "source": "pret/pokecrystal symbols branch, pokecrystal.sym (fetched 2026-09-30): wPartyCount 01:dcd7, wPartyMons 01:dcdf, wMoney 01:d84e, wJohtoBadges 01:d857 (wKantoBadges d858 follows), wMapGroup 01:dcb5, wMapNumber 01:dcb6",
+  "partyCount": { "address": "0xDCD7" },
+  "partyMons": { "address": "0xDCDF" },
+  "partyMonSize": 48,
+  "money": { "at": { "address": "0xD84E" }, "size": 3, "encoding": "big" },
+  "badges": { "at": { "address": "0xD857" }, "firstBit": 0, "count": 16 },
+  "mapGroup": { "address": "0xDCB5" },
+  "mapNumber": { "address": "0xDCB6" },
+  "encounter": { "source": "pret/pokecrystal symbols (fetched 2026-10-01): wBattleMode d22d (1 = wild), wEnemyMonSpecies d206, wEnemyMonDVs d20c, wEnemyMonLevel d213. V163-2 (pokecrystal symbols fetched 2026-10-29): wBattleMode 2 = trainer, wEnemyMon d206 (battle struct), wLinkMode c2dc (3 = LINK_COLOSSEUM). V181-2 (pokecrystal symbols fetched 2026-11-01; proved live, plans/V181-1.md): wCurBattleMon 01:d0d4 = the party slot out now", "kind": "gb2", "battle": { "address": "0xD22D" }, "wildValues": [1], "trainerValues": [2], "species": { "address": "0xD206" }, "level": { "address": "0xD213" }, "dvs": { "address": "0xD20C" }, "enemyMon": { "address": "0xD206" }, "link": { "address": "0xC2DC" }, "linkValue": 3, "playerSlot": { "address": "0xD0D4" } }
+}

@@ -1,0 +1,157 @@
+{
+  "source": "Badge bit order, gym towns and which badge unlocks each field move, from the pret decompilations already used for Data/nuzlocke (pokered, pokeyellow, pokegold, pokecrystal, pokeruby, pokeemerald, pokefirered) and the games' own badge cases; HeartGold/SoulSilver reuse Gold/Silver's bit order (PKHeX Badges16: Johto bits 0-7, Kanto bits 8-15). Move ids are the games' own move numbers (Cut 15, Fly 19, Surf 57, Strength 70, Waterfall 127, Flash 148, Rock Smash 249, Whirlpool 250, Dive 291). A field move is listed only when the badge that lets the player use it outside battle is certain; Platinum, Diamond and Pearl are badges-only until their bit order is proven against a real save.",
+  "games": [
+    {
+      "id": "red-blue", "name": "Red / Blue", "versions": ["RD", "BU", "GN", "RB"],
+      "gyms": [
+        {"bit": 0, "badge": "Boulder", "town": "Pewter City"},
+        {"bit": 1, "badge": "Cascade", "town": "Cerulean City"},
+        {"bit": 2, "badge": "Thunder", "town": "Vermilion City"},
+        {"bit": 3, "badge": "Rainbow", "town": "Celadon City"},
+        {"bit": 4, "badge": "Soul", "town": "Fuchsia City"},
+        {"bit": 5, "badge": "Marsh", "town": "Saffron City"},
+        {"bit": 6, "badge": "Volcano", "town": "Cinnabar Island"},
+        {"bit": 7, "badge": "Earth", "town": "Viridian City"}
+      ],
+      "hms": [
+        {"move": 15, "badge": 1}, {"move": 19, "badge": 2}, {"move": 57, "badge": 4}, {"move": 70, "badge": 3}, {"move": 148, "badge": 0}
+      ]
+    },
+    {
+      "id": "yellow", "name": "Yellow", "versions": ["YW"],
+      "gyms": [
+        {"bit": 0, "badge": "Boulder", "town": "Pewter City"},
+        {"bit": 1, "badge": "Cascade", "town": "Cerulean City"},
+        {"bit": 2, "badge": "Thunder", "town": "Vermilion City"},
+        {"bit": 3, "badge": "Rainbow", "town": "Celadon City"},
+        {"bit": 4, "badge": "Soul", "town": "Fuchsia City"},
+        {"bit": 5, "badge": "Marsh", "town": "Saffron City"},
+        {"bit": 6, "badge": "Volcano", "town": "Cinnabar Island"},
+        {"bit": 7, "badge": "Earth", "town": "Viridian City"}
+      ],
+      "hms": [
+        {"move": 15, "badge": 1}, {"move": 19, "badge": 2}, {"move": 57, "badge": 4}, {"move": 70, "badge": 3}, {"move": 148, "badge": 0}
+      ]
+    },
+    {
+      "id": "gold-silver", "name": "Gold / Silver", "versions": ["GD", "SI", "GS"],
+      "gyms": [
+        {"bit": 0, "badge": "Zephyr", "town": "Violet City"},
+        {"bit": 1, "badge": "Hive", "town": "Azalea Town"},
+        {"bit": 2, "badge": "Plain", "town": "Goldenrod City"},
+        {"bit": 3, "badge": "Fog", "town": "Ecruteak City"},
+        {"bit": 4, "badge": "Storm", "town": "Cianwood City"},
+        {"bit": 5, "badge": "Mineral", "town": "Olivine City"},
+        {"bit": 6, "badge": "Glacier", "town": "Mahogany Town"},
+        {"bit": 7, "badge": "Rising", "town": "Blackthorn City"},
+        {"bit": 8, "badge": "Boulder", "town": "Pewter City"},
+        {"bit": 9, "badge": "Cascade", "town": "Cerulean City"},
+        {"bit": 10, "badge": "Thunder", "town": "Vermilion City"},
+        {"bit": 11, "badge": "Rainbow", "town": "Celadon City"},
+        {"bit": 12, "badge": "Soul", "town": "Fuchsia City"},
+        {"bit": 13, "badge": "Marsh", "town": "Saffron City"},
+        {"bit": 14, "badge": "Volcano", "town": "Cinnabar Island"},
+        {"bit": 15, "badge": "Earth", "town": "Viridian City"}
+      ],
+      "hms": [
+        {"move": 148, "badge": 0}, {"move": 15, "badge": 1}, {"move": 70, "badge": 2}, {"move": 57, "badge": 3}, {"move": 19, "badge": 4}, {"move": 250, "badge": 6}, {"move": 127, "badge": 7}
+      ]
+    },
+    {
+      "id": "crystal", "name": "Crystal", "versions": ["C"],
+      "gyms": [
+        {"bit": 0, "badge": "Zephyr", "town": "Violet City"},
+        {"bit": 1, "badge": "Hive", "town": "Azalea Town"},
+        {"bit": 2, "badge": "Plain", "town": "Goldenrod City"},
+        {"bit": 3, "badge": "Fog", "town": "Ecruteak City"},
+        {"bit": 4, "badge": "Storm", "town": "Cianwood City"},
+        {"bit": 5, "badge": "Mineral", "town": "Olivine City"},
+        {"bit": 6, "badge": "Glacier", "town": "Mahogany Town"},
+        {"bit": 7, "badge": "Rising", "town": "Blackthorn City"},
+        {"bit": 8, "badge": "Boulder", "town": "Pewter City"},
+        {"bit": 9, "badge": "Cascade", "town": "Cerulean City"},
+        {"bit": 10, "badge": "Thunder", "town": "Vermilion City"},
+        {"bit": 11, "badge": "Rainbow", "town": "Celadon City"},
+        {"bit": 12, "badge": "Soul", "town": "Fuchsia City"},
+        {"bit": 13, "badge": "Marsh", "town": "Saffron City"},
+        {"bit": 14, "badge": "Volcano", "town": "Cinnabar Island"},
+        {"bit": 15, "badge": "Earth", "town": "Viridian City"}
+      ],
+      "hms": [
+        {"move": 148, "badge": 0}, {"move": 15, "badge": 1}, {"move": 70, "badge": 2}, {"move": 57, "badge": 3}, {"move": 19, "badge": 4}, {"move": 250, "badge": 6}, {"move": 127, "badge": 7}
+      ]
+    },
+    {
+      "id": "ruby-sapphire", "name": "Ruby / Sapphire", "versions": ["R", "S", "RS"],
+      "gyms": [
+        {"bit": 0, "badge": "Stone", "town": "Rustboro City"},
+        {"bit": 1, "badge": "Knuckle", "town": "Dewford Town"},
+        {"bit": 2, "badge": "Dynamo", "town": "Mauville City"},
+        {"bit": 3, "badge": "Heat", "town": "Lavaridge Town"},
+        {"bit": 4, "badge": "Balance", "town": "Petalburg City"},
+        {"bit": 5, "badge": "Feather", "town": "Fortree City"},
+        {"bit": 6, "badge": "Mind", "town": "Mossdeep City"},
+        {"bit": 7, "badge": "Rain", "town": "Sootopolis City"}
+      ],
+      "hms": [
+        {"move": 15, "badge": 0}, {"move": 148, "badge": 1}, {"move": 249, "badge": 2}, {"move": 70, "badge": 3}, {"move": 57, "badge": 4}, {"move": 19, "badge": 5}, {"move": 291, "badge": 6}, {"move": 127, "badge": 7}
+      ]
+    },
+    {
+      "id": "emerald", "name": "Emerald", "versions": ["E"],
+      "gyms": [
+        {"bit": 0, "badge": "Stone", "town": "Rustboro City"},
+        {"bit": 1, "badge": "Knuckle", "town": "Dewford Town"},
+        {"bit": 2, "badge": "Dynamo", "town": "Mauville City"},
+        {"bit": 3, "badge": "Heat", "town": "Lavaridge Town"},
+        {"bit": 4, "badge": "Balance", "town": "Petalburg City"},
+        {"bit": 5, "badge": "Feather", "town": "Fortree City"},
+        {"bit": 6, "badge": "Mind", "town": "Mossdeep City"},
+        {"bit": 7, "badge": "Rain", "town": "Sootopolis City"}
+      ],
+      "hms": [
+        {"move": 15, "badge": 0}, {"move": 148, "badge": 1}, {"move": 249, "badge": 2}, {"move": 70, "badge": 3}, {"move": 57, "badge": 4}, {"move": 19, "badge": 5}, {"move": 291, "badge": 6}, {"move": 127, "badge": 7}
+      ]
+    },
+    {
+      "id": "firered-leafgreen", "name": "FireRed / LeafGreen", "versions": ["FR", "LG", "FRLG"],
+      "gyms": [
+        {"bit": 0, "badge": "Boulder", "town": "Pewter City"},
+        {"bit": 1, "badge": "Cascade", "town": "Cerulean City"},
+        {"bit": 2, "badge": "Thunder", "town": "Vermilion City"},
+        {"bit": 3, "badge": "Rainbow", "town": "Celadon City"},
+        {"bit": 4, "badge": "Soul", "town": "Fuchsia City"},
+        {"bit": 5, "badge": "Marsh", "town": "Saffron City"},
+        {"bit": 6, "badge": "Volcano", "town": "Cinnabar Island"},
+        {"bit": 7, "badge": "Earth", "town": "Viridian City"}
+      ],
+      "hms": [
+        {"move": 15, "badge": 1}, {"move": 19, "badge": 2}, {"move": 57, "badge": 4}, {"move": 70, "badge": 3}, {"move": 148, "badge": 0}
+      ]
+    },
+    {
+      "id": "heartgold-soulsilver", "name": "HeartGold / SoulSilver", "versions": ["HG", "SS", "HGSS"],
+      "gyms": [
+        {"bit": 0, "badge": "Zephyr", "town": "Violet City"},
+        {"bit": 1, "badge": "Hive", "town": "Azalea Town"},
+        {"bit": 2, "badge": "Plain", "town": "Goldenrod City"},
+        {"bit": 3, "badge": "Fog", "town": "Ecruteak City"},
+        {"bit": 4, "badge": "Storm", "town": "Cianwood City"},
+        {"bit": 5, "badge": "Mineral", "town": "Olivine City"},
+        {"bit": 6, "badge": "Glacier", "town": "Mahogany Town"},
+        {"bit": 7, "badge": "Rising", "town": "Blackthorn City"},
+        {"bit": 8, "badge": "Boulder", "town": "Pewter City"},
+        {"bit": 9, "badge": "Cascade", "town": "Cerulean City"},
+        {"bit": 10, "badge": "Thunder", "town": "Vermilion City"},
+        {"bit": 11, "badge": "Rainbow", "town": "Celadon City"},
+        {"bit": 12, "badge": "Soul", "town": "Fuchsia City"},
+        {"bit": 13, "badge": "Marsh", "town": "Saffron City"},
+        {"bit": 14, "badge": "Volcano", "town": "Cinnabar Island"},
+        {"bit": 15, "badge": "Earth", "town": "Viridian City"}
+      ],
+      "hms": [
+        {"move": 148, "badge": 0}, {"move": 15, "badge": 1}, {"move": 70, "badge": 2}, {"move": 57, "badge": 3}, {"move": 19, "badge": 4}, {"move": 250, "badge": 6}, {"move": 127, "badge": 7}
+      ]
+    }
+  ]
+}

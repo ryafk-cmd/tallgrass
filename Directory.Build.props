@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <Company>Tallgrass</Company>
+    <Product>Tallgrass</Product>
+    <Version>1.95.1</Version>
+    <!-- Build output: ./artifacts by default; set TALLGRASS_OUT to build on fast local disk (device workspace). -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath Condition="'$(TALLGRASS_OUT)' != ''">$(TALLGRASS_OUT)</ArtifactsPath>
+  </PropertyGroup>
+</Project>

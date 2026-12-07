@@ -1,0 +1,64 @@
+.tools/
+bin/
+obj/
+artifacts/
+test-games/
+test-results/
+*.user
+build/
+cores/
+native/
+# release feed (Velopack packages, task V1-6)
+releases/
+# cloud runs: games, dumps and local settings never go to GitHub
+.claude/settings.local.json
+logs/*.tmp
+*.gb
+*.gbc
+*.gba
+*.nds
+*.3ds
+*.cia
+*.cci
+*.cxi
+*.zip
+*.7z
+*.sav
+*.dll
+
+# Hack Studio (29 Sep 2026): decomp sources are their own git repos; builds, logs and the lock stay local
+studio/*/src/
+studio/*/out/
+studio/*/build*.log
+studio/*.log
+studio/logs/
+studio/studio.lock
+studio/*/release/
+studio/player/
+tests/**/TestResults/
+# backup copies (keep them outside the repo)
+*.bak
+*.bak-*
+# run logs never committed (editor audit 15 Oct): locks, pids, stderr, alerts and Studio ED run logs.
+# Builder evidence logs (v*, lf*, release-*, edp*) are NOT ignored: builders still commit them.
+logs/*.pid
+logs/*.lock
+logs/*-stderr.log
+logs/mode-alert-*.txt
+logs/ed[0-9]*.txt
+logs/ed-*.txt
+logs/studio-ed*.txt
+# bookkeeping rewritten every run stays on disk, never committed (OPS-18, editor audit TGC-3, 16 Oct 2026)
+logs/progress.log
+logs/board.json
+logs/board-synced*
+logs/agent-runs.log
+logs/manager-runs.log
+logs/usage-builder.jsonl
+logs/usage-manager.jsonl
+logs/usage-pct.log
+logs/usage.jsonl
+logs/review-pending.txt
+logs/selfcheck.txt
+# V200 S0: track worktrees (plans/V200-tracks.md section 4) live inside this folder
+worktrees/

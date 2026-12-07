@@ -1,0 +1,21 @@
+{
+  "id": "pokeemerald",
+  "name": "Pokemon Emerald",
+  "generation": 3,
+  "source": "Parties = pret/pokeemerald src/data/trainer_parties.h (sParty_Roxanne1 ... sParty_Wallace; first fights, not rematches; Juan is the eighth gym leader and Wallace the champion in this game), fetched 2026-10-13. Species are national dex numbers (mapped through pret/pokeemerald include/constants/pokedex.h); levels are each Pokemon's own level. Types come from PKHeX's Gen 3 table at run time, not from this file.",
+  "bosses": [
+    { "name": "Roxanne", "teams": [{ "variant": null, "party": [{ "species": 74, "level": 12 },{ "species": 74, "level": 12 },{ "species": 299, "level": 15 }] }] },
+    { "name": "Brawly", "teams": [{ "variant": null, "party": [{ "species": 66, "level": 16 },{ "species": 307, "level": 16 },{ "species": 296, "level": 19 }] }] },
+    { "name": "Wattson", "teams": [{ "variant": null, "party": [{ "species": 100, "level": 20 },{ "species": 309, "level": 20 },{ "species": 82, "level": 22 },{ "species": 310, "level": 24 }] }] },
+    { "name": "Flannery", "teams": [{ "variant": null, "party": [{ "species": 322, "level": 24 },{ "species": 218, "level": 24 },{ "species": 323, "level": 26 },{ "species": 324, "level": 29 }] }] },
+    { "name": "Norman", "teams": [{ "variant": null, "party": [{ "species": 327, "level": 27 },{ "species": 288, "level": 27 },{ "species": 264, "level": 29 },{ "species": 289, "level": 31 }] }] },
+    { "name": "Winona", "teams": [{ "variant": null, "party": [{ "species": 333, "level": 29 },{ "species": 357, "level": 29 },{ "species": 279, "level": 30 },{ "species": 227, "level": 31 },{ "species": 334, "level": 33 }] }] },
+    { "name": "Tate & Liza", "teams": [{ "variant": null, "party": [{ "species": 344, "level": 41 },{ "species": 178, "level": 41 },{ "species": 337, "level": 42 },{ "species": 338, "level": 42 }] }] },
+    { "name": "Juan", "teams": [{ "variant": null, "party": [{ "species": 370, "level": 41 },{ "species": 340, "level": 41 },{ "species": 364, "level": 43 },{ "species": 342, "level": 43 },{ "species": 230, "level": 46 }] }] },
+    { "name": "Sidney", "teams": [{ "variant": null, "party": [{ "species": 262, "level": 46 },{ "species": 275, "level": 48 },{ "species": 332, "level": 46 },{ "species": 342, "level": 48 },{ "species": 359, "level": 49 }] }] },
+    { "name": "Phoebe", "teams": [{ "variant": null, "party": [{ "species": 356, "level": 48 },{ "species": 354, "level": 49 },{ "species": 302, "level": 50 },{ "species": 354, "level": 49 },{ "species": 356, "level": 51 }] }] },
+    { "name": "Glacia", "teams": [{ "variant": null, "party": [{ "species": 364, "level": 50 },{ "species": 362, "level": 50 },{ "species": 364, "level": 52 },{ "species": 362, "level": 52 },{ "species": 365, "level": 53 }] }] },
+    { "name": "Drake", "teams": [{ "variant": null, "party": [{ "species": 372, "level": 52 },{ "species": 334, "level": 54 },{ "species": 230, "level": 53 },{ "species": 330, "level": 53 },{ "species": 373, "level": 55 }] }] },
+    { "name": "Wallace", "teams": [{ "variant": null, "party": [{ "species": 321, "level": 57 },{ "species": 73, "level": 55 },{ "species": 272, "level": 56 },{ "species": 340, "level": 56 },{ "species": 130, "level": 56 },{ "species": 350, "level": 58 }] }] }
+  ]
+}

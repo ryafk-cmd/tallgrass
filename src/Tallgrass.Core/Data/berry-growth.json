@@ -1,0 +1,19 @@
+{
+  "source": "pret/pokeemerald and pret/pokeruby berry.c gBerries[] stageDuration (hours per growth stage); same table in Ruby, Sapphire and Emerald. Berry id 1 = Cheri. Enigma (43) is left out on purpose: its duration is stored by the e-Reader card, so it is never guessed.",
+  "berries": [
+    {"id": 1, "name": "Cheri", "hours": 3}, {"id": 2, "name": "Chesto", "hours": 3}, {"id": 3, "name": "Pecha", "hours": 3},
+    {"id": 4, "name": "Rawst", "hours": 3}, {"id": 5, "name": "Aspear", "hours": 3}, {"id": 6, "name": "Leppa", "hours": 4},
+    {"id": 7, "name": "Oran", "hours": 3}, {"id": 8, "name": "Persim", "hours": 3}, {"id": 9, "name": "Lum", "hours": 12},
+    {"id": 10, "name": "Sitrus", "hours": 6}, {"id": 11, "name": "Figy", "hours": 6}, {"id": 12, "name": "Wiki", "hours": 6},
+    {"id": 13, "name": "Mago", "hours": 6}, {"id": 14, "name": "Aguav", "hours": 6}, {"id": 15, "name": "Iapapa", "hours": 6},
+    {"id": 16, "name": "Razz", "hours": 1}, {"id": 17, "name": "Bluk", "hours": 1}, {"id": 18, "name": "Nanab", "hours": 1},
+    {"id": 19, "name": "Wepear", "hours": 1}, {"id": 20, "name": "Pinap", "hours": 1}, {"id": 21, "name": "Pomeg", "hours": 3},
+    {"id": 22, "name": "Kelpsy", "hours": 3}, {"id": 23, "name": "Qualot", "hours": 3}, {"id": 24, "name": "Hondew", "hours": 3},
+    {"id": 25, "name": "Grepa", "hours": 3}, {"id": 26, "name": "Tamato", "hours": 6}, {"id": 27, "name": "Cornn", "hours": 6},
+    {"id": 28, "name": "Magost", "hours": 6}, {"id": 29, "name": "Rabuta", "hours": 6}, {"id": 30, "name": "Nomel", "hours": 6},
+    {"id": 31, "name": "Spelon", "hours": 18}, {"id": 32, "name": "Pamtre", "hours": 18}, {"id": 33, "name": "Watmel", "hours": 18},
+    {"id": 34, "name": "Durin", "hours": 18}, {"id": 35, "name": "Belue", "hours": 18}, {"id": 36, "name": "Liechi", "hours": 24},
+    {"id": 37, "name": "Ganlon", "hours": 24}, {"id": 38, "name": "Salac", "hours": 24}, {"id": 39, "name": "Petaya", "hours": 24},
+    {"id": 40, "name": "Apicot", "hours": 24}, {"id": 41, "name": "Lansat", "hours": 24}, {"id": 42, "name": "Starf", "hours": 24}
+  ]
+}

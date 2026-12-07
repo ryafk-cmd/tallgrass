@@ -1,0 +1,30 @@
+{
+  "id": "pokegold",
+  "name": "Pokemon Gold / Silver",
+  "generation": 2,
+  "source": "Parties = pret/pokegold data/trainers/parties.asm (FalknerGroup, BugsyGroup, WhitneyGroup, MortyGroup, ChuckGroup, JasmineGroup, PryceGroup, ClairGroup, WillGroup, KogaGroup, BrunoGroup, KarenGroup, ChampionGroup, BrockGroup, MistyGroup, LtSurgeGroup, ErikaGroup, JanineGroup, SabrinaGroup, BlaineGroup, BlueGroup, RedGroup; Lance = ChampionGroup), fetched 2026-10-13. Species are national dex numbers (mapped through pret/pokeemerald include/constants/pokedex.h); levels are each Pokemon's own level. Types come from PKHeX's Gen 2 table at run time, not from this file.",
+  "bosses": [
+    { "name": "Falkner", "teams": [{ "variant": null, "party": [{ "species": 16, "level": 7 },{ "species": 17, "level": 9 }] }] },
+    { "name": "Bugsy", "teams": [{ "variant": null, "party": [{ "species": 11, "level": 14 },{ "species": 14, "level": 14 },{ "species": 123, "level": 16 }] }] },
+    { "name": "Whitney", "teams": [{ "variant": null, "party": [{ "species": 35, "level": 18 },{ "species": 241, "level": 20 }] }] },
+    { "name": "Morty", "teams": [{ "variant": null, "party": [{ "species": 92, "level": 21 },{ "species": 93, "level": 21 },{ "species": 94, "level": 25 },{ "species": 93, "level": 23 }] }] },
+    { "name": "Chuck", "teams": [{ "variant": null, "party": [{ "species": 57, "level": 27 },{ "species": 62, "level": 30 }] }] },
+    { "name": "Jasmine", "teams": [{ "variant": null, "party": [{ "species": 81, "level": 30 },{ "species": 81, "level": 30 },{ "species": 208, "level": 35 }] }] },
+    { "name": "Pryce", "teams": [{ "variant": null, "party": [{ "species": 86, "level": 27 },{ "species": 87, "level": 29 },{ "species": 221, "level": 31 }] }] },
+    { "name": "Clair", "teams": [{ "variant": null, "party": [{ "species": 148, "level": 37 },{ "species": 148, "level": 37 },{ "species": 148, "level": 37 },{ "species": 230, "level": 40 }] }] },
+    { "name": "Will", "teams": [{ "variant": null, "party": [{ "species": 178, "level": 40 },{ "species": 124, "level": 41 },{ "species": 103, "level": 41 },{ "species": 80, "level": 41 },{ "species": 178, "level": 42 }] }] },
+    { "name": "Koga", "teams": [{ "variant": null, "party": [{ "species": 168, "level": 40 },{ "species": 49, "level": 41 },{ "species": 205, "level": 43 },{ "species": 89, "level": 42 },{ "species": 169, "level": 44 }] }] },
+    { "name": "Bruno", "teams": [{ "variant": null, "party": [{ "species": 237, "level": 42 },{ "species": 106, "level": 42 },{ "species": 107, "level": 42 },{ "species": 95, "level": 43 },{ "species": 68, "level": 46 }] }] },
+    { "name": "Karen", "teams": [{ "variant": null, "party": [{ "species": 197, "level": 42 },{ "species": 45, "level": 42 },{ "species": 94, "level": 45 },{ "species": 198, "level": 44 },{ "species": 229, "level": 47 }] }] },
+    { "name": "Lance", "teams": [{ "variant": null, "party": [{ "species": 130, "level": 44 },{ "species": 149, "level": 47 },{ "species": 149, "level": 47 },{ "species": 142, "level": 46 },{ "species": 6, "level": 46 },{ "species": 149, "level": 50 }] }] },
+    { "name": "Brock", "teams": [{ "variant": null, "party": [{ "species": 75, "level": 41 },{ "species": 111, "level": 41 },{ "species": 139, "level": 42 },{ "species": 95, "level": 44 },{ "species": 141, "level": 42 }] }] },
+    { "name": "Misty", "teams": [{ "variant": null, "party": [{ "species": 55, "level": 42 },{ "species": 195, "level": 42 },{ "species": 131, "level": 44 },{ "species": 121, "level": 47 }] }] },
+    { "name": "Lt. Surge", "teams": [{ "variant": null, "party": [{ "species": 26, "level": 44 },{ "species": 101, "level": 40 },{ "species": 82, "level": 40 },{ "species": 101, "level": 40 },{ "species": 125, "level": 46 }] }] },
+    { "name": "Erika", "teams": [{ "variant": null, "party": [{ "species": 114, "level": 42 },{ "species": 189, "level": 41 },{ "species": 71, "level": 46 },{ "species": 182, "level": 46 }] }] },
+    { "name": "Janine", "teams": [{ "variant": null, "party": [{ "species": 169, "level": 36 },{ "species": 110, "level": 36 },{ "species": 110, "level": 36 },{ "species": 168, "level": 33 },{ "species": 49, "level": 39 }] }] },
+    { "name": "Sabrina", "teams": [{ "variant": null, "party": [{ "species": 196, "level": 46 },{ "species": 122, "level": 46 },{ "species": 65, "level": 48 }] }] },
+    { "name": "Blaine", "teams": [{ "variant": null, "party": [{ "species": 219, "level": 45 },{ "species": 126, "level": 45 },{ "species": 78, "level": 50 }] }] },
+    { "name": "Blue", "teams": [{ "variant": null, "party": [{ "species": 18, "level": 56 },{ "species": 65, "level": 54 },{ "species": 112, "level": 56 },{ "species": 130, "level": 58 },{ "species": 103, "level": 58 },{ "species": 59, "level": 58 }] }] },
+    { "name": "Red", "teams": [{ "variant": null, "party": [{ "species": 25, "level": 81 },{ "species": 196, "level": 73 },{ "species": 143, "level": 75 },{ "species": 3, "level": 77 },{ "species": 6, "level": 77 },{ "species": 9, "level": 77 }] }] }
+  ]
+}

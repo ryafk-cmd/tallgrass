@@ -1,0 +1,175 @@
+Tallgrass patch for melonDS DS v1.4.0 (melonds-ds f394adbacb5722ee97c1b37c8064da9a25818310), V200-27d, GPL-3.0 like the code it changes.
+Keeps ONE full ROM copy after load instead of two: retro::GameInfo frees its copy once the cart's identical copy exists
+(retail cart, DS mode), keeping the 4 KB header and the loaded 2 KB secure area; Reset() restores the copy from the cart
+with that secure area written back (byte-identical to the loaded data) before re-creating the console. Applied by the
+Dockerfile with patch -p1 --fuzz=0 in melonds-ds/ before the compile; the build stops if it does not apply cleanly.
+
+diff --git a/src/libretro/core/core.cpp b/src/libretro/core/core.cpp
+index df32f07..627981e 100644
+--- a/src/libretro/core/core.cpp
++++ b/src/libretro/core/core.cpp
+@@ -46,6 +46,48 @@
+ using std::span;
+ using namespace melonDS::DSi_NAND;
+ 
++// Tallgrass patch (V200-27d): once a console is made, free retro::GameInfo's full ROM copy when the cart's own copy can
++// stand in for it, so only ONE full ROM copy stays in the process (128 MB less for a 128 MB game). Reset() puts the
++// copy back from the cart before it re-creates the console. Only for a retail cart in DS mode (homebrew and R4 carts
++// re-patch their ROM on every reset; DSi mode may install the ROM to the NAND) whose ROM is byte-identical to the loaded
++// data, except a decrypted secure area, which melonDS re-encrypts in place on insert (NDSCartSlot::SetCart). Those 0x800
++// loaded bytes are kept beside the header and written back on restore: an encrypted ROM is refused with the built-in
++// BIOS ("needs native NDS BIOS files"), so the restored copy must equal the loaded data exactly. Anything else keeps the
++// full copy, as before the patch.
++static void TrimNdsRomCopy(std::optional<retro::GameInfo>& ndsInfo, const melonDS::NDS& console) noexcept {
++    if (!ndsInfo || ndsInfo->IsTrimmed() || console.ConsoleType != static_cast<int>(MelonDsDs::ConsoleType::DS))
++        return;
++
++    const melonDS::NDSCart::CartCommon* cart = console.GetNDSCart();
++    if (!cart || cart->Type() < static_cast<uint32_t>(melonDS::NDSCart::Retail) || cart->Type() > static_cast<uint32_t>(melonDS::NDSCart::RetailBT))
++        return;
++
++    span<const std::byte> rom = ndsInfo->GetData();
++    const size_t size = rom.size();
++    const auto* data = reinterpret_cast<const uint8_t*>(rom.data());
++    const uint8_t* cartRom = cart->GetROM();
++    if (!cartRom || size <= sizeof(melonDS::NDSHeader) || cart->GetROMLength() != size)
++        return; // e.g. a ROM padded to a power of 2: the cart's copy is not the loaded data
++
++    // The span NDSCartSlot::SetCart may re-encrypt: 0x800 bytes at ARM9ROMOffset, if that starts decrypted.
++    size_t skipStart = size, skipEnd = size;
++    const uint32_t off = reinterpret_cast<const melonDS::NDSHeader*>(data)->ARM9ROMOffset;
++    if (off >= 0x4000 && off < 0x8000 && size >= off + 0x800) {
++        uint32_t word = 0;
++        memcpy(&word, data + off, sizeof(word));
++        if (word == 0xE7FFDEFF) {
++            skipStart = off;
++            skipEnd = off + 0x800;
++        }
++    }
++
++    if (memcmp(data, cartRom, skipStart) != 0 || memcmp(data + skipEnd, cartRom + skipEnd, size - skipEnd) != 0)
++        return;
++
++    if (ndsInfo->TrimTo(sizeof(melonDS::NDSHeader), skipStart, skipEnd - skipStart))
++        retro::info("Freed the loaded ROM copy ({} bytes); the cart holds the only full copy", size);
++}
++
+ constexpr size_t DS_MEMORY_SIZE = 0x400000;
+ constexpr size_t DSI_MEMORY_SIZE = 0x1000000;
+ 
+@@ -334,6 +376,16 @@ void MelonDsDs::CoreState::Reset() {
+         UninstallDsiwareIfNeeded();
+     }
+ 
++    // Tallgrass patch (V200-27d): CreateConsole re-parses the ROM from _ndsInfo, so put the full copy back first,
++    // from the cart that goes away with the old console.
++    if (_ndsInfo && _ndsInfo->IsTrimmed()) {
++        const melonDS::NDSCart::CartCommon* cart = Console->GetNDSCart();
++        if (!cart || !cart->GetROM())
++            throw std::runtime_error("The loaded ROM is no longer available; please reload the game.");
++
++        _ndsInfo->Restore(span<const std::byte>(reinterpret_cast<const std::byte*>(cart->GetROM()), cart->GetROMLength()));
++    }
++
+     Console = nullptr;
+     melonDS::NDS::Current = nullptr;
+     Console = CreateConsole(
+@@ -345,6 +397,7 @@ void MelonDsDs::CoreState::Reset() {
+     );
+     retro_assert(Console != nullptr);
+     melonDS::NDS::Current = Console.get();
++    TrimNdsRomCopy(_ndsInfo, *Console); // Tallgrass patch (V200-27d)
+     RegisterMemoryMap(); // The old console's buffers went with it, so refresh the frontend's
+     // TODO: Don't throw out the NDS object (unless changing console type), customize it instead
+     if (!ndsSram.empty()) {
+@@ -646,6 +699,7 @@ bool MelonDsDs::CoreState::LoadGame(unsigned type, std::span<const retro_game_in
+ 
+     retro_assert(Console != nullptr);
+     melonDS::NDS::Current = Console.get();
++    TrimNdsRomCopy(_ndsInfo, *Console); // Tallgrass patch (V200-27d)
+     RegisterMemoryMap();
+ 
+     if (melonDS::NDSCart::CartCommon* cart = Console->GetNDSCart()) {
+diff --git a/src/libretro/retro/info.cpp b/src/libretro/retro/info.cpp
+index c55aa81..8a7d7d5 100644
+--- a/src/libretro/retro/info.cpp
++++ b/src/libretro/retro/info.cpp
+@@ -17,6 +17,7 @@ Copyright 2023 Jesse Talavera-Greenberg
+ #include "info.hpp"
+ 
+ #include <cstring>
++#include <stdexcept> // Tallgrass patch (V200-27d)
+ #include <libretro.h>
+ 
+ retro::GameInfo::GameInfo(const retro_game_info& info) noexcept :
+@@ -30,3 +31,41 @@ retro::GameInfo::GameInfo(const retro_game_info& info) noexcept :
+     }
+ }
+ 
++// Tallgrass patch (V200-27d): see info.hpp.
++bool retro::GameInfo::TrimTo(size_t keep, size_t spanAt, size_t spanSize) noexcept try {
++    if (!_data || _trimmed || keep >= _size || spanAt > _size || spanSize > _size - spanAt)
++        return false;
++
++    std::unique_ptr<std::byte[]> head = std::make_unique<std::byte[]>(keep);
++    memcpy(head.get(), _data.get(), keep);
++    std::unique_ptr<std::byte[]> span = spanSize ? std::make_unique<std::byte[]>(spanSize) : nullptr;
++    if (span)
++        memcpy(span.get(), _data.get() + spanAt, spanSize);
++
++    _data = std::move(head); // frees the full copy
++    _size = keep;
++    _span = std::move(span);
++    _spanAt = spanAt;
++    _spanSize = spanSize;
++    _trimmed = true;
++    return true;
++}
++catch (...) {
++    return false; // out of memory for a few KB: keep the full copy, as before the patch
++}
++
++void retro::GameInfo::Restore(std::span<const std::byte> data) {
++    if (data.size() < _spanAt + _spanSize)
++        throw std::runtime_error("The loaded ROM is no longer available; please reload the game.");
++
++    std::unique_ptr<std::byte[]> full = std::make_unique<std::byte[]>(data.size());
++    memcpy(full.get(), data.data(), data.size());
++    if (_span)
++        memcpy(full.get() + _spanAt, _span.get(), _spanSize); // the loaded (decrypted) secure area, not the cart's
++    _data = std::move(full);
++    _size = data.size();
++    _span = nullptr;
++    _spanAt = 0;
++    _spanSize = 0;
++    _trimmed = false;
++}
+diff --git a/src/libretro/retro/info.hpp b/src/libretro/retro/info.hpp
+index f5e8175..cc11513 100644
+--- a/src/libretro/retro/info.hpp
++++ b/src/libretro/retro/info.hpp
+@@ -37,11 +37,24 @@ namespace retro {
+             return std::span(_data.get(), _size);
+         }
+         std::string_view GetMeta() const noexcept { return _meta; }
++
++        // Tallgrass patch (V200-27d): lets the core keep only ONE full ROM copy (the cart's).
++        // TrimTo keeps the first `keep` bytes (the header) plus the `spanSize` bytes at `spanAt` (the loaded secure area,
++        // which the cart's copy holds re-encrypted) and frees the rest; false if nothing was trimmed.
++        // Restore puts a full copy back (taken from the cart), with the kept span written over it, so the data is again
++        // byte-identical to what was loaded; it is called before the console is re-created.
++        bool TrimTo(size_t keep, size_t spanAt = 0, size_t spanSize = 0) noexcept;
++        void Restore(std::span<const std::byte> data);
++        bool IsTrimmed() const noexcept { return _trimmed; }
+     private:
+         std::string _path;
+         std::unique_ptr<std::byte[]> _data;
+         size_t _size;
+         std::string _meta;
++        bool _trimmed = false;
++        std::unique_ptr<std::byte[]> _span;
++        size_t _spanAt = 0;
++        size_t _spanSize = 0;
+     };
+ 
+ } // retro

@@ -1,0 +1,21 @@
+{
+  "id": "pokefirered",
+  "name": "Pokemon FireRed / LeafGreen",
+  "source": "Levels = the highest level in each leader's, Elite Four member's and first champion fight's party in pret/pokefirered src/data/trainer_parties.h (sParty_LeaderBrock ... sParty_ChampionFirst*), fetched 2026-10-01 (the three champion parties all top out at 63). Map ids = group:number from pret/pokefirered data/maps/map_groups.json. Badge order: Boulder, Cascade, Thunder, Rainbow, Soul, Marsh, Volcano, Earth.",
+  "bosses": [
+    { "name": "Brock", "kind": "gym", "badge": 0, "level": 14, "maps": ["6:2"] },
+    { "name": "Misty", "kind": "gym", "badge": 1, "level": 21, "maps": ["7:5"] },
+    { "name": "Lt. Surge", "kind": "gym", "badge": 2, "level": 24, "maps": ["9:6"] },
+    { "name": "Erika", "kind": "gym", "badge": 3, "level": 29, "maps": ["10:16"] },
+    { "name": "Koga", "kind": "gym", "badge": 4, "level": 43, "maps": ["11:3"] },
+    { "name": "Sabrina", "kind": "gym", "badge": 5, "level": 43, "maps": ["14:3"] },
+    { "name": "Blaine", "kind": "gym", "badge": 6, "level": 47, "maps": ["12:0"] },
+    { "name": "Giovanni", "kind": "gym", "badge": 7, "level": 50, "maps": ["5:1"] },
+    { "name": "Lorelei", "kind": "elite4", "level": 54, "maps": ["1:75"] },
+    { "name": "Bruno", "kind": "elite4", "level": 56, "maps": ["1:76"] },
+    { "name": "Agatha", "kind": "elite4", "level": 58, "maps": ["1:77"] },
+    { "name": "Lance", "kind": "elite4", "level": 60, "maps": ["1:78"] },
+    { "name": "Champion", "kind": "champion", "level": 63, "maps": ["1:79"] }
+  ],
+  "leagueApproachMaps": ["3:9", "13:0", "13:1"]
+}

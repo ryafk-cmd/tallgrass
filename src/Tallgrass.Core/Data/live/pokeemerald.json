@@ -1,0 +1,25 @@
+{
+  "id": "pokeemerald",
+  "name": "Pokemon Emerald (USA)",
+  "generation": 3,
+  "headerTitles": [],
+  "gameCodes": ["BPEE"],
+  "source": "pret/pokeemerald symbols branch, pokeemerald.sym (fetched 2026-09-30): gPlayerPartyCount 020244e9, gPlayerParty 020244ec, gSaveBlock1Ptr 03005d8c, gSaveBlock2Ptr 03005d90. Offsets inside the blocks (include/global.h; same as PKHeX SAV3E): SaveBlock1 location.mapGroup 0x4, mapNum 0x5, money 0x490, flags 0x1270; SaveBlock2 encryptionKey 0xAC; FLAG_BADGE01_GET 0x867",
+  "blockPointers": ["0x03005D8C", "0x03005D90"],
+  "partyCount": { "address": "0x020244E9" },
+  "partyMons": { "address": "0x020244EC" },
+  "partyMonSize": 100,
+  "money": { "at": { "block": 1, "offset": "0x490" }, "size": 4, "encoding": "little", "xor": { "block": 2, "offset": "0xAC" } },
+  "badges": { "at": { "block": 1, "offset": "0x1270" }, "firstBit": "0x867", "count": 8 },
+  "mapGroup": { "block": 1, "offset": "0x4" },
+  "mapNumber": { "block": 1, "offset": "0x5" },
+  "encounter": { "source": "pret/pokeemerald symbols (fetched 2026-10-01): gEnemyParty 02024744, gMain 030022c0 (callback2 at +4), BattleMainCB2 08038420 (+1 Thumb), gBattleTypeFlags 02022fec (bit 3 = trainer). V163-2 (fetched 2026-10-29): gBattlerPartyIndexes 0202406e (u16[4]), gBattleTypeFlags bit 0 = double, bit 1 = link", "kind": "gba", "foe": { "address": "0x02024744" }, "callback2": { "address": "0x030022C4" }, "battleCallback": "0x08038421", "typeFlags": { "address": "0x02022FEC" }, "partyIndexes": { "address": "0x0202406E" } },
+  "comfort": {
+    "source": "pret/pokeemerald symbols (fetched 2026-10-03): gMapHeader 02037318 (struct MapHeader, 0x1c bytes, EWRAM copy of the ROM header); its byte at +0x1A holds allowCycling:1, allowEscaping:1, allowRunning:1 (mask 0x04); sTextPrinters 020201b0 (32 x struct TextPrinter, 0x24 each; active +0x1B, text_speed +0x1D, delayCounter +0x1E). Offsets from include/global.h and include/text.h. Confirmed on a real Emerald run (V19-2, 3 Oct 2026, tools/win/v19-2-walk.ps1): gMapHeader layout/mapType/flags byte (indoors 0x00, Littleroot 0x0D), the byte stays set while the switch is on, an active printer reads textSpeed=3 delay=2 off and 0/0 on. NOT confirmed: the faster running itself (the test save has no running shoes, so B+direction walks either way).",
+    "allowRunning": { "address": "0x02037332", "mask": "0x04" },
+    "printers": { "address": "0x020201B0", "count": 32, "stride": 36, "active": "0x1B", "textSpeed": "0x1D", "delayCounter": "0x1E" },
+    "battleSource": "pret/pokeemerald symbols (fetched 2026-10-03, V19-3): gHitMarker 02024280 (HITMARKER_NO_ANIMATIONS = bit 7), gBattleSpritesDataPtr 020244d0 (battleBars pointer at +12; struct BattleBarInfo 20 bytes x4: maxValue +4, oldValue +8, receivedValue +12, currValue +16), gBattleTypeFlags 02022fec (bit 1 = link), gMain.callback2 030022c4, BattleMainCB2 08038420 (+1 Thumb), MainCB2_Intro 0816cc00 (+1), MainCB2_EndIntro 0816cc54 (+1). UNVERIFIED on a real run until V19-3's check.",
+    "battle": { "callback2": "0x030022C4", "battleCallback": "0x08038421", "typeFlags": "0x02022FEC", "linkMask": 2, "hitMarker": "0x02024280", "noAnimations": "0x80", "spritesDataPointer": "0x020244D0", "barsPointerOffset": 12, "barCount": 4, "barStride": 20, "max": 4, "old": 8, "received": 12, "current": 16 },
+    "intro": { "callback2": "0x030022C4", "intro": "0x0816CC01", "endIntro": "0x0816CC55" }
+  }
+}
